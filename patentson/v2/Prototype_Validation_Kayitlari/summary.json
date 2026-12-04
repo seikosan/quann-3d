@@ -1,0 +1,71 @@
+{
+  "test_accuracy": {
+    "prototype": {
+      "test_acc": 0.8544999957084656,
+      "n_test": 2000,
+      "run_tag": "prototype_v2_sst2_d16t5k2"
+    },
+    "baseline": {
+      "test_acc": 0.8629999756813049,
+      "n_test": 2000,
+      "run_tag": "prototype_v2_sst2_d16t5k2_baseline"
+    }
+  },
+  "ood_auroc": {
+    "prototype": {
+      "auroc": 0.583047625,
+      "per_variant": {
+        "shuffle": 0.4941875,
+        "replace": 0.518548125,
+        "heavy": 0.5860099999999999,
+        "char": 0.55492875,
+        "domain": 0.7615637500000001
+      },
+      "sigma_thr": 0.09395485371351242,
+      "d_thr": 0.11698765307664871,
+      "n_id": 2000,
+      "n_ood_per_variant": 400,
+      "cherry_picking_note": "spec [0188] defines the OOD flag but not the OOD test set; all corruption/domain variants are reported (no best-set selection)"
+    },
+    "baseline_energy": {
+      "auroc": 0.619512625,
+      "per_variant": {
+        "shuffle": 0.54125,
+        "replace": 0.57016875,
+        "heavy": 0.652081875,
+        "char": 0.6535224999999999,
+        "domain": 0.68054
+      },
+      "n_id": 2000,
+      "n_ood_per_variant": 400
+    }
+  },
+  "ece": {
+    "prototype": {
+      "ece": 0.05234937183675145,
+      "n_bins": 15,
+      "n_test": 2000
+    },
+    "baseline": {
+      "ece": 0.09038111919507688,
+      "n_bins": 15,
+      "n_test": 2000
+    }
+  },
+  "geometric_query": {
+    "prototype": {
+      "n_examples": 1891,
+      "n_removals": 17549,
+      "decision_flip_rate_per_removal": 0.00495754743860049,
+      "decision_flip_rate_per_example": 0.013749338974087784,
+      "variance_increase_rate_per_removal": 0.0,
+      "variance_increase_rate_per_example": 0.0,
+      "confidence_decrease_rate_per_removal": 0.019089406803806486,
+      "confidence_decrease_rate_per_example": 0.059227921734531994,
+      "avg_critical_tokens_per_example": 0.046007403490216814,
+      "critical_definition": "decision flip OR variance increase > delta_var (spec [0287])",
+      "delta_var": 0.05,
+      "delta_conf": 0.05
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "model": "geo",
+  "run_tag": "prototype_v2_sst2_d16t5k2",
+  "config": {
+    "D": 16,
+    "T": 5,
+    "K": 2,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "d_ff": 512,
+    "max_len": 32,
+    "dropout": 0.1,
+    "proj_hidden": 64,
+    "evo_hidden": 64,
+    "tau": 1.0,
+    "eta": 0.1,
+    "alpha": 0.1,
+    "beta": 0.05,
+    "n_train": 20000,
+    "n_val": 5000,
+    "n_test": 2000,
+    "vocab_size": 20000,
+    "seed": 42,
+    "lr": 0.003,
+    "weight_decay": 0.0,
+    "batch_size": 64,
+    "max_epochs": 10,
+    "patience": 3,
+    "delta_var": 0.05,
+    "delta_conf": 0.05,
+    "ood_quantile": 0.95
+  },
+  "n_params": 2973696,
+  "test_acc": 0.8545,
+  "best_val_acc": 0.8544,
+  "best_epoch": 10,
+  "history": [
+    {
+      "epoch": 1,
+      "train_acc": 0.68475,
+      "val_acc": 0.7768
+    },
+    {
+      "epoch": 2,
+      "train_acc": 0.8301,
+      "val_acc": 0.7894
+    },
+    {
+      "epoch": 3,
+      "train_acc": 0.8505,
+      "val_acc": 0.7982
+    },
+    {
+      "epoch": 4,
+      "train_acc": 0.8723,
+      "val_acc": 0.8102
+    },
+    {
+      "epoch": 5,
+      "train_acc": 0.89005,
+      "val_acc": 0.8118
+    },
+    {
+      "epoch": 6,
+      "train_acc": 0.9036,
+      "val_acc": 0.8252
+    },
+    {
+      "epoch": 7,
+      "train_acc": 0.9108,
+      "val_acc": 0.8346
+    },
+    {
+      "epoch": 8,
+      "train_acc": 0.9225,
+      "val_acc": 0.842
+    },
+    {
+      "epoch": 9,
+      "train_acc": 0.9254,
+      "val_acc": 0.8496
+    },
+    {
+      "epoch": 10,
+      "train_acc": 0.92955,
+      "val_acc": 0.8544
+    }
+  ]
+}

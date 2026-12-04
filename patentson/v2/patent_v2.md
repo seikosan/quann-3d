@@ -7,9 +7,9 @@
 
 ## CROSS-REFERENCE TO RELATED APPLICATIONS
 
-[0001] This application claims the benefit of priority to U.S. Provisional Application No. [XXXXXXX], filed on [DATE], entitled "Neural Point Cloud System with Point Removal Explanation and INT8 Deployment," which is incorporated herein by reference in its entirety.
+[0001] This application is related to a co-pending U.S. application entitled "System and Method for Producing Task Outputs and Explanation Data from a Geometric Point Cloud," to be filed concurrently herewith, which is incorporated herein by reference in its entirety. The application number and filing date will be inserted upon filing.
 
-[0002] This application is also related to U.S. Non-Provisional Application No. [XXXXXXX], filed on [DATE], entitled "Arbitrary Input Representation System with Geometric Point Cloud Intermediary and Point Removal Explanation," which is incorporated herein by reference in its entirety.
+[0002] No claim of priority to any previously filed application is made herein. The related application described in paragraph [0001] covers a different invention (a static point cloud with a set-representation reader); the present application covers temporal evolution of the point cloud over T steps and attractor-based decision, confidence, and out-of-distribution detection.
 
 ---
 
@@ -93,7 +93,7 @@
 
 [0037] The present disclosure provides the following specific technical effects that are not achievable by conventional neural networks:**
 
-[0038] (a) **Reduced memory footprint on edge devices**: By replacing the V×d_model output head with a D-dimensional point head and an INT8 attractor store, the system reduces total model size by approximately 50% for language model embodiments (see paragraph [0233]). This enables deployment on devices with a memory budget of less than 50 MB, which is infeasible for conventional transformer architectures with standard output heads.
+[0038] (a) **Reduced memory footprint on edge devices**: By replacing the V×d_model output head with a D-dimensional point head and an INT8 attractor store, the system reduces total model size by approximately 50% for language model embodiments in an illustrative architecture (V = 50,000, d_model = 256, 8 transformer layers; see paragraphs [0240]–[0251]). A measured prototype embodiment (V = 20,002, d_model = 128) shows an inference output head approximately 7.8× smaller than the standard output head (paragraph [0286]). This enables deployment on devices with a memory budget of less than 50 MB, which is infeasible for conventional transformer architectures with standard output heads.
 
 [0039] (b) **Reduced inference latency at the output stage**: The geometric reader (centroid, variance, attractor distances) involves O(N·D + K·D) arithmetic operations. For V=50,000, d_model=256, D=16, this represents approximately a 100× reduction in output-stage compute compared to a standard linear projection (d_model → V). This reduction is particularly significant on edge devices where the output head is a dominant latency contributor.
 
@@ -121,7 +121,7 @@
 
 [0049] **FIG. 7** is a diagram of the INT8 deployment package structure, showing the quantized context encoder, point projection, evolution operators, geometric reader, and attractor store as a single versioned artifact.
 
-[0050] **FIG. 8** is a diagram of the gradient-free point position optimization (QUANN-style update), showing how the attractor store and/or initial point positions are updated without backpropagation through the evolution operators.
+[0050] **FIG. 8** is a diagram of the gradient-free point position optimization (QUANN-style candidate evaluation and acceptance), showing how the attractor store and/or initial point positions are updated by proposing candidate values and accepting or rolling them back based on forward-computed task loss, without computing gradients for the refined positions.
 
 [0051] **FIG. 9** is a block diagram of the language model embodiment, showing the token embedding, transformer encoder, word-to-point projection, cloud encoder, point head, hierarchical attractor store, and geometric lookup.
 
@@ -385,13 +385,13 @@
 
 [0174] **Step 5: Update.** Update parameters using a gradient-based optimizer (Adam, SGD, or AdamW).
 
-[0175] **Step 6: (Optional) Gradient-free update.** In one embodiment, the attractor store and/or the initial point positions are updated using a **gradient-free** method (QUANN-style) to avoid destabilizing the geometric landscape:
+[0175] **Step 6: (Optional) Gradient-free refinement.** In one embodiment, the attractor store and/or the initial point positions are refined using a **gradient-free** candidate-evaluation method (QUANN-style), so that no gradient is computed for the refined positions and the geometric landscape is not destabilized by gradient-based updates:
 
-[0176] A_k ← A_k − η_q · sign(∂L/∂A_k) · step_size
+[0176] For a selected position p_i with a current value, search bounds [low_i, high_i], a direction d_i, and a step scale σ_i: (1) propose a candidate c = clamp(p_i + d_i · σ_i · (high_i − low_i), low_i, high_i), where clamp restricts c to the search interval; (2) evaluate the task loss L(c) on the same mini-batch with a single forward pass, without computing gradients; (3) accept (set p_i ← c) and multiply σ_i by a shrink factor if L(c) < L(p_i) − ε; (4) otherwise roll back (restore the previous value), reverse d_i, narrow the search bound on the candidate side toward the midpoint of the previous and candidate values, and multiply σ_i by a grow factor.
 
-[0177] p_i ← p_i − η_q · sign(∂L/∂p_i) · step_size
+[0177] This refinement is applied after the gradient-based update of Steps 4-5. Because each candidate is evaluated by forward computation only, no gradient of the geometric loss with respect to the refined positions is computed or used.
 
-[0178] where η_q is a small gradient-free learning rate and step_size is a fixed step magnitude. This update is applied after the gradient-based update, as a refinement step.
+[0178] In one alternative embodiment, the refined positions instead follow a sign-based rule, A_k ← A_k − η_q · sign(∂L/∂A_k) · step_size, where the gradient is computed by backpropagation and only its sign is used. Because this alternative computes a gradient, it is not a gradient-free method; the candidate-evaluation refinement of paragraphs [0175]–[0177] is the gradient-free embodiment.
 
 [0179] **Step 7: Repeat.** Repeat steps 2-6 for multiple epochs until convergence.
 
@@ -483,13 +483,13 @@
 
 [0220] The language model embodiment has the following advantages over a standard transformer language model:
 
-[0221] (1) **Smaller output head:** The point head (d_cloud → D) has D × d_cloud parameters (e.g., 16 × 512 = 8,192), compared to the standard output head (d_model → V) which has V × d_model parameters (e.g., 50,000 × 256 = 12,800,000). The attractor store (V × D) is a lookup table, not a learned projection, and can be stored in INT8.
+[0221] (1) **Smaller output head:** The point head (d_cloud → D) has D × d_cloud parameters (e.g., 16 × 256 = 4,096, matching the Table 1 example), compared to the standard output head (d_model → V) which has V × d_model parameters (e.g., 50,000 × 256 = 12,800,000). The attractor store (V × D) is a lookup table, not a learned projection, and can be stored in INT8.
 
 [0222] (2) **Vocabulary extension:** New tokens can be added to the attractor store without modifying any model weights. The attractor for a new token can be initialized as the average of the attractors of semantically similar existing tokens.
 
 [0223] (3) **Native OOD detection:** If the predicted next-point p_next is far from all attractors (large minimum distance), the system flags the input as OOD. This is a geometric property, not a calibrated probability.
 
-[0224] (4) **Confidence as distance:** The confidence is 1 − d_min / max_dist, where d_min is the distance to the nearest attractor and max_dist is the maximum distance in the attractor space. This is a structural measure, not a softmax calibration.
+[0224] (4) **Confidence as distance:** The confidence is 1 − d_min / max_dist, where d_min is the distance to the nearest attractor and max_dist is a fixed scale of the attractor space (in one embodiment, max_dist = 2 × max_w ‖A_w − mean(A)‖, computed once at store initialization). This is a structural measure, not a softmax calibration. Note that the geometric inference path does **not** produce a probability distribution over the vocabulary: it outputs the top-1 token (the nearest attractor), this geometric confidence, and the OOD score d_min. A probability distribution over the vocabulary exists only in the training-only word head of paragraph [0228], which is removed at inference (claim 20).
 
 [0225] (5) **Trajectory explanation:** The evolution P_0 → P_1 → ... → P_T provides a step-by-step account of how the context influenced the next-token prediction. "The model predicted 'cat' because at step 4, the cloud's centroid moved toward the 'animal' cluster, and at step 7, the predicted next-point converged to the 'cat' attractor."
 
@@ -523,7 +523,7 @@
 
 [0239] The attractor store is stored in **INT8**: each attractor is a D-dimensional vector quantized to 8 bits. For D = 16 and K = 50,000, the attractor store is 50,000 × 16 × 1 = 800,000 bytes (0.8 MB). This is significantly smaller than a standard output head (50,000 × 256 × 1 = 12.8 MB in INT8).
 
-[0240] The **total model size** for the language model embodiment (D = 16, K = 50,000, d_model = 256, 8 transformer layers) is approximately:
+[0240] The **total model size** for the language model embodiment in an illustrative architecture (D = 16, K = 50,000, d_model = 256, 8 transformer layers) is approximately:
 
 [0241] - Transformer encoder: ~10 MB (INT8)
 
@@ -545,26 +545,27 @@
 
 [0250] - **Total: ~22.8 MB**
 
-[0251] The geometric convergence system is approximately **50% smaller** than the standard system, with the additional benefits of native OOD detection, structural confidence, and trajectory explanation.
+[0251] For the illustrative architecture above, the geometric convergence system is approximately **50% smaller** than the standard system, with the additional benefits of native OOD detection, structural confidence, and trajectory explanation. Measured prototype values are reported in paragraph [0286].
 
 ### H. Gradient-Free Point Optimization (QUANN)
 
-[0252] Referring to FIG. 8, in one embodiment, the point positions (attractor store and/or initial point cloud) are optimized using a **gradient-free** method to avoid the instability of gradient-based updates on the geometric landscape.
+[0252] Referring to FIG. 8, in one embodiment, the point positions (attractor store and/or initial point cloud) are refined using a **gradient-free** candidate-evaluation method (QUANN-style): candidate values are generated and tested by forward computation of the task loss only, so that no gradient is computed for the refined positions. This avoids the instability of gradient-based updates on the geometric landscape.
 
-[0253] The QUANN update rule is:
+[0253] The QUANN refinement operates on each selected position p_i that has a current value, a search interval [low_i, high_i], a direction d_i, and a step scale σ_i, as follows:
 
-[0254] p_i ← p_i − η_q · sign(∂L/∂p_i) · step_size
+[0254] propose c = clamp(p_i + d_i · σ_i · (high_i − low_i), low_i, high_i), where clamp restricts c to the search interval, and evaluate the task loss L(c) on the same mini-batch with a single forward pass.
 
 [0255] where:
-- η_q is a small gradient-free learning rate (e.g., 0.01)
-- step_size is a fixed step magnitude (e.g., 0.001)
-- ∂L/∂p_i is the gradient of the geometric loss with respect to point p_i (computed via backpropagation but **not used** for the update; only its sign is used)
+- if L(c) < L(p_i) − ε, the candidate is **accepted** (p_i ← c) and σ_i is multiplied by a shrink factor less than 1
+- if L(c) > L(p_i) + ε, the candidate is **rejected**: the previous value is restored, d_i is reversed, the search bound on the candidate side is narrowed toward the midpoint of the previous and candidate values, and σ_i is multiplied by a grow factor greater than 1
+- otherwise (neutral), the previous value is restored and d_i is randomly reversed (exploration)
+- ε is a small acceptance threshold; σ_i is bounded below and above by a floor and a cap; positions whose search interval falls below a minimum width are marked converged and skipped
 
-[0256] The QUANN update is applied **after** the gradient-based update, as a refinement step. The gradient-based update provides the primary learning signal, while the QUANN update fine-tunes the point positions to avoid oscillation around the attractor landscape.
+[0256] The QUANN refinement is applied **after** the gradient-based update, as a refinement step. The gradient-based update provides the primary learning signal, while the QUANN refinement fine-tunes the point positions to avoid oscillation around the attractor landscape. Because each candidate is evaluated by forward computation only, the refinement computes no gradient of the geometric loss with respect to the refined positions.
 
 [0257] In one embodiment, QUANN is applied only to the **attractor store**: the attractor points are updated gradient-free, while the context encoder, point projection, and evolution operators are updated gradient-based. This is because the attractor points define the geometric landscape, and gradient-based updates can cause the landscape to shift too rapidly, destabilizing the convergence behavior.
 
-[0258] In another embodiment, QUANN is applied to the **word-to-point projection** in a language model: each token's point is updated gradient-free to minimize the geometric loss over the training corpus. This allows the point positions to be fine-tuned without affecting the transformer encoder.
+[0258] In another embodiment, QUANN is applied to the **word-to-point projection** in a language model: each token's point is updated gradient-free to minimize the geometric loss over the training corpus. This allows the point positions to be fine-tuned without affecting the transformer encoder. In one alternative (not gradient-free) embodiment, the refined positions instead follow a sign-based rule that uses the sign of the geometric-loss gradient computed by backpropagation; this alternative is distinguished from the gradient-free candidate-evaluation refinement of paragraphs [0253]–[0256].
 
 ### I. Adaptive Evolution Steps
 
@@ -681,13 +682,13 @@
 
 ### M. Parameter Count Comparison
 
-[0281] Table 1 compares the parameter count of the geometric convergence system with a standard transformer system for a language model with V = 50,000, d_model = 256, 8 layers:
+[0281] Table 1 compares the parameter count of the geometric convergence system with a standard transformer system for an **illustrative** language-model architecture with V = 50,000, d_model = 256, 8 layers (the values below are architectural examples, not measurements; measured prototype values are in paragraph [0286]):
 
 | Component | Standard | Geometric |
 |---|---|---|
 | Token embedding | 50,000 × 256 = 12.8M | 50,000 × 256 = 12.8M |
 | Transformer (8 layers) | ~10M | ~10M |
-| Output head | 256 × 50,000 = 12.8M | Point head: 512 × 16 = 8K |
+| Output head | 256 × 50,000 = 12.8M | Point head: 256 × 16 = 4K |
 | Attractor store | — | 50,000 × 16 = 0.8M (lookup) |
 | **Total** | **~35.6M** | **~23.6M** |
 
@@ -695,7 +696,7 @@
 
 [0283] In INT8, the savings are even more significant:
 - Standard output head: 12.8M × 1 byte = 12.8 MB
-- Geometric point head + attractor store: 8K × 1 + 0.8M × 1 = 0.8 MB
+- Geometric point head + attractor store: 4K × 1 + 0.8M × 1 = 0.8 MB
 - **Savings: 12 MB per model**
 
 ### N. **Prototype Validation**
@@ -724,7 +725,8 @@
   - Per-variant AUROC (prototype vs. energy baseline): shuffle 0.556 / 0.484; token replace 0.577 / 0.758; heavy token replace 0.808 / 0.993; character noise 0.997 / 0.223; domain shift (AG News) 0.605 / 0.822
   - Confidence calibration (ECE): 0.937 (vs. 0.011 for the softmax baseline)
   - Inference output head parameters: point head + attractor store 330,352 (vs. 2,580,258 for the standard output head; ~7.8x smaller)
-- Interpretation: in this prototype the geometric lookup is a research challenge: the predicted next-points concentrate in a small region of the geometric space (diagnostic on a 3,024-position test sample: the lookup emits only 151 distinct words out of 20,002, and the true next word is the nearest attractor in only 1.1% of positions), so top-1 next-token accuracy is low (0.87% vs 17.57% for the softmax baseline). The OOD signal is native (no additional parameters) and competitive overall (0.716 vs 0.643); it is strongest on the character-noise variant (0.997), where character-level corruption produces out-of-vocabulary tokens. The structural confidence (claim 17) is not a calibrated probability (ECE 0.937). The inference head is ~7.8x smaller than the standard output head.
+  - Total parameter accounting: the geometric model's trainable-parameter count (5,570,706 vs. 5,545,506 for the baseline) includes the training-only word head (2,580,258 parameters, removed at inference per claim 20) and excludes the attractor store (324,128 stored values, not trainable). The inference-time comparison is therefore: geometric 5,570,706 − 2,580,258 + 324,128 = 3,314,576 vs. baseline 5,545,506, i.e., approximately 40% smaller at inference (derived value; the raw counts are from the training records).
+- Interpretation: in this prototype the geometric lookup is a research challenge: the predicted next-points concentrate in a small region of the geometric space (full-test diagnostic on 196,245 positions: the lookup emits only 709 distinct words out of 20,002, and the single most frequent emitted word covers 14.0% of all positions), so top-1 next-token accuracy is low (0.87% vs 17.57% for the softmax baseline). The OOD signal is native (no additional parameters) and competitive overall (0.716 vs 0.643); it is strongest on the character-noise variant (0.997), where character-level corruption produces out-of-vocabulary tokens. The structural confidence (claim 17) is not a calibrated probability (ECE 0.937). The inference head is ~7.8x smaller than the standard output head.
 
 [0287] **Experiment 3: Geometric Query (Point Removal)**
 - Dataset: SST-2 (test set, 1,891 examples with at least one token)
@@ -786,7 +788,7 @@ a variance term that minimizes the variance of the final point cloud; and
 
 a margin term that maximizes the distance between the centroid and incorrect attractor points.
 
-**7.** The method of claim 1, wherein the attractor points are updated using a gradient-free optimization method that updates each attractor point by a fixed step magnitude in the direction opposite to the sign of the gradient of the geometric loss with respect to the attractor point.
+**7.** The method of claim 1, wherein the attractor points are updated using a gradient-free optimization method that generates candidate values for each attractor point by forward computation only, evaluates a task loss for each candidate value on a common mini-batch without computing gradients, retains a candidate value satisfying an acceptance condition, and restores a preceding value in place of a rejected candidate value.
 
 **8.** The method of claim 1, further comprising:
 
@@ -888,4 +890,4 @@ generating an explanation of the decision based on the identified point movement
 
 ## ABSTRACT
 
-A neural system that represents input data as a point cloud in a D-dimensional geometric space, applies a sequence of T geometric evolution operators to transform the point cloud over T sequential steps, and derives the task output from the geometric state of the final point cloud. The decision is determined by which learned attractor point the final point cloud's centroid is nearest to. Confidence is derived from the point cloud's variance and the distance to the nearest attractor. Out-of-distribution inputs are detected when the point cloud diverges (variance exceeds a threshold) or fails to converge to any attractor (minimum distance exceeds a threshold). Explanation is provided by the trajectory of the point cloud over T steps. A geometric query mechanism allows the criticality of individual input units to be determined by removing them from the initial cloud and re-running the evolution. The system provides specific technical effects including reduced memory footprint on edge devices (approximately 50% model size reduction for language model embodiments), reduced inference latency at the output stage (approximately 100× reduction in output-stage compute), native OOD detection without additional parameters, and vocabulary extension without retraining. The system is deployed as an INT8 quantized package on edge devices. In a language model embodiment, a hierarchical attractor store (cluster level → word level) enables efficient next-token prediction with a significantly smaller output head than conventional architectures.
+A neural system that represents input data as a point cloud in a D-dimensional geometric space, applies a sequence of T geometric evolution operators to transform the point cloud over T sequential steps, and derives the task output from the geometric state of the final point cloud. The decision is determined by which learned attractor point the final point cloud's centroid is nearest to. Confidence is derived from the point cloud's variance and the distance to the nearest attractor. Out-of-distribution inputs are detected when the point cloud diverges (variance exceeds a threshold) or fails to converge to any attractor (minimum distance exceeds a threshold). Explanation is provided by the trajectory of the point cloud over T steps. A geometric query mechanism allows the criticality of individual input units to be determined by removing them from the initial cloud and re-running the evolution. The system provides specific technical effects including reduced memory footprint on edge devices (approximately 50% model size reduction for language model embodiments in an illustrative architecture; approximately 40% in a measured prototype, paragraph [0286]), reduced inference latency at the output stage (approximately 100× reduction in output-stage compute), native OOD detection without additional parameters, and vocabulary extension without retraining. The system is deployed as an INT8 quantized package on edge devices. In a language model embodiment, a hierarchical attractor store (cluster level → word level) enables efficient next-token prediction with a significantly smaller output head than conventional architectures.

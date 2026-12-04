@@ -329,28 +329,36 @@ def fig8():
     fig, ax = new_fig(10.5, 6.4, (0, 14), (0, 8.5))
     ax.text(7.0, 8.15, "Gradient-free point position optimization (QUANN-style)",
             ha="center", fontsize=11)
-    box(ax, 4.5, 6.7, 5.0, 1.2,
-        "Geometric Loss\n$L = L_{attractor} + \\alpha\\, L_{variance} + \\beta\\, L_{margin}$",
-        fs=9.5, bold=True)
-    box(ax, 4.5, 5.0, 5.0, 1.1, "Backpropagation:\ncompute $\\partial L / \\partial \\theta$",
-        fs=10)
-    arrow(ax, (7.0, 6.7), (7.0, 6.1))
-    arrow(ax, (5.5, 5.0), (3.2, 4.3), lw=1.4)
-    arrow(ax, (8.5, 5.0), (10.8, 4.3), lw=1.4)
-    box(ax, 0.7, 3.4, 5.0, 0.9, "Gradient-based update (AdamW)",
-        fs=10, bold=True)
-    arrow(ax, (3.2, 3.4), (3.2, 2.9))
-    box(ax, 0.7, 1.7, 5.0, 1.2, "Context Encoder  ·  Point Projection\nEvolution Operators",
+    box(ax, 4.5, 6.7, 5.0, 1.0,
+        "Task / Geometric Loss\n$L = L_{attractor} + \\alpha\\, L_{variance} + \\beta\\, L_{margin}$",
+        fs=9, bold=True)
+    # left branch: gradient-based (backprop) path
+    arrow(ax, (5.6, 6.7), (3.4, 6.0), lw=1.4)
+    box(ax, 0.9, 5.1, 4.6, 0.9, "Backpropagation:\ncompute $\\partial L / \\partial \\theta$",
         fs=9.5)
-    ax.text(3.2, 1.25, "full gradient step", ha="center", fontsize=9)
-    box(ax, 8.3, 3.4, 5.0, 0.9, "Gradient-free QUANN update",
-        fs=10, bold=True)
-    arrow(ax, (10.8, 3.4), (10.8, 2.9))
-    box(ax, 8.3, 1.7, 5.0, 1.2,
-        "$A_k \\leftarrow A_k - \\eta_q\\, \\mathrm{sign}(\\partial L / \\partial A_k) \\cdot step\\_size$",
-        fs=10)
-    ax.text(10.8, 1.25, "only the sign of the gradient is used",
-            ha="center", fontsize=9)
+    arrow(ax, (3.2, 5.1), (3.2, 4.5))
+    box(ax, 0.9, 3.6, 4.6, 0.9, "Gradient-based update (AdamW)",
+        fs=9.5, bold=True)
+    arrow(ax, (3.2, 3.6), (3.2, 3.0))
+    box(ax, 0.9, 1.8, 4.6, 1.2, "Context Encoder  ·  Point Projection\nEvolution Operators",
+        fs=9)
+    ax.text(3.2, 1.35, "full gradient step", ha="center", fontsize=9)
+    # right branch: gradient-free candidate evaluation (no gradients)
+    arrow(ax, (8.4, 6.7), (10.6, 6.0), lw=1.4)
+    box(ax, 8.5, 5.1, 4.8, 0.9, "Forward pass only\n(no gradients computed)",
+        fs=9.5)
+    arrow(ax, (10.9, 5.1), (10.9, 4.5))
+    box(ax, 8.5, 3.6, 4.8, 0.9, "QUANN refinement:\ncandidate $\\to$ accept / roll back",
+        fs=9, bold=True)
+    arrow(ax, (10.9, 3.6), (10.9, 3.0))
+    box(ax, 8.5, 1.55, 4.8, 1.45,
+        "candidate $c = $ clamp$(p_i + d_i\\,\\sigma_i\\,(hi - lo))$\n"
+        "1 forward pass, same mini-batch\n"
+        "accept: keep $c$, $\\sigma_i \\times$ shrink\n"
+        "reject: rollback, reverse $d_i$, bisect, $\\sigma_i \\times$ grow",
+        fs=7.5)
+    ax.text(10.9, 1.05, "candidate evaluation and acceptance;\nno gradient is used",
+            ha="center", fontsize=8.5)
     ax.text(7.0, 0.5, "Applied after the gradient-based update, as a refinement step;\navoids destabilizing the geometric landscape",
             ha="center", fontsize=9.5)
     figlabel(ax, 7.0, 0.12, "FIG. 8")

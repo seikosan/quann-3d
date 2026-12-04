@@ -1,0 +1,220 @@
+[2026-12-04 03:06] === prototype_v2_wiki2_d16t5c256 start (device=mps, model=geo) ===
+[2026-12-04 03:06] prototype_v2_wiki2_d16t5c256 config: {"D": 16, "T": 5, "C": 256, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 64, "window": 16, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "cloud_hidden": 64, "point_head_hidden": 64, "beta": 0.05, "gamma": 0.3, "vocab_size": 20000, "n_train": null, "n_val": null, "n_test": null, "seed": 42, "lr": 0.0003, "weight_decay": 0.0, "batch_size": 64, "pretrain_epochs": 2, "finetune_epochs": 3, "patience": 2, "kmeans_samples": 20000, "ood_quantile": 0.95}
+[2026-12-04 03:06] prototype_v2_wiki2_d16t5c256 params=5568658 train=21232 val=2770 test=3115 vocab=20002
+[2026-12-04 03:06] prototype_v2_wiki2_d16t5c256 === phase 1: pretrain (2 epochs) ===
+[2026-12-04 03:07] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 1/2: train_loss=2.3746 val_ppl=792.6577 time=59.2s
+[2026-12-04 03:08] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 2/2: train_loss=2.0993 val_ppl=654.6745 time=57.3s
+[2026-12-04 03:08] prototype_v2_wiki2_d16t5c256 === phase 2: KMeans store init (n=20000) ===
+[2026-12-04 03:08] prototype_v2_wiki2_d16t5c256 store initialized: C=256 clusters, max_dist=0.0236, words/cluster avg=78.1
+[2026-12-04 03:08] prototype_v2_wiki2_d16t5c256 === phase 3: finetune (3 epochs) ===
+[2026-12-04 03:09] prototype_v2_wiki2_d16t5c256 [finetune] epoch 1/3: train_loss=2.0455 val_ppl=582.0832 time=57.7s
+[2026-12-04 03:10] prototype_v2_wiki2_d16t5c256 [finetune] epoch 2/3: train_loss=2.0008 val_ppl=533.1658 time=52.2s
+[2026-12-04 03:11] prototype_v2_wiki2_d16t5c256 [finetune] epoch 3/3: train_loss=1.9638 val_ppl=497.7368 time=52.8s
+[2026-12-04 03:11] prototype_v2_wiki2_d16t5c256 DONE best_val_ppl=497.7368 (epoch 3) test_ppl=464.6805
+[2026-12-04 03:11] === prototype_v2_wiki2_d16t5c256_baseline start (device=mps, model=baseline) ===
+[2026-12-04 03:11] prototype_v2_wiki2_d16t5c256_baseline config: {"D": 16, "T": 5, "C": 256, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 64, "window": 16, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "cloud_hidden": 64, "point_head_hidden": 64, "beta": 0.05, "gamma": 0.3, "vocab_size": 20000, "n_train": null, "n_val": null, "n_test": null, "seed": 42, "lr": 0.0003, "weight_decay": 0.0, "batch_size": 64, "pretrain_epochs": 2, "finetune_epochs": 3, "patience": 2, "kmeans_samples": 20000, "ood_quantile": 0.95}
+[2026-12-04 03:11] prototype_v2_wiki2_d16t5c256_baseline params=5545506 train=21232 val=2770 test=3115 vocab=20002
+[2026-12-04 03:11] prototype_v2_wiki2_d16t5c256_baseline === training (5 epochs) ===
+[2026-12-04 03:11] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 1/5: train_loss=7.3726 val_ppl=810.9429 time=15.3s
+[2026-12-04 03:12] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 2/5: train_loss=6.8275 val_ppl=658.8087 time=14.9s
+[2026-12-04 03:12] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 3/5: train_loss=6.6365 val_ppl=575.2106 time=14.9s
+[2026-12-04 03:12] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 4/5: train_loss=6.4869 val_ppl=523.7750 time=15.2s
+[2026-12-04 03:12] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 5/5: train_loss=6.3573 val_ppl=485.1075 time=15.2s
+[2026-12-04 03:12] prototype_v2_wiki2_d16t5c256_baseline DONE best_val_ppl=485.1075 (epoch 5) test_ppl=450.4321
+[2026-12-04 04:49] === prototype_v2_wiki2_d16t5c256 start (device=mps, model=geo) ===
+[2026-12-04 04:49] prototype_v2_wiki2_d16t5c256 config: {"D": 16, "T": 5, "C": 256, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 64, "window": 16, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "cloud_hidden": 64, "point_head_hidden": 64, "beta": 0.05, "gamma": 0.3, "vocab_size": 20000, "n_train": null, "n_val": null, "n_test": null, "seed": 42, "lr": 0.001, "weight_decay": 0.0, "batch_size": 64, "pretrain_epochs": 5, "finetune_epochs": 15, "patience": 5, "kmeans_samples": 20000, "ood_quantile": 0.95}
+[2026-12-04 04:49] prototype_v2_wiki2_d16t5c256 params=5568658 train=21232 val=2770 test=3115 vocab=20002
+[2026-12-04 04:49] prototype_v2_wiki2_d16t5c256 === phase 1: pretrain (5 epochs) ===
+[2026-12-04 04:50] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 1/5: train_loss=2.1974 val_ppl=604.2943 time=59.5s
+[2026-12-04 04:51] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 2/5: train_loss=1.9879 val_ppl=471.1917 time=70.8s
+[2026-12-04 04:53] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 3/5: train_loss=1.8929 val_ppl=412.1426 time=71.9s
+[2026-12-04 04:54] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 4/5: train_loss=1.8177 val_ppl=374.3973 time=72.0s
+[2026-12-04 04:55] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 5/5: train_loss=1.7552 val_ppl=355.0721 time=55.3s
+[2026-12-04 04:55] prototype_v2_wiki2_d16t5c256 === phase 2: KMeans store init (n=20000) ===
+[2026-12-04 04:55] prototype_v2_wiki2_d16t5c256 store initialized: C=256 clusters, max_dist=0.0054, words/cluster avg=78.1
+[2026-12-04 04:55] prototype_v2_wiki2_d16t5c256 === phase 3: finetune (15 epochs) ===
+[2026-12-04 04:56] prototype_v2_wiki2_d16t5c256 [finetune] epoch 1/15: train_loss=1.7165 val_ppl=347.5686 time=54.5s
+[2026-12-04 04:57] prototype_v2_wiki2_d16t5c256 [finetune] epoch 2/15: train_loss=1.6682 val_ppl=349.8737 time=66.5s
+[2026-12-04 04:58] prototype_v2_wiki2_d16t5c256 [finetune] epoch 3/15: train_loss=1.6320 val_ppl=352.4553 time=69.0s
+[2026-12-04 04:59] prototype_v2_wiki2_d16t5c256 [finetune] epoch 4/15: train_loss=1.6012 val_ppl=355.7797 time=69.8s
+[2026-12-04 05:00] prototype_v2_wiki2_d16t5c256 [finetune] epoch 5/15: train_loss=1.5741 val_ppl=361.5287 time=64.7s
+[2026-12-04 05:01] prototype_v2_wiki2_d16t5c256 [finetune] epoch 6/15: train_loss=1.5509 val_ppl=371.9803 time=52.8s
+[2026-12-04 05:01] prototype_v2_wiki2_d16t5c256 [finetune] early stopping at epoch 6 (patience 5)
+[2026-12-04 05:01] prototype_v2_wiki2_d16t5c256 DONE best_val_ppl=347.5686 (epoch 1) test_ppl=319.0802
+[2026-12-04 05:01] === prototype_v2_wiki2_d16t5c256_baseline start (device=mps, model=baseline) ===
+[2026-12-04 05:01] prototype_v2_wiki2_d16t5c256_baseline config: {"D": 16, "T": 5, "C": 256, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 64, "window": 16, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "cloud_hidden": 64, "point_head_hidden": 64, "beta": 0.05, "gamma": 0.3, "vocab_size": 20000, "n_train": null, "n_val": null, "n_test": null, "seed": 42, "lr": 0.001, "weight_decay": 0.0, "batch_size": 64, "pretrain_epochs": 5, "finetune_epochs": 15, "patience": 5, "kmeans_samples": 20000, "ood_quantile": 0.95}
+[2026-12-04 05:01] prototype_v2_wiki2_d16t5c256_baseline params=5545506 train=21232 val=2770 test=3115 vocab=20002
+[2026-12-04 05:01] prototype_v2_wiki2_d16t5c256_baseline === training (20 epochs) ===
+[2026-12-04 05:01] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 1/20: train_loss=7.0168 val_ppl=595.7983 time=16.6s
+[2026-12-04 05:02] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 2/20: train_loss=6.4394 val_ppl=463.1951 time=17.0s
+[2026-12-04 05:02] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 3/20: train_loss=6.1307 val_ppl=408.2202 time=16.6s
+[2026-12-04 05:02] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 4/20: train_loss=5.8819 val_ppl=370.1934 time=16.6s
+[2026-12-04 05:02] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 5/20: train_loss=5.6717 val_ppl=351.9776 time=16.9s
+[2026-12-04 05:03] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 6/20: train_loss=5.4942 val_ppl=349.2060 time=16.8s
+[2026-12-04 05:03] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 7/20: train_loss=5.3461 val_ppl=347.6860 time=17.0s
+[2026-12-04 05:03] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 8/20: train_loss=5.2204 val_ppl=354.3182 time=16.9s
+[2026-12-04 05:04] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 9/20: train_loss=5.1155 val_ppl=358.0252 time=16.8s
+[2026-12-04 05:04] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 10/20: train_loss=5.0247 val_ppl=363.8085 time=16.9s
+[2026-12-04 05:04] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 11/20: train_loss=4.9456 val_ppl=371.8528 time=17.1s
+[2026-12-04 05:04] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 12/20: train_loss=4.8768 val_ppl=379.2630 time=17.2s
+[2026-12-04 05:04] prototype_v2_wiki2_d16t5c256_baseline [train] early stopping at epoch 12 (patience 5)
+[2026-12-04 05:04] prototype_v2_wiki2_d16t5c256_baseline DONE best_val_ppl=347.6860 (epoch 7) test_ppl=319.9264
+[2026-12-04 06:21] === prototype_v2_wiki2_d16t5c256 start (device=mps, model=geo) ===
+[2026-12-04 06:21] prototype_v2_wiki2_d16t5c256 config: {"D": 16, "T": 5, "C": 256, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 64, "window": 16, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "cloud_hidden": 64, "point_head_hidden": 64, "beta": 0.05, "gamma": 0.3, "vocab_size": 20000, "n_train": null, "n_val": null, "n_test": null, "seed": 42, "lr": 0.001, "weight_decay": 0.0, "batch_size": 64, "pretrain_epochs": 5, "finetune_epochs": 15, "patience": 5, "kmeans_samples": 20000, "ood_quantile": 0.95}
+[2026-12-04 06:21] prototype_v2_wiki2_d16t5c256 params=5568658 train=21232 val=2770 test=3115 vocab=20002
+[2026-12-04 06:21] prototype_v2_wiki2_d16t5c256 === phase 1: pretrain (5 epochs) ===
+[2026-12-04 06:22] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 1/5: train_loss=2.2477 val_ppl=583.6330 time=57.6s
+[2026-12-04 06:23] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 2/5: train_loss=1.9797 val_ppl=465.0229 time=67.2s
+[2026-12-04 06:24] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 3/5: train_loss=1.8892 val_ppl=413.5914 time=65.7s
+[2026-12-04 06:25] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 4/5: train_loss=1.8163 val_ppl=377.1166 time=58.2s
+[2026-12-04 06:26] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 5/5: train_loss=1.7545 val_ppl=359.7633 time=57.7s
+[2026-12-04 06:26] prototype_v2_wiki2_d16t5c256 === phase 2: KMeans store init (n=20000) ===
+[2026-12-04 06:26] prototype_v2_wiki2_d16t5c256 store initialized: C=256 clusters, max_dist=0.0112, words/cluster avg=78.1
+[2026-12-04 06:26] prototype_v2_wiki2_d16t5c256 === phase 3: finetune (15 epochs) ===
+[2026-12-04 06:27] prototype_v2_wiki2_d16t5c256 [finetune] epoch 1/15: train_loss=1.7162 val_ppl=351.6563 time=57.1s
+[2026-12-04 06:28] prototype_v2_wiki2_d16t5c256 [finetune] epoch 2/15: train_loss=1.6682 val_ppl=354.1392 time=65.3s
+[2026-12-04 06:29] prototype_v2_wiki2_d16t5c256 [finetune] epoch 3/15: train_loss=1.6327 val_ppl=356.5001 time=66.8s
+[2026-12-04 06:30] prototype_v2_wiki2_d16t5c256 [finetune] epoch 4/15: train_loss=1.6020 val_ppl=360.9963 time=61.3s
+[2026-12-04 06:31] prototype_v2_wiki2_d16t5c256 [finetune] epoch 5/15: train_loss=1.5753 val_ppl=365.3684 time=54.2s
+[2026-12-04 06:32] prototype_v2_wiki2_d16t5c256 [finetune] epoch 6/15: train_loss=1.5520 val_ppl=376.1786 time=54.6s
+[2026-12-04 06:32] prototype_v2_wiki2_d16t5c256 [finetune] early stopping at epoch 6 (patience 5)
+[2026-12-04 06:32] prototype_v2_wiki2_d16t5c256 DONE best_val_ppl=351.6563 (epoch 1) test_ppl=323.5168
+[2026-12-04 06:32] === prototype_v2_wiki2_d16t5c256_baseline start (device=mps, model=baseline) ===
+[2026-12-04 06:32] prototype_v2_wiki2_d16t5c256_baseline config: {"D": 16, "T": 5, "C": 256, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 64, "window": 16, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "cloud_hidden": 64, "point_head_hidden": 64, "beta": 0.05, "gamma": 0.3, "vocab_size": 20000, "n_train": null, "n_val": null, "n_test": null, "seed": 42, "lr": 0.001, "weight_decay": 0.0, "batch_size": 64, "pretrain_epochs": 5, "finetune_epochs": 15, "patience": 5, "kmeans_samples": 20000, "ood_quantile": 0.95}
+[2026-12-04 06:32] prototype_v2_wiki2_d16t5c256_baseline params=5545506 train=21232 val=2770 test=3115 vocab=20002
+[2026-12-04 06:32] prototype_v2_wiki2_d16t5c256_baseline === training (20 epochs) ===
+[2026-12-04 06:32] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 1/20: train_loss=7.0097 val_ppl=582.2312 time=15.2s
+[2026-12-04 06:33] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 2/20: train_loss=6.4215 val_ppl=464.1105 time=14.7s
+[2026-12-04 06:33] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 3/20: train_loss=6.1171 val_ppl=409.0556 time=15.1s
+[2026-12-04 06:33] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 4/20: train_loss=5.8705 val_ppl=374.4040 time=14.8s
+[2026-12-04 06:33] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 5/20: train_loss=5.6650 val_ppl=356.5674 time=14.9s
+[2026-12-04 06:34] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 6/20: train_loss=5.4914 val_ppl=354.9042 time=14.8s
+[2026-12-04 06:34] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 7/20: train_loss=5.3470 val_ppl=353.3776 time=15.0s
+[2026-12-04 06:34] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 8/20: train_loss=5.2231 val_ppl=359.3173 time=14.9s
+[2026-12-04 06:34] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 9/20: train_loss=5.1173 val_ppl=363.2154 time=14.8s
+[2026-12-04 06:35] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 10/20: train_loss=5.0275 val_ppl=369.6544 time=14.8s
+[2026-12-04 06:35] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 11/20: train_loss=4.9490 val_ppl=378.2971 time=15.0s
+[2026-12-04 06:35] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 12/20: train_loss=4.8812 val_ppl=385.0494 time=15.1s
+[2026-12-04 06:35] prototype_v2_wiki2_d16t5c256_baseline [train] early stopping at epoch 12 (patience 5)
+[2026-12-04 06:35] prototype_v2_wiki2_d16t5c256_baseline DONE best_val_ppl=353.3776 (epoch 7) test_ppl=322.8774
+[2026-12-04 07:36] === prototype_v2_wiki2_d16t5c256 start (device=mps, model=geo) ===
+[2026-12-04 07:36] prototype_v2_wiki2_d16t5c256 config: {"D": 16, "T": 5, "C": 256, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 64, "window": 16, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "cloud_hidden": 64, "point_head_hidden": 64, "beta": 0.05, "gamma": 0.3, "vocab_size": 20000, "n_train": null, "n_val": null, "n_test": null, "seed": 42, "lr": 0.001, "weight_decay": 0.0, "batch_size": 64, "pretrain_epochs": 5, "finetune_epochs": 15, "patience": 5, "kmeans_samples": 20000, "ood_quantile": 0.95}
+[2026-12-04 07:36] prototype_v2_wiki2_d16t5c256 params=5568658 train=21232 val=2770 test=3115 vocab=20002
+[2026-12-04 07:36] prototype_v2_wiki2_d16t5c256 === phase 1: pretrain (5 epochs) ===
+[2026-12-04 07:37] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 1/5: train_loss=3.9247 val_ppl=591.9715 time=55.3s
+[2026-12-04 07:38] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 2/5: train_loss=3.7391 val_ppl=467.7753 time=56.0s
+[2026-12-04 07:39] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 3/5: train_loss=3.6420 val_ppl=415.1574 time=63.6s
+[2026-12-04 07:39] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 4/5: train_loss=3.5638 val_ppl=384.8188 time=55.6s
+[2026-12-04 07:40] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 5/5: train_loss=3.4988 val_ppl=369.1131 time=54.9s
+[2026-12-04 07:40] prototype_v2_wiki2_d16t5c256 === phase 2: KMeans store init (n=20000) ===
+[2026-12-04 07:40] prototype_v2_wiki2_d16t5c256 store initialized: C=256 clusters, max_dist=2.2281, words/cluster avg=78.1
+[2026-12-04 07:40] prototype_v2_wiki2_d16t5c256 === phase 3: finetune (15 epochs) ===
+[2026-12-04 07:41] prototype_v2_wiki2_d16t5c256 [finetune] epoch 1/15: train_loss=1.8075 val_ppl=357.0543 time=55.0s
+[2026-12-04 07:42] prototype_v2_wiki2_d16t5c256 [finetune] epoch 2/15: train_loss=1.7539 val_ppl=358.4976 time=54.2s
+[2026-12-04 07:43] prototype_v2_wiki2_d16t5c256 [finetune] epoch 3/15: train_loss=1.7158 val_ppl=359.2004 time=55.2s
+[2026-12-04 07:44] prototype_v2_wiki2_d16t5c256 [finetune] epoch 4/15: train_loss=1.6831 val_ppl=362.3152 time=56.5s
+[2026-12-04 07:45] prototype_v2_wiki2_d16t5c256 [finetune] epoch 5/15: train_loss=1.6550 val_ppl=368.7963 time=61.1s
+[2026-12-04 07:46] prototype_v2_wiki2_d16t5c256 [finetune] epoch 6/15: train_loss=1.6301 val_ppl=379.5207 time=55.1s
+[2026-12-04 07:46] prototype_v2_wiki2_d16t5c256 [finetune] early stopping at epoch 6 (patience 5)
+[2026-12-04 07:46] prototype_v2_wiki2_d16t5c256 DONE best_val_ppl=357.0543 (epoch 1) test_ppl=329.4346
+[2026-12-04 07:46] === prototype_v2_wiki2_d16t5c256_baseline start (device=mps, model=baseline) ===
+[2026-12-04 07:46] prototype_v2_wiki2_d16t5c256_baseline config: {"D": 16, "T": 5, "C": 256, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 64, "window": 16, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "cloud_hidden": 64, "point_head_hidden": 64, "beta": 0.05, "gamma": 0.3, "vocab_size": 20000, "n_train": null, "n_val": null, "n_test": null, "seed": 42, "lr": 0.001, "weight_decay": 0.0, "batch_size": 64, "pretrain_epochs": 5, "finetune_epochs": 15, "patience": 5, "kmeans_samples": 20000, "ood_quantile": 0.95}
+[2026-12-04 07:46] prototype_v2_wiki2_d16t5c256_baseline params=5545506 train=21232 val=2770 test=3115 vocab=20002
+[2026-12-04 07:46] prototype_v2_wiki2_d16t5c256_baseline === training (20 epochs) ===
+[2026-12-04 07:46] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 1/20: train_loss=7.0163 val_ppl=589.2070 time=15.6s
+[2026-12-04 07:47] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 2/20: train_loss=6.4254 val_ppl=460.8865 time=15.5s
+[2026-12-04 07:47] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 3/20: train_loss=6.1167 val_ppl=408.7512 time=15.4s
+[2026-12-04 07:47] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 4/20: train_loss=5.8702 val_ppl=372.4696 time=15.6s
+[2026-12-04 07:47] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 5/20: train_loss=5.6648 val_ppl=355.9136 time=15.4s
+[2026-12-04 07:48] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 6/20: train_loss=5.4935 val_ppl=353.6994 time=17.1s
+[2026-12-04 07:48] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 7/20: train_loss=5.3495 val_ppl=351.3163 time=17.3s
+[2026-12-04 07:48] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 8/20: train_loss=5.2265 val_ppl=358.3866 time=17.0s
+[2026-12-04 07:49] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 9/20: train_loss=5.1212 val_ppl=362.3136 time=17.3s
+[2026-12-04 07:49] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 10/20: train_loss=5.0316 val_ppl=368.6464 time=16.9s
+[2026-12-04 07:49] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 11/20: train_loss=4.9531 val_ppl=377.5032 time=15.7s
+[2026-12-04 07:49] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 12/20: train_loss=4.8839 val_ppl=384.4443 time=15.6s
+[2026-12-04 07:49] prototype_v2_wiki2_d16t5c256_baseline [train] early stopping at epoch 12 (patience 5)
+[2026-12-04 07:49] prototype_v2_wiki2_d16t5c256_baseline DONE best_val_ppl=351.3163 (epoch 7) test_ppl=324.9439
+[2026-12-04 09:28] === prototype_v2_wiki2_d16t5c256 start (device=mps, model=geo) ===
+[2026-12-04 09:28] prototype_v2_wiki2_d16t5c256 config: {"D": 16, "T": 5, "C": 256, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 64, "window": 16, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "cloud_hidden": 64, "point_head_hidden": 64, "beta": 0.05, "gamma": 0.3, "vocab_size": 20000, "n_train": null, "n_val": null, "n_test": null, "seed": 42, "lr": 0.001, "weight_decay": 0.0, "batch_size": 64, "pretrain_epochs": 5, "finetune_epochs": 15, "patience": 5, "kmeans_samples": 20000, "ood_quantile": 0.95}
+[2026-12-04 09:28] prototype_v2_wiki2_d16t5c256 params=5569682 train=21232 val=2770 test=3115 vocab=20002
+[2026-12-04 09:28] prototype_v2_wiki2_d16t5c256 === phase 1: pretrain (5 epochs) ===
+[2026-12-04 09:29] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 1/5: train_loss=3.9043 val_ppl=606.4982 time=68.0s
+[2026-12-04 09:30] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 2/5: train_loss=3.6877 val_ppl=493.8213 time=81.8s
+[2026-12-04 09:32] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 3/5: train_loss=3.5738 val_ppl=439.3273 time=81.8s
+[2026-12-04 09:33] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 4/5: train_loss=3.4874 val_ppl=409.2108 time=84.1s
+[2026-12-04 09:34] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 5/5: train_loss=3.4169 val_ppl=391.7524 time=60.6s
+[2026-12-04 09:34] prototype_v2_wiki2_d16t5c256 === phase 2: KMeans store init (n=20000) ===
+[2026-12-04 09:34] prototype_v2_wiki2_d16t5c256 store initialized: C=256 clusters, max_dist=3.1187, words/cluster avg=78.1
+[2026-12-04 09:34] prototype_v2_wiki2_d16t5c256 === phase 3: finetune (15 epochs) ===
+[2026-12-04 09:35] prototype_v2_wiki2_d16t5c256 [finetune] epoch 1/15: train_loss=2.0317 val_ppl=375.7316 time=75.1s
+[2026-12-04 09:37] prototype_v2_wiki2_d16t5c256 [finetune] epoch 2/15: train_loss=1.9720 val_ppl=373.0297 time=70.9s
+[2026-12-04 09:38] prototype_v2_wiki2_d16t5c256 [finetune] epoch 3/15: train_loss=1.9313 val_ppl=371.3435 time=74.8s
+[2026-12-04 09:39] prototype_v2_wiki2_d16t5c256 [finetune] epoch 4/15: train_loss=1.8964 val_ppl=373.7837 time=77.1s
+[2026-12-04 09:40] prototype_v2_wiki2_d16t5c256 [finetune] epoch 5/15: train_loss=1.8666 val_ppl=376.3586 time=59.8s
+[2026-12-04 09:41] prototype_v2_wiki2_d16t5c256 [finetune] epoch 6/15: train_loss=1.8408 val_ppl=385.0889 time=54.9s
+[2026-12-04 09:42] prototype_v2_wiki2_d16t5c256 [finetune] epoch 7/15: train_loss=1.8179 val_ppl=389.7650 time=55.0s
+[2026-12-04 09:43] prototype_v2_wiki2_d16t5c256 [finetune] epoch 8/15: train_loss=1.7972 val_ppl=397.7319 time=54.4s
+[2026-12-04 09:43] prototype_v2_wiki2_d16t5c256 [finetune] early stopping at epoch 8 (patience 5)
+[2026-12-04 09:43] prototype_v2_wiki2_d16t5c256 DONE best_val_ppl=371.3435 (epoch 3) test_ppl=336.7259
+[2026-12-04 09:43] === prototype_v2_wiki2_d16t5c256_baseline start (device=mps, model=baseline) ===
+[2026-12-04 09:43] prototype_v2_wiki2_d16t5c256_baseline config: {"D": 16, "T": 5, "C": 256, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 64, "window": 16, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "cloud_hidden": 64, "point_head_hidden": 64, "beta": 0.05, "gamma": 0.3, "vocab_size": 20000, "n_train": null, "n_val": null, "n_test": null, "seed": 42, "lr": 0.001, "weight_decay": 0.0, "batch_size": 64, "pretrain_epochs": 5, "finetune_epochs": 15, "patience": 5, "kmeans_samples": 20000, "ood_quantile": 0.95}
+[2026-12-04 09:43] prototype_v2_wiki2_d16t5c256_baseline params=5545506 train=21232 val=2770 test=3115 vocab=20002
+[2026-12-04 09:43] prototype_v2_wiki2_d16t5c256_baseline === training (20 epochs) ===
+[2026-12-04 09:43] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 1/20: train_loss=7.0254 val_ppl=592.1580 time=16.6s
+[2026-12-04 09:44] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 2/20: train_loss=6.4325 val_ppl=462.9473 time=18.6s
+[2026-12-04 09:44] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 3/20: train_loss=6.1268 val_ppl=410.0385 time=18.4s
+[2026-12-04 09:44] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 4/20: train_loss=5.8839 val_ppl=373.9813 time=18.5s
+[2026-12-04 09:44] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 5/20: train_loss=5.6782 val_ppl=357.2587 time=19.2s
+[2026-12-04 09:45] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 6/20: train_loss=5.5045 val_ppl=356.3525 time=19.4s
+[2026-12-04 09:45] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 7/20: train_loss=5.3583 val_ppl=353.1736 time=21.7s
+[2026-12-04 09:46] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 8/20: train_loss=5.2345 val_ppl=360.9630 time=22.7s
+[2026-12-04 09:46] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 9/20: train_loss=5.1300 val_ppl=364.1749 time=21.3s
+[2026-12-04 09:46] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 10/20: train_loss=5.0397 val_ppl=371.2668 time=21.1s
+[2026-12-04 09:47] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 11/20: train_loss=4.9612 val_ppl=379.0142 time=21.6s
+[2026-12-04 09:47] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 12/20: train_loss=4.8923 val_ppl=386.7204 time=20.8s
+[2026-12-04 09:47] prototype_v2_wiki2_d16t5c256_baseline [train] early stopping at epoch 12 (patience 5)
+[2026-12-04 09:47] prototype_v2_wiki2_d16t5c256_baseline DONE best_val_ppl=353.1736 (epoch 7) test_ppl=324.3927
+[2026-12-04 10:52] === prototype_v2_wiki2_d16t5c256 start (device=mps, model=geo) ===
+[2026-12-04 10:52] prototype_v2_wiki2_d16t5c256 config: {"D": 16, "T": 5, "C": 256, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 64, "window": 16, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "cloud_hidden": 64, "point_head_hidden": 64, "beta": 0.05, "gamma": 0.3, "vocab_size": 20000, "n_train": null, "n_val": null, "n_test": null, "seed": 42, "lr": 0.001, "weight_decay": 0.0, "batch_size": 64, "pretrain_epochs": 10, "finetune_epochs": 15, "patience": 5, "kmeans_samples": 20000, "ood_quantile": 0.95}
+[2026-12-04 10:52] prototype_v2_wiki2_d16t5c256 params=5570706 train=21232 val=2770 test=3115 vocab=20002
+[2026-12-04 10:52] prototype_v2_wiki2_d16t5c256 === phase 1: pretrain (10 epochs) ===
+[2026-12-04 10:53] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 1/10: train_loss=3.9033 val_ppl=605.7400 time=55.6s
+[2026-12-04 10:54] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 2/10: train_loss=3.6821 val_ppl=488.8938 time=65.9s
+[2026-12-04 10:56] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 3/10: train_loss=3.5690 val_ppl=439.0813 time=65.8s
+[2026-12-04 10:57] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 4/10: train_loss=3.4829 val_ppl=407.6613 time=62.0s
+[2026-12-04 10:58] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 5/10: train_loss=3.4114 val_ppl=390.2761 time=57.4s
+[2026-12-04 10:59] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 6/10: train_loss=3.3517 val_ppl=390.7896 time=65.5s
+[2026-12-04 11:00] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 7/10: train_loss=3.3008 val_ppl=384.9698 time=66.3s
+[2026-12-04 11:01] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 8/10: train_loss=3.2574 val_ppl=393.8766 time=68.5s
+[2026-12-04 11:02] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 9/10: train_loss=3.2206 val_ppl=394.7506 time=55.5s
+[2026-12-04 11:03] prototype_v2_wiki2_d16t5c256 [pretrain] epoch 10/10: train_loss=3.1885 val_ppl=401.8781 time=55.1s
+[2026-12-04 11:03] prototype_v2_wiki2_d16t5c256 === phase 2: KMeans store init (n=20000) ===
+[2026-12-04 11:03] prototype_v2_wiki2_d16t5c256 store initialized: C=256 clusters, max_dist=3.3682, words/cluster avg=78.1
+[2026-12-04 11:03] prototype_v2_wiki2_d16t5c256 === phase 3: finetune (15 epochs) ===
+[2026-12-04 11:04] prototype_v2_wiki2_d16t5c256 [finetune] epoch 1/15: train_loss=2.0393 val_ppl=374.2880 time=55.7s
+[2026-12-04 11:05] prototype_v2_wiki2_d16t5c256 [finetune] epoch 2/15: train_loss=1.9875 val_ppl=379.0912 time=54.9s
+[2026-12-04 11:06] prototype_v2_wiki2_d16t5c256 [finetune] epoch 3/15: train_loss=1.9559 val_ppl=382.6256 time=64.4s
+[2026-12-04 11:07] prototype_v2_wiki2_d16t5c256 [finetune] epoch 4/15: train_loss=1.9291 val_ppl=385.6819 time=64.9s
+[2026-12-04 11:08] prototype_v2_wiki2_d16t5c256 [finetune] epoch 5/15: train_loss=1.9055 val_ppl=389.6497 time=65.9s
+[2026-12-04 11:09] prototype_v2_wiki2_d16t5c256 [finetune] epoch 6/15: train_loss=1.8844 val_ppl=399.3279 time=61.0s
+[2026-12-04 11:09] prototype_v2_wiki2_d16t5c256 [finetune] early stopping at epoch 6 (patience 5)
+[2026-12-04 11:09] prototype_v2_wiki2_d16t5c256 DONE best_val_ppl=374.2880 (epoch 1) test_ppl=343.1766
+[2026-12-04 11:09] === prototype_v2_wiki2_d16t5c256_baseline start (device=mps, model=baseline) ===
+[2026-12-04 11:09] prototype_v2_wiki2_d16t5c256_baseline config: {"D": 16, "T": 5, "C": 256, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 64, "window": 16, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "cloud_hidden": 64, "point_head_hidden": 64, "beta": 0.05, "gamma": 0.3, "vocab_size": 20000, "n_train": null, "n_val": null, "n_test": null, "seed": 42, "lr": 0.001, "weight_decay": 0.0, "batch_size": 64, "pretrain_epochs": 10, "finetune_epochs": 15, "patience": 5, "kmeans_samples": 20000, "ood_quantile": 0.95}
+[2026-12-04 11:09] prototype_v2_wiki2_d16t5c256_baseline params=5545506 train=21232 val=2770 test=3115 vocab=20002
+[2026-12-04 11:09] prototype_v2_wiki2_d16t5c256_baseline === training (25 epochs) ===
+[2026-12-04 11:09] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 1/25: train_loss=7.0183 val_ppl=596.0793 time=15.5s
+[2026-12-04 11:09] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 2/25: train_loss=6.4446 val_ppl=467.3603 time=15.1s
+[2026-12-04 11:10] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 3/25: train_loss=6.1361 val_ppl=411.0835 time=14.9s
+[2026-12-04 11:10] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 4/25: train_loss=5.8862 val_ppl=371.3819 time=15.1s
+[2026-12-04 11:10] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 5/25: train_loss=5.6752 val_ppl=353.1779 time=15.0s
+[2026-12-04 11:10] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 6/25: train_loss=5.5002 val_ppl=349.9818 time=15.1s
+[2026-12-04 11:11] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 7/25: train_loss=5.3527 val_ppl=348.8453 time=15.0s
+[2026-12-04 11:11] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 8/25: train_loss=5.2274 val_ppl=355.2186 time=15.2s
+[2026-12-04 11:11] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 9/25: train_loss=5.1222 val_ppl=357.3696 time=15.3s
+[2026-12-04 11:12] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 10/25: train_loss=5.0321 val_ppl=364.0535 time=15.5s
+[2026-12-04 11:12] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 11/25: train_loss=4.9526 val_ppl=371.5730 time=16.4s
+[2026-12-04 11:12] prototype_v2_wiki2_d16t5c256_baseline [train] epoch 12/25: train_loss=4.8834 val_ppl=379.2703 time=16.5s
+[2026-12-04 11:12] prototype_v2_wiki2_d16t5c256_baseline [train] early stopping at epoch 12 (patience 5)
+[2026-12-04 11:12] prototype_v2_wiki2_d16t5c256_baseline DONE best_val_ppl=348.8453 (epoch 7) test_ppl=318.8929

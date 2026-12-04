@@ -2,7 +2,7 @@
 
 > Her oturum başında okunur. Ağır log/checkpoint/kod incelemesi alan agent'larında kalır.
 > Güncelleme protokolü: `AGENTS.md` §5. Dosya bütçesi: en çok 150 satır.
-> Son güncelleme: 2026-12-04 13:25 — prototype_v2 (patent v2) gerçek sayılarla bitti; canlı run yok
+> Son güncelleme: 2026-12-05 01:30 — patent v2.1 (vekil geri bildirimi düzeltmeleri + prototype kayıtları + zip); [0286] lookup tanısı kalıcı kayıtla yeniden koştu (`prototype_v2/results/lm_lookup_diag.json`); canlı run yok
 
 ## Bir Cümle
 
@@ -19,7 +19,7 @@ gradyan geri yayılımı olmadan eğitmeyi araştırır.
 
 | Tarih | Run | Tek satır sonuç | Ders | Log |
 |---|---|---|---|---|
-| 2026-12-04 | prototype_v2 patent prototipi (SST-2 20K/5K/2K + WikiText-2, seed=42, 80/10/10) | SST-2: geo test_acc 0.8545 vs base 0.8630 (`prototype_v2/results/summary.json:4,9`); OOD AUROC 0.583 vs 0.620 (`prototype_v2/results/ood_auroc.json:2,17`); ECE 0.052 vs 0.090 (`summary.json:45,50`). WikiText-2: PPL 343.18 vs 318.89 (`prototype_v2/results/lm_test_ppl.json:3,7`); geo-lookup top-1 0.87% vs 17.57% (`lm_geometric_accuracy.json:3,8`); OOD 0.716 vs 0.643 (`lm_ood_auroc.json:2,16`); ECE 0.937 vs 0.011 (`lm_ece.json:3,8`). | Geometrik lookup dejener: 3024 pozisyon örneğinde 151 distinct kelime, gerçek next word %1.1'de en yakın attractor (diag, bu oturum); OOD sinyali native + rekabetçi; inference head 330,352 vs 2,580,258 param (~7.8x, `lm_head_params.json:3-5`). Patent v2 [0284]–[0289] gerçek sayılarla yeniden yazıldı (28 sayfa PDF). | `prototype_v2/results/` |
+| 2026-12-04 | prototype_v2 patent prototipi (SST-2 20K/5K/2K + WikiText-2, seed=42, 80/10/10) | SST-2: geo test_acc 0.8545 vs base 0.8630 (`prototype_v2/results/summary.json:4,9`); OOD AUROC 0.583 vs 0.620 (`prototype_v2/results/ood_auroc.json:2,17`); ECE 0.052 vs 0.090 (`summary.json:45,50`). WikiText-2: PPL 343.18 vs 318.89 (`prototype_v2/results/lm_test_ppl.json:3,7`); geo-lookup top-1 0.87% vs 17.57% (`lm_geometric_accuracy.json:3,8`); OOD 0.716 vs 0.643 (`lm_ood_auroc.json:2,16`); ECE 0.937 vs 0.011 (`lm_ece.json:3,8`). | Geometrik lookup dejener: tam test 196.245 pozisyonda 709 distinct kelime / 20.002, en sık çıkan kelime tüm pozisyonların %14,0'ı (`prototype_v2/results/lm_lookup_diag.json`); OOD sinyali native + rekabetçi; inference head 330,352 vs 2,580,258 param (~7.8x, `lm_head_params.json:3-5`). Patent v2 [0284]–[0289] gerçek sayılarla yeniden yazıldı (28 sayfa PDF). 5 Ara: v2.1 (vekil geri bildirimi düzeltmeleri, 29 sayfa, `patentson/v2/DUZELTME_NOTU_vekil_geribildirimu.md`).| `prototype_v2/results/` |
 | 2026-11-19 | R8 QUANN pair/freeze vs kontrol (20K cümle, 10 epoch, seed=42, split 80/10/10; `logs/run_r8_quann_pair.log:30`, `logs/run_r8_pair_freeze_only.log:12`) | heldout_PPL: kontrol 19770.644 (`logs/run_r8_quann_pair.log:30`) — vocab 20000 uniform referansının hemen altında (`logs/run_r8_quann_pair.log:27`); pair-freeze 5233.4086 (`logs/run_r8_pair_freeze_only.log:12`), pair-kanalı 86080 parametre seçili (`logs/run_r8_pair_freeze_only.log:11`). delta_cand iki kolda da ~1e-8 mertebesinde: 6.787478e-08 (`logs/run_r8_quann_pair.log:30`), -6.8909588e-09 (`logs/run_r8_pair_freeze_only.log:12`). | Kontrol kolu uniform (~vocab) seviyede; varyant belirgin altında — tek seed, tek kol tekrarı, tekrar gerektirir. delta_cand PPL farkını yansıtmadı; sebep doğrulanmadı. Kontrol kolu sonucundan sonra `Killed: 9` aldı (sebep doğrulanmadı); varyant ayrı kuyrukla koştu, protokoller argüman düzeyinde birebir (`training/shell/run_r8_quann_pair.sh:37,43`; tester 6/6 ✓). | `logs/run_r8_quann_pair.log`; `logs/run_r8_pair_freeze_only.log` |
 | 2026-11-18 | R7 cloud-attn held-out (eval-only, protokol `logs/run_r7_cloud_attn_heldout.log:11`) | R4 kontrolleri heldout_PPL: D32 69.7113 (`logs/run_r7_cloud_attn_heldout.log:14`), D64 69.1251 (`logs/run_r7_cloud_attn_heldout.log:17`); R2_attn kolları 61438.8713 (`logs/run_r7_cloud_attn_heldout.log:19`), 110738.9649 (`logs/run_r7_cloud_attn_heldout.log:21`), 991073.3084 (`logs/run_r7_cloud_attn_heldout.log:23`) — üçünden de önce legacy pos_enc remap uyarısı (`logs/run_r7_cloud_attn_heldout.log:18`). | Değerlendirme hattı sağlam: R4 kontrolleri aynı protokolün orijinal duel koşusuyla aynı mertebede — D32 61.94 (`logs/run_r4_resume.log:67`), D64 61.19 (`logs/run_r4_resume.log:70`). R2 attention sayıları bu kıyas için GEÇERSİZ: legacy forward uyumsuzluğu (`cloudlm/model.py:267-285`; bkz. yukarıda 814a468 notu); sapmanın kesin nedeni doğrulanmadı. | `logs/run_r7_cloud_attn_heldout.log` |
 | 2026-11-18 | R6 pool/encoder katkıları, seed=43 (queue HEAD `7e13dae`, `logs/run_r6_pool_enc.log:2`; masked_pool / unshared flags `logs/run_r6_maskpool_s43.log:5`, `logs/run_r6_unshared_s43.log:5`, `logs/run_r6_both_s43.log:5`) | Held-out TEST: maskpool 3.6431 (Δ+0.0095), unshared 3.6363 (Δ+0.0027), both 3.6762 (Δ+0.0426), kontrol 3.6336 (`logs/run_r6_maskpool_s43.log:588`; `logs/run_r6_unshared_s43.log:456`; `logs/run_r6_both_s43.log:412`; kontrol `logs/run_r5_seed2_memory_stablesz_s43.log:631`; Δ hesapları bu TEST değerlerinden). | Üç varyant da kontrolün gerisinde; tek seedde katkı negatif/yararsız, neden doğrulanmadı. | `logs/run_r6_maskpool_s43.log`; `logs/run_r6_unshared_s43.log`; `logs/run_r6_both_s43.log` |
@@ -99,8 +99,14 @@ Detay: `quann_cloud/REVISION.md`.
   yazıldı (SST-2 + WikiText-2 + geometric query); `patent_v2.pdf`/`.docx` yeniden üretildi
   (28 sayfa), avukat zip'i + düzeltme notu güncellendi
   (`patentson/Quann_CloudLM_Patent_Basvurulari_v1_v2.zip`).
+- Tamamlandı (5 Ara): patent v2.1 — vekil geri bildirimi (4 nokta) düzeltildi: QUANN
+  → türevsiz aday-kabul (kod `qcloud_quann.py:207-234`), Tablo 1 illüstratif +
+  512→256 point head, [0224] max_dist + olasılık cümlesi, CROSS-REFERENCE yer
+  tutucuları kaldırıldı, prototype kayıtları zip'e eklendi; 29 sayfa PDF,
+  `patentson/v2/DUZELTME_NOTU_vekil_geribildirimu.md` + vekil yanıt taslağı
+  (`patentson/vekil_yanit_taslak.md`, gönderim bekliyor).
 - Geometrik lookup araştırma sorusu: 16 boyutlu uzayda 20K kelime için top-1 0.87%
-  (dejener: 151 distinct kelime). Adaylar: D artırma, lookup/loss değişikliği — kullanıcı kararı.
+  (dejener: 709 distinct kelime, tam test — `prototype_v2/results/lm_lookup_diag.json`). Adaylar: D artırma, lookup/loss değişikliği — kullanıcı kararı.
 - Kara Kutu P1: kutu eşiği kararı (A/B/C, `docs/KARA_KUTU_PLAN.md` §9) bekliyor.
 - Kullanıcı D=128'i önceliklendirirse kapasite adayı olarak ayrıca dene.
 
@@ -123,7 +129,8 @@ Detay: `quann_cloud/REVISION.md`.
 - Vekil taslağı kullanici onayıyla üretiliyor → `docs/patent/vekil_v1/` (18 Kas);
   final_v3 dosyaları ve `son_draft.zip` dokunulmaz.
 - Patent v2 (geometrik konverjans): `patentson/v2/` — 4 Ara'da [0284]–[0289] gerçek
-  prototip sayılarıyla güncellendi; kaynak `prototype_v2/results/`.
+  prototip sayılarıyla güncellendi; 5 Ara'da v2.1 (vekil geri bildirimi düzeltmeleri,
+  `patentson/v2/NOTLAR.md`); kaynak `prototype_v2/results/`.
 
 ## Alt-Proje Kanıt Pointer'ları
 

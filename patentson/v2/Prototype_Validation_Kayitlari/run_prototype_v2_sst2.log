@@ -1,0 +1,170 @@
+[2026-12-03 01:53] === prototype_v2_sst2_smoke500 SMOKE start (device=mps) ===
+[2026-12-03 01:53] prototype_v2_sst2_smoke500 params=2973696 train=500 val=200 test=200 vocab=1848
+[2026-12-03 01:54] prototype_v2_sst2_smoke500 1 epoch done, last loss=3.8490
+[2026-12-03 02:11] === prototype_v2_sst2_smoke500 SMOKE start (device=mps) ===
+[2026-12-03 02:11] prototype_v2_sst2_smoke500 params=2973696 train=500 val=200 test=200 vocab=1848
+[2026-12-03 02:11] prototype_v2_sst2_smoke500 1 epoch done, last loss=1.9493
+[2026-12-03 02:11] prototype_v2_sst2_smoke500 SMOKE metrics: test_acc=0.4750 ood_auroc=0.4936 ece=0.1555 query(n=0): flip/rem=nan var_inc/rem=nan avg_critical=nan
+[2026-12-03 02:11] === prototype_v2_sst2_smoke500 SMOKE FAIL ===
+[2026-12-03 02:58] === prototype_v2_sst2_smoke500 SMOKE start (device=mps) ===
+[2026-12-03 02:58] prototype_v2_sst2_smoke500 params=2973696 train=500 val=200 test=200 vocab=1848
+[2026-12-03 02:58] prototype_v2_sst2_smoke500 1 epoch done, last loss=2.4160
+[2026-12-03 02:59] prototype_v2_sst2_smoke500 SMOKE metrics: test_acc=0.4750 ood_auroc=0.4697 ece=0.1854 query(n=20): flip/rem=0.0000 var_inc/rem=0.0000 avg_critical=0.00
+[2026-12-03 02:59] === prototype_v2_sst2_smoke500 SMOKE PASS ===
+[2026-12-03 03:44] === prototype_v2_sst2_d16t5k2 start (device=mps, model=geo) ===
+[2026-12-03 03:44] prototype_v2_sst2_d16t5k2 config: {"D": 16, "T": 5, "K": 2, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 32, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "alpha": 0.1, "beta": 0.05, "n_train": 20000, "n_val": 5000, "n_test": 2000, "vocab_size": 20000, "seed": 42, "lr": 0.001, "weight_decay": 0.01, "batch_size": 64, "max_epochs": 10, "patience": 3, "delta_var": 0.05, "delta_conf": 0.05, "ood_quantile": 0.95}
+[2026-12-03 03:44] prototype_v2_sst2_d16t5k2 params=2973696 train=20000 val=5000 test=2000 vocab=12755
+[2026-12-03 03:46] === prototype_v2_sst2_d16t5k2 start (device=mps, model=geo) ===
+[2026-12-03 03:46] prototype_v2_sst2_d16t5k2 config: {"D": 16, "T": 5, "K": 2, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 32, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "alpha": 0.1, "beta": 0.05, "n_train": 20000, "n_val": 5000, "n_test": 2000, "vocab_size": 20000, "seed": 42, "lr": 0.001, "weight_decay": 0.01, "batch_size": 64, "max_epochs": 10, "patience": 3, "delta_var": 0.05, "delta_conf": 0.05, "ood_quantile": 0.95}
+[2026-12-03 03:46] prototype_v2_sst2_d16t5k2 params=2973696 train=20000 val=5000 test=2000 vocab=12755
+[2026-12-03 03:46] prototype_v2_sst2_d16t5k2 epoch 1/10: train_acc=0.5490 val_acc=0.5504 train_loss=2.4200 time=9.1s
+[2026-12-03 03:46] prototype_v2_sst2_d16t5k2 epoch 2/10: train_acc=0.5566 val_acc=0.5394 train_loss=0.5393 time=7.8s
+[2026-12-03 03:46] prototype_v2_sst2_d16t5k2 epoch 3/10: train_acc=0.5464 val_acc=0.5372 train_loss=0.0992 time=7.7s
+[2026-12-03 03:46] prototype_v2_sst2_d16t5k2 epoch 4/10: train_acc=0.5451 val_acc=0.5370 train_loss=0.0513 time=8.0s
+[2026-12-03 03:46] prototype_v2_sst2_d16t5k2 early stopping at epoch 4 (patience 3)
+[2026-12-03 03:46] prototype_v2_sst2_d16t5k2 DONE best_val_acc=0.5504 (epoch 1) test_acc=0.5395
+[2026-12-03 03:46] === prototype_v2_sst2_d16t5k2_baseline start (device=mps, model=baseline) ===
+[2026-12-03 03:46] prototype_v2_sst2_d16t5k2_baseline config: {"D": 16, "T": 5, "K": 2, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 32, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "alpha": 0.1, "beta": 0.05, "n_train": 20000, "n_val": 5000, "n_test": 2000, "vocab_size": 20000, "seed": 42, "lr": 0.001, "weight_decay": 0.01, "batch_size": 64, "max_epochs": 10, "patience": 3, "delta_var": 0.05, "delta_conf": 0.05, "ood_quantile": 0.95}
+[2026-12-03 03:47] prototype_v2_sst2_d16t5k2_baseline params=2961410 train=20000 val=5000 test=2000 vocab=12755
+[2026-12-03 03:47] prototype_v2_sst2_d16t5k2_baseline epoch 1/10: train_acc=0.5596 val_acc=0.5654 train_loss=0.6614 time=5.7s
+[2026-12-03 03:47] prototype_v2_sst2_d16t5k2_baseline epoch 2/10: train_acc=0.5703 val_acc=0.5500 train_loss=0.6539 time=4.4s
+[2026-12-03 03:47] prototype_v2_sst2_d16t5k2_baseline epoch 3/10: train_acc=0.5686 val_acc=0.5424 train_loss=0.6533 time=4.3s
+[2026-12-03 03:47] prototype_v2_sst2_d16t5k2_baseline epoch 4/10: train_acc=0.5667 val_acc=0.5374 train_loss=0.6548 time=4.3s
+[2026-12-03 03:47] prototype_v2_sst2_d16t5k2_baseline early stopping at epoch 4 (patience 3)
+[2026-12-03 03:47] prototype_v2_sst2_d16t5k2_baseline DONE best_val_acc=0.5654 (epoch 1) test_acc=0.5700
+[2026-12-03 03:47] === prototype_v2_sst2_d16t5k2 evaluate start ===
+[2026-12-03 03:48] prototype_v2_sst2_d16t5k2 evaluate: test_acc=0.5395 ood_auroc=0.5110 ece=0.2919 query_examples=1879
+[2026-12-03 03:48] === prototype_v2_sst2_d16t5k2 evaluate done ===
+[2026-12-03 03:48] === prototype_v2_sst2_d16t5k2_baseline evaluate start ===
+[2026-12-03 08:31] === prototype_v2_sst2_smoke500 SMOKE start (device=mps) ===
+[2026-12-03 08:31] prototype_v2_sst2_smoke500 params=2973696 train=500 val=200 test=200 vocab=1801
+[2026-12-03 08:31] prototype_v2_sst2_smoke500 1 epoch done, last loss=1.7720
+[2026-12-03 08:31] prototype_v2_sst2_smoke500 SMOKE metrics: test_acc=0.5300 ood_auroc=0.5241 ece=0.0436 query(n=18): flip/rem=0.0000 var_inc/rem=0.0000 avg_critical=0.00
+[2026-12-03 08:31] === prototype_v2_sst2_smoke500 SMOKE PASS ===
+[2026-12-03 09:06] === prototype_v2_sst2_d16t5k2 start (device=mps, model=geo) ===
+[2026-12-03 09:06] === prototype_v2_sst2_d16t5k2 start (device=mps, model=geo) ===
+[2026-12-03 09:06] prototype_v2_sst2_d16t5k2 config: {"D": 16, "T": 5, "K": 2, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 32, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "alpha": 0.1, "beta": 0.05, "n_train": 20000, "n_val": 5000, "n_test": 2000, "vocab_size": 20000, "seed": 42, "lr": 0.003, "weight_decay": 0.0, "batch_size": 64, "max_epochs": 10, "patience": 3, "delta_var": 0.05, "delta_conf": 0.05, "ood_quantile": 0.95}
+[2026-12-03 09:06] prototype_v2_sst2_d16t5k2 config: {"D": 16, "T": 5, "K": 2, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 32, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "alpha": 0.1, "beta": 0.05, "n_train": 20000, "n_val": 5000, "n_test": 2000, "vocab_size": 20000, "seed": 42, "lr": 0.003, "weight_decay": 0.0, "batch_size": 64, "max_epochs": 10, "patience": 3, "delta_var": 0.05, "delta_conf": 0.05, "ood_quantile": 0.95}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-03 09:06] prototype_v2_sst2_d16t5k2 params=2973696 train=20000 val=5000 test=2000 vocab=12270
+[2026-12-03 09:06] prototype_v2_sst2_d16t5k2 params=2973696 train=20000 val=5000 test=2000 vocab=12270
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 1/10: train_acc=0.6847 val_acc=0.7768 train_loss=1.5166 time=8.1s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 1/10: train_acc=0.6847 val_acc=0.7768 train_loss=1.5166 time=8.1s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 2/10: train_acc=0.8301 val_acc=0.7894 train_loss=0.0486 time=7.7s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 2/10: train_acc=0.8301 val_acc=0.7894 train_loss=0.0486 time=7.7s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 3/10: train_acc=0.8505 val_acc=0.7982 train_loss=0.0471 time=7.6s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 3/10: train_acc=0.8505 val_acc=0.7982 train_loss=0.0471 time=7.6s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 4/10: train_acc=0.8723 val_acc=0.8102 train_loss=0.0462 time=7.5s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 4/10: train_acc=0.8723 val_acc=0.8102 train_loss=0.0462 time=7.5s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 5/10: train_acc=0.8901 val_acc=0.8118 train_loss=0.0452 time=7.6s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 5/10: train_acc=0.8901 val_acc=0.8118 train_loss=0.0452 time=7.6s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 6/10: train_acc=0.9036 val_acc=0.8252 train_loss=0.0442 time=7.5s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 6/10: train_acc=0.9036 val_acc=0.8252 train_loss=0.0442 time=7.5s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 7/10: train_acc=0.9108 val_acc=0.8346 train_loss=0.0436 time=7.7s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 7/10: train_acc=0.9108 val_acc=0.8346 train_loss=0.0436 time=7.7s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 8/10: train_acc=0.9225 val_acc=0.8420 train_loss=0.0426 time=7.7s
+[2026-12-03 09:07] prototype_v2_sst2_d16t5k2 epoch 8/10: train_acc=0.9225 val_acc=0.8420 train_loss=0.0426 time=7.7s
+[2026-12-03 09:08] prototype_v2_sst2_d16t5k2 epoch 9/10: train_acc=0.9254 val_acc=0.8496 train_loss=0.0423 time=7.8s
+[2026-12-03 09:08] prototype_v2_sst2_d16t5k2 epoch 9/10: train_acc=0.9254 val_acc=0.8496 train_loss=0.0423 time=7.8s
+[2026-12-03 09:08] prototype_v2_sst2_d16t5k2 epoch 10/10: train_acc=0.9295 val_acc=0.8544 train_loss=0.0417 time=7.9s
+[2026-12-03 09:08] prototype_v2_sst2_d16t5k2 epoch 10/10: train_acc=0.9295 val_acc=0.8544 train_loss=0.0417 time=7.9s
+[2026-12-03 09:08] prototype_v2_sst2_d16t5k2 DONE best_val_acc=0.8544 (epoch 10) test_acc=0.8545
+[2026-12-03 09:08] prototype_v2_sst2_d16t5k2 DONE best_val_acc=0.8544 (epoch 10) test_acc=0.8545
+[2026-12-03 09:11] === prototype_v2_sst2_d16t5k2_baseline start (device=mps, model=baseline) ===
+[2026-12-03 09:11] === prototype_v2_sst2_d16t5k2_baseline start (device=mps, model=baseline) ===
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline config: {"D": 16, "T": 5, "K": 2, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 32, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "alpha": 0.1, "beta": 0.05, "n_train": 20000, "n_val": 5000, "n_test": 2000, "vocab_size": 20000, "seed": 42, "lr": 0.003, "weight_decay": 0.0, "batch_size": 64, "max_epochs": 10, "patience": 3, "delta_var": 0.05, "delta_conf": 0.05, "ood_quantile": 0.95}
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline config: {"D": 16, "T": 5, "K": 2, "d_model": 128, "n_layers": 2, "n_heads": 4, "d_ff": 512, "max_len": 32, "dropout": 0.1, "proj_hidden": 64, "evo_hidden": 64, "tau": 1.0, "eta": 0.1, "alpha": 0.1, "beta": 0.05, "n_train": 20000, "n_val": 5000, "n_test": 2000, "vocab_size": 20000, "seed": 42, "lr": 0.003, "weight_decay": 0.0, "batch_size": 64, "max_epochs": 10, "patience": 3, "delta_var": 0.05, "delta_conf": 0.05, "ood_quantile": 0.95}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline params=2961410 train=20000 val=5000 test=2000 vocab=12270
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline params=2961410 train=20000 val=5000 test=2000 vocab=12270
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 1/10: train_acc=0.6870 val_acc=0.7888 train_loss=0.5850 time=4.3s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 1/10: train_acc=0.6870 val_acc=0.7888 train_loss=0.5850 time=4.3s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 2/10: train_acc=0.8490 val_acc=0.8456 train_loss=0.3522 time=4.3s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 2/10: train_acc=0.8490 val_acc=0.8456 train_loss=0.3522 time=4.3s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 3/10: train_acc=0.9073 val_acc=0.8536 train_loss=0.2352 time=4.3s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 3/10: train_acc=0.9073 val_acc=0.8536 train_loss=0.2352 time=4.3s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 4/10: train_acc=0.9378 val_acc=0.8614 train_loss=0.1672 time=4.2s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 4/10: train_acc=0.9378 val_acc=0.8614 train_loss=0.1672 time=4.2s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 5/10: train_acc=0.9525 val_acc=0.8636 train_loss=0.1294 time=4.2s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 5/10: train_acc=0.9525 val_acc=0.8636 train_loss=0.1294 time=4.2s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 6/10: train_acc=0.9641 val_acc=0.8682 train_loss=0.0993 time=4.2s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 6/10: train_acc=0.9641 val_acc=0.8682 train_loss=0.0993 time=4.2s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 7/10: train_acc=0.9719 val_acc=0.8550 train_loss=0.0816 time=4.3s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 7/10: train_acc=0.9719 val_acc=0.8550 train_loss=0.0816 time=4.3s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 8/10: train_acc=0.9751 val_acc=0.8624 train_loss=0.0698 time=4.3s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 8/10: train_acc=0.9751 val_acc=0.8624 train_loss=0.0698 time=4.3s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 9/10: train_acc=0.9765 val_acc=0.8610 train_loss=0.0652 time=4.4s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline epoch 9/10: train_acc=0.9765 val_acc=0.8610 train_loss=0.0652 time=4.4s
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline early stopping at epoch 9 (patience 3)
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline early stopping at epoch 9 (patience 3)
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline DONE best_val_acc=0.8682 (epoch 6) test_acc=0.8630
+[2026-12-03 09:11] prototype_v2_sst2_d16t5k2_baseline DONE best_val_acc=0.8682 (epoch 6) test_acc=0.8630
+[2026-12-03 09:13] === prototype_v2_sst2_d16t5k2 evaluate start ===
+[2026-12-03 09:13] === prototype_v2_sst2_d16t5k2 evaluate start ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-03 09:14] prototype_v2_sst2_d16t5k2 evaluate: test_acc=0.8545 ood_auroc=0.5228 ece=0.0523 query_examples=1891
+[2026-12-03 09:14] prototype_v2_sst2_d16t5k2 evaluate: test_acc=0.8545 ood_auroc=0.5228 ece=0.0523 query_examples=1891
+[2026-12-03 09:14] === prototype_v2_sst2_d16t5k2 evaluate done ===
+[2026-12-03 09:14] === prototype_v2_sst2_d16t5k2 evaluate done ===
+[2026-12-03 09:16] === prototype_v2_sst2_d16t5k2_baseline evaluate start ===
+[2026-12-03 09:16] === prototype_v2_sst2_d16t5k2_baseline evaluate start ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-03 09:16] prototype_v2_sst2_d16t5k2_baseline evaluate: test_acc=0.8630 energy_auroc=0.5456 ece=0.0904
+[2026-12-03 09:16] prototype_v2_sst2_d16t5k2_baseline evaluate: test_acc=0.8630 energy_auroc=0.5456 ece=0.0904
+[2026-12-03 09:16] === prototype_v2_sst2_d16t5k2_baseline evaluate done ===
+[2026-12-03 09:16] === prototype_v2_sst2_d16t5k2_baseline evaluate done ===
+[2026-12-04 02:12] === prototype_v2_sst2_smoke500 SMOKE start (device=mps) ===
+[2026-12-04 02:12] prototype_v2_sst2_smoke500 params=2973696 train=500 val=200 test=200 vocab=1801
+[2026-12-04 02:12] prototype_v2_sst2_smoke500 1 epoch done, last loss=2.7270
+[2026-12-04 02:12] prototype_v2_sst2_smoke500 SMOKE metrics: test_acc=0.5250 ood_auroc=0.5084 ece=0.0843 query(n=18): flip/rem=0.0000 var_inc/rem=0.0000 avg_critical=0.00
+[2026-12-04 02:12] === prototype_v2_sst2_smoke500 SMOKE PASS ===
+[2026-12-04 02:28] === prototype_v2_sst2_d16t5k2 evaluate start ===
+[2026-12-04 03:02] === prototype_v2_sst2_d16t5k2 evaluate start ===
+[2026-12-04 03:02] prototype_v2_sst2_d16t5k2 evaluate: test_acc=0.8545 ood_auroc=0.5830 per_variant={"shuffle": 0.4941875, "replace": 0.518548125, "heavy": 0.5860099999999999, "char": 0.55492875, "domain": 0.7615637500000001} ece=0.0523 query_examples=1891
+[2026-12-04 03:02] === prototype_v2_sst2_d16t5k2 evaluate done ===
+[2026-12-04 03:02] === prototype_v2_sst2_d16t5k2_baseline evaluate start ===
+[2026-12-04 03:03] prototype_v2_sst2_d16t5k2_baseline evaluate: test_acc=0.8630 energy_auroc=0.6195 per_variant={"shuffle": 0.54125, "replace": 0.57016875, "heavy": 0.652081875, "char": 0.6535224999999999, "domain": 0.68054} ece=0.0904
+[2026-12-04 03:03] === prototype_v2_sst2_d16t5k2_baseline evaluate done ===
+[2026-12-04 03:19] === prototype_v2_wiki2_d16t5c256 evaluate start ===
+[2026-12-04 03:28] === prototype_v2_wiki2_d16t5c256 evaluate start ===
+[2026-12-04 03:42] === prototype_v2_wiki2_d16t5c256 evaluate start ===
+[2026-12-04 03:58] === prototype_v2_wiki2_d16t5c256 evaluate start ===
+[2026-12-04 03:59] prototype_v2_wiki2_d16t5c256 evaluate: test_ppl=464.6805 geo_acc=0.0001 ood_auroc=0.6105 per_variant={"shuffle": 0.5048210272873195, "replace": 0.40677327447833067, "heavy": 0.5844028892455858, "char": 0.9750441412520064, "domain": 0.5652649719412196} ece=0.9414
+[2026-12-04 03:59] === prototype_v2_wiki2_d16t5c256 evaluate done ===
+[2026-12-04 03:59] === prototype_v2_wiki2_d16t5c256_baseline evaluate start ===
+[2026-12-04 04:00] prototype_v2_wiki2_d16t5c256_baseline evaluate: test_ppl=450.4321 acc=0.1512 energy_auroc=0.7612 per_variant={"shuffle": 0.5078832263242375, "replace": 0.670516452648475, "heavy": 0.9318041733547352, "char": 0.9631512841091492, "domain": 0.7170486642527406} ece=0.0126
+[2026-12-04 04:00] === prototype_v2_wiki2_d16t5c256_baseline evaluate done ===
+[2026-12-04 05:10] === prototype_v2_wiki2_d16t5c256 evaluate start ===
+[2026-12-04 05:11] prototype_v2_wiki2_d16t5c256 evaluate: test_ppl=319.0802 geo_acc=0.0000 ood_auroc=0.6167 per_variant={"shuffle": 0.3938234349919743, "replace": 0.513577849117175, "heavy": 0.550800963081862, "char": 0.9920184590690209, "domain": 0.6423158759192206} ece=0.5048
+[2026-12-04 05:11] === prototype_v2_wiki2_d16t5c256 evaluate done ===
+[2026-12-04 05:11] === prototype_v2_wiki2_d16t5c256_baseline evaluate start ===
+[2026-12-04 05:11] prototype_v2_wiki2_d16t5c256_baseline evaluate: test_ppl=319.9264 acc=0.1772 energy_auroc=0.6020 per_variant={"shuffle": 0.46308667736757625, "replace": 0.7192837078651686, "heavy": 0.9742712680577849, "char": 0.10124799357945426, "domain": 0.8347281844538181} ece=0.0103
+[2026-12-04 05:11] === prototype_v2_wiki2_d16t5c256_baseline evaluate done ===
+[2026-12-04 07:03] === prototype_v2_wiki2_d16t5c256 evaluate start ===
+[2026-12-04 07:04] prototype_v2_wiki2_d16t5c256 evaluate: test_ppl=323.5168 geo_acc=0.0001 ood_auroc=0.6325 per_variant={"shuffle": 0.532207062600321, "replace": 0.4868322632423756, "heavy": 0.6678029695024078, "char": 0.8936500802568218, "domain": 0.5539935545684174} ece=0.8612
+[2026-12-04 07:04] === prototype_v2_wiki2_d16t5c256 evaluate done ===
+[2026-12-04 07:04] === prototype_v2_wiki2_d16t5c256_baseline evaluate start ===
+[2026-12-04 07:04] prototype_v2_wiki2_d16t5c256_baseline evaluate: test_ppl=322.8774 acc=0.1753 energy_auroc=0.6066 per_variant={"shuffle": 0.4719189406099519, "replace": 0.743099518459069, "heavy": 0.9699691011235956, "char": 0.13146147672552166, "domain": 0.7769893115333408} ece=0.0118
+[2026-12-04 07:04] === prototype_v2_wiki2_d16t5c256_baseline evaluate done ===
+[2026-12-04 07:52] === prototype_v2_wiki2_d16t5c256 evaluate start ===
+[2026-12-04 07:52] prototype_v2_wiki2_d16t5c256 evaluate: test_ppl=329.4346 geo_acc=0.0039 ood_auroc=0.3898 per_variant={"shuffle": 0.4198555377207062, "replace": 0.45254012841091495, "heavy": 0.32078972712680576, "char": 0.25013804173354737, "domain": 0.5694414374059005} ece=0.9724
+[2026-12-04 07:52] === prototype_v2_wiki2_d16t5c256 evaluate done ===
+[2026-12-04 07:52] === prototype_v2_wiki2_d16t5c256_baseline evaluate start ===
+[2026-12-04 07:52] prototype_v2_wiki2_d16t5c256_baseline evaluate: test_ppl=324.9439 acc=0.1751 energy_auroc=0.5984 per_variant={"shuffle": 0.4806625200642055, "replace": 0.7532817014446229, "heavy": 0.9863434991974317, "char": 0.03124237560192616, "domain": 0.8183109982953202} ece=0.0141
+[2026-12-04 07:52] === prototype_v2_wiki2_d16t5c256_baseline evaluate done ===
+[2026-12-04 09:55] === prototype_v2_wiki2_d16t5c256 evaluate start ===
+[2026-12-04 09:56] prototype_v2_wiki2_d16t5c256 evaluate: test_ppl=336.7259 geo_acc=0.0121 ood_auroc=0.4261 per_variant={"shuffle": 0.5092716693418939, "replace": 0.4769325842696629, "heavy": 0.6303848314606741, "char": 0.018379614767255213, "domain": 0.5338478479973123} ece=0.9450
+[2026-12-04 09:56] === prototype_v2_wiki2_d16t5c256 evaluate done ===
+[2026-12-04 09:56] === prototype_v2_wiki2_d16t5c256_baseline evaluate start ===
+[2026-12-04 09:56] prototype_v2_wiki2_d16t5c256_baseline evaluate: test_ppl=324.3927 acc=0.1735 energy_auroc=0.6044 per_variant={"shuffle": 0.5103426966292135, "replace": 0.7463619582664528, "heavy": 0.9849911717495987, "char": 0.04400361155698233, "domain": 0.8090298256747173} ece=0.0105
+[2026-12-04 09:56] === prototype_v2_wiki2_d16t5c256_baseline evaluate done ===
+[2026-12-04 11:19] === prototype_v2_wiki2_d16t5c256 evaluate start ===
+[2026-12-04 11:19] prototype_v2_wiki2_d16t5c256 evaluate: test_ppl=343.1766 geo_acc=0.0087 ood_auroc=0.7165 per_variant={"shuffle": 0.5560481540930979, "replace": 0.5767403691813804, "heavy": 0.8076673354735153, "char": 0.9974173354735153, "domain": 0.6049995644978661} ece=0.9372
+[2026-12-04 11:19] === prototype_v2_wiki2_d16t5c256 evaluate done ===
+[2026-12-04 11:19] === prototype_v2_wiki2_d16t5c256_baseline evaluate start ===
+[2026-12-04 11:19] prototype_v2_wiki2_d16t5c256_baseline evaluate: test_ppl=318.8929 acc=0.1757 energy_auroc=0.6433 per_variant={"shuffle": 0.4840369181380417, "replace": 0.7583366773675763, "heavy": 0.9926998394863563, "char": 0.22312118780096307, "domain": 0.8215318476489106} ece=0.0109
+[2026-12-04 11:19] === prototype_v2_wiki2_d16t5c256_baseline evaluate done ===
+[2026-12-05 01:19] === prototype_v2_wiki2_d16t5c256 lookup-diag start ===
+[2026-12-05 01:20] DIAG | n_positions=196245 distinct_emitted=709/20002 top1=0.0087 distinct_true=10723
+[2026-12-05 01:20] DIAG | record -> prototype_v2/results/lm_lookup_diag.json
+[2026-12-05 01:20] === prototype_v2_wiki2_d16t5c256 lookup-diag done ===

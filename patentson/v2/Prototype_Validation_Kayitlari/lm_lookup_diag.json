@@ -1,0 +1,68 @@
+{
+  "run_tag": "prototype_v2_wiki2_d16t5c256",
+  "generated_at": "2026-12-05T01:20:04",
+  "checkpoint": "/Users/serkankose/Documents/quann-3d/prototype_v2/checkpoints/prototype_v2_wiki2_d16t5c256/prototype_v2_wiki2_d16t5c256_final.pt",
+  "n_positions": 196245,
+  "n_distinct_emitted": 709,
+  "vocab_size": 20002,
+  "lookup_top1": 0.008657545782625675,
+  "n_distinct_true": 10723,
+  "top_emitted": [
+    {
+      "token_id": 233,
+      "count": 27519,
+      "fraction": 0.14022777650385998
+    },
+    {
+      "token_id": 39,
+      "count": 16594,
+      "fraction": 0.08455756834569034
+    },
+    {
+      "token_id": 835,
+      "count": 16210,
+      "fraction": 0.08260083059441005
+    },
+    {
+      "token_id": 196,
+      "count": 15779,
+      "fraction": 0.08040459629544702
+    },
+    {
+      "token_id": 4734,
+      "count": 12936,
+      "fraction": 0.06591760299625468
+    },
+    {
+      "token_id": 28,
+      "count": 9404,
+      "fraction": 0.04791969222145787
+    },
+    {
+      "token_id": 1162,
+      "count": 8428,
+      "fraction": 0.04294631710362047
+    },
+    {
+      "token_id": 1236,
+      "count": 5820,
+      "fraction": 0.029656806542841856
+    },
+    {
+      "token_id": 2770,
+      "count": 4723,
+      "fraction": 0.024066855206502077
+    },
+    {
+      "token_id": 67,
+      "count": 4285,
+      "fraction": 0.021834951208948
+    }
+  ],
+  "config": {
+    "D": 16,
+    "T": 5,
+    "C": 256,
+    "max_len": 64
+  }
+}

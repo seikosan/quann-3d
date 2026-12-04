@@ -1,0 +1,10 @@
+{
+  "prototype": {
+    "test_ppl": 343.1766014831877,
+    "run_tag": "prototype_v2_wiki2_d16t5c256"
+  },
+  "baseline": {
+    "test_ppl": 318.8928887501149,
+    "run_tag": "prototype_v2_wiki2_d16t5c256_baseline"
+  }
+}

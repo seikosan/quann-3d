@@ -1,0 +1,12 @@
+{
+  "prototype": {
+    "test_acc": 0.008657545782625675,
+    "n_test_positions": 196245,
+    "run_tag": "prototype_v2_wiki2_d16t5c256"
+  },
+  "baseline": {
+    "test_acc": 0.17570383846759796,
+    "n_test_positions": 196245,
+    "run_tag": "prototype_v2_wiki2_d16t5c256_baseline"
+  }
+}

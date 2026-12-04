@@ -1,0 +1,7 @@
+{
+  "prototype": {
+    "point_head_params": 6224,
+    "word_head_params": 2580258,
+    "attractor_store_params": 324128
+  }
+}
