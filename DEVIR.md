@@ -4,18 +4,18 @@ baslik: DEVIR — quann-3d (makine üretimi durum + sıradaki iş)
 konu: [devir, handover, durum]
 durum: güncel
 sahiplik: koordinator
-guncellendi: 2026-12-04
+guncellendi: 2026-12-05
 kunye-kaynak: otomatik (devir_yaz.py)
 ---
 
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-04 15:09)
+## Durum (makine üretti · 2026-12-05 01:23)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: ffa4712 kara_kutu: genelleştirme kartı — presentasyon sözleşmesi adapter'dan mühürlenir
-- Değişen dosya: 14 → DEVIR.md, RESEARCH.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json
+- HEAD: 91defc2 patent v2.1: vekil geri bildirimi düzeltmeleri + prototype kayıtları + zip
+- Değişen dosya: 11 → patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx, patent-cikti/istemler.txt
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - ölçüm: === EĞİTİM DURUMU (kaynak: ham dosya) ===
@@ -29,8 +29,19 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 
 
 
+
 ## Sıradaki iş (ajan)
 
+- **Patent v2.1 (5 Ara) — TAMAM, vekile gönderim bekliyor:** vekil geri bildiriminin 4 maddesi
+  düzeltildi (`patentson/v2/DUZELTME_NOTU_vekil_geribildirimu.md`): QUANN → türevsiz aday-kabul
+  (`qcloud_quann.py:207-234`; [0175]-[0178], [0252]-[0258], FIG. 8, claim 7), Tablo 1 illüstratif +
+  256×16 point head, [0224] max_dist + olasılık cümlesi, CROSS-REFERENCE yer tutucuları kaldırıldı;
+  [0286] lookup tanısı kalıcı kayıtla yeniden koştu (`prototype_v2/results/lm_lookup_diag.json`:
+  196,245 pozisyon / 709 distinct / en sık %14,0); Prototype_Validation_Kayitlari/ (19 dosya)
+  zip'e eklendi; 29 sayfa PDF + 52 dosyalık zip yeniden üretildi; commit `91defc2`.
+  **Sıradaki:** (1) `patentson/vekil_yanit_taslak.md` kullanıcı onayı → vekile gönderim;
+  (2) gönderim sonrası vekilin kararları (sign-formülü alternatifi kalsın mı, CROSS-REFERENCE
+  (b) onayı, olasılıklandırma embodiment'ı).
 - **prototype_v2 (Geometric Convergence v2) — TAMAM (04 Ara, kullanıcı kararı 1-2-4):**
   (1) `patentson/v2/patent_v2.md` [0284]–[0289] gerçek sayılarla yazıldı (891 satır, 30 claim, 28 sayfa
   PDF/DOCX); OOD ~şans + geometric query "robustness" çerçevesi; 5 OOD varyantı raporlandı,
