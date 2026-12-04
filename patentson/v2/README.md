@@ -16,7 +16,7 @@ yerine eş zamanlı dosyalanacak related application ifadesi geldi ([0001]–[00
 | `build_pdf.py` | Markdown → DOCX → PDF hattı |
 | `draw_figures.py` | FIG. 1–10 çizimi |
 | `make_contact_sheet.py` | figures_contact_sheet.png üretimi (PIL) |
-| `Prototype_Validation_Kayitlari/` | [0284]–[0289] sayılarının ham kayıtları (15 JSON + 2 log + 2 tanı + okuma rehberi) |
+| `Prototype_Validation_Kayitlari/` | [0284]–[0289] sayılarının ham kayıtları (15 JSON + 2 log + 1 tanı txt + okuma rehberi = 19 dosya) |
 | `NOTLAR.md` | Paket notu (v2.0 → v2.1 değişiklikleri) |
 | `DUZELTME_NOTU_vekil_geribildirimu.md` | Vekil geri bildirimi düzeltme notu |
 

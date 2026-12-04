@@ -34,25 +34,18 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 
 - **Patent v2.1 (5 Ara) — TAMAM, vekile gönderim bekliyor:** vekil geri bildiriminin 4 maddesi
   düzeltildi (`patentson/v2/DUZELTME_NOTU_vekil_geribildirimu.md`): QUANN → türevsiz aday-kabul
-  (`qcloud_quann.py:207-234`; [0175]-[0178], [0252]-[0258], FIG. 8, claim 7), Tablo 1 illüstratif +
-  256×16 point head, [0224] max_dist + olasılık cümlesi, CROSS-REFERENCE yer tutucuları kaldırıldı;
-  [0286] lookup tanısı kalıcı kayıtla yeniden koştu (`prototype_v2/results/lm_lookup_diag.json`:
-  196,245 pozisyon / 709 distinct / en sık %14,0); Prototype_Validation_Kayitlari/ (19 dosya)
-  zip'e eklendi; 29 sayfa PDF + 52 dosyalık zip yeniden üretildi; commit `91defc2`.
+  (`qcloud_quann.py:207-234`), Tablo 1 illüstratif + 256×16 point head, [0224] max_dist,
+  CROSS-REFERENCE yer tutucuları kaldırıldı; [0286] lookup tanısı kalıcı kayıtla yeniden koştu
+  (`prototype_v2/results/lm_lookup_diag.json`: 196,245 pozisyon / 709 distinct / en sık %14,0);
+  Prototype_Validation_Kayitlari/ (19 dosya) zip'e eklendi; 29 sayfa PDF + 52 dosyalık zip;
+  commit `91defc2` + doğrulayıcı turu (16✓/2✗, düzeltmeler `4baaf2f` sonrası).
   **Sıradaki:** (1) `patentson/vekil_yanit_taslak.md` kullanıcı onayı → vekile gönderim;
-  (2) gönderim sonrası vekilin kararları (sign-formülü alternatifi kalsın mı, CROSS-REFERENCE
-  (b) onayı, olasılıklandırma embodiment'ı).
+  (2) gönderim sonrası vekilin kararları (sign-formülü alternatifi, CROSS-REFERENCE (b) onayı).
 - **prototype_v2 (Geometric Convergence v2) — TAMAM (04 Ara, kullanıcı kararı 1-2-4):**
-  (1) `patentson/v2/patent_v2.md` [0284]–[0289] gerçek sayılarla yazıldı (891 satır, 30 claim, 28 sayfa
-  PDF/DOCX); OOD ~şans + geometric query "robustness" çerçevesi; 5 OOD varyantı raporlandı,
-  cherry-picking riski [0289]'da işaretli. (2) OOD 5 varyant (shuffle/replace/heavy/char/domain=AG News):
-  `prototype_v2/results/ood_auroc.json` + `lm_ood_auroc.json`.
-  (4) Exp2 (WikiText-2 LM, claim 16 hiyerarşik store): `prototype_v2/lm/` — geo test_ppl=343.18
-  acc=0.0087 auroc=0.7165 ece=0.9372; baseline test_ppl=318.89 acc=0.1757 auroc=0.6433 ece=0.0109
-  (`results/lm_*.json`). Fallback: geo lookup zayıf (0.87% vs 17.57%) → patent'te "research challenge";
-  teşhis: 151 distinct word, true-nearest %1.1 (diag_lookup.py, 3024 pozisyon). Avukat zip +
-  DUZELTME_NOTU_patent_v2.md yeniden kuruldu (13:23); 36/36 test PASS. **Sıradaki:** geo lookup
-  araştırma sorusu (mekanizma doğrulanmadı); Kara Kutu P1 eşiği kararı bekliyor.
+  `patentson/v2/patent_v2.md` [0284]–[0289] gerçek sayılarla (SST-2 + WikiText-2 LM + geometric query,
+  `prototype_v2/results/`); geo lookup dejener → patent'te "research challenge" (teşhis artık tam
+  örneklemde: `lm_lookup_diag.json`). 36/36 test PASS. **Sıradaki:** geo lookup araştırma sorusu;
+  Kara Kutu P1 eşiği kararı bekliyor.
 - **Kara Kutu P0+P1 commit'te; Karar A1 KAPANDI (22 Kas, ölçüm):** kutu-yerel eşik = Ekim alarm
   bütçesinin quantili 0,8566042184829712 (`kara_kutu/artifacts/esik_fraud.json`; üretici `kara_kutu/`
   `tools/esik_kalibre.py`). Final te geçişi (4.932.768 satır; --hizli smoke 193423 PLAN §10'da): alarm 12.368=bütçe, TP 1.265, P 0,10228, R 0,204659 (doğrulama kaynağı: `kara_kutu/artifacts/esik_fraud.json` — runs/esik_te_20261122-193451/ozet.json 2026-11-23 kazara silindi; DOĞRULANMADI) ↔ Ekim FP32 TP 1.842, FP 9.942, alarm 11.784 (`fraud/results/false_alarm_audit.json:11-13`) — TP farkının mekanizması DOĞRULANMADI; ayrıntı `docs/KARA_KUTU_PLAN.md` §10. 24 Kas: eğitim-fold kalibrasyonu yeniden koştu (`kara_kutu/runs/esik_kalibre_20261124-063247/ozet.json`; değerler birebir aynı; artefakt `kanit_kosum` canlı yola bağlandı; 2 test skip kalır). Web: `python3 -m kara_kutu web --port 8734`; browser turu `runs/20261121-234528_fraud` — 2026-11-23 kazara silindi; DOĞRULANMADI (web turu artefaktı repo'da yok).
