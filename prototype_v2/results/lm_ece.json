@@ -1,0 +1,12 @@
+{
+  "prototype": {
+    "ece": 0.9372038034389027,
+    "n_bins": 15,
+    "n_test_positions": 196245
+  },
+  "baseline": {
+    "ece": 0.010920206105589997,
+    "n_bins": 15,
+    "n_test_positions": 196245
+  }
+}

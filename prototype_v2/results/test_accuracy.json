@@ -1,0 +1,12 @@
+{
+  "prototype": {
+    "test_acc": 0.8544999957084656,
+    "n_test": 2000,
+    "run_tag": "prototype_v2_sst2_d16t5k2"
+  },
+  "baseline": {
+    "test_acc": 0.8629999756813049,
+    "n_test": 2000,
+    "run_tag": "prototype_v2_sst2_d16t5k2_baseline"
+  }
+}

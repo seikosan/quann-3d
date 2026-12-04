@@ -1,0 +1,85 @@
+{
+  "model": "baseline",
+  "run_tag": "prototype_v2_sst2_d16t5k2_baseline",
+  "config": {
+    "D": 16,
+    "T": 5,
+    "K": 2,
+    "d_model": 128,
+    "n_layers": 2,
+    "n_heads": 4,
+    "d_ff": 512,
+    "max_len": 32,
+    "dropout": 0.1,
+    "proj_hidden": 64,
+    "evo_hidden": 64,
+    "tau": 1.0,
+    "eta": 0.1,
+    "alpha": 0.1,
+    "beta": 0.05,
+    "n_train": 20000,
+    "n_val": 5000,
+    "n_test": 2000,
+    "vocab_size": 20000,
+    "seed": 42,
+    "lr": 0.003,
+    "weight_decay": 0.0,
+    "batch_size": 64,
+    "max_epochs": 10,
+    "patience": 3,
+    "delta_var": 0.05,
+    "delta_conf": 0.05,
+    "ood_quantile": 0.95
+  },
+  "n_params": 2961410,
+  "test_acc": 0.863,
+  "best_val_acc": 0.8682,
+  "best_epoch": 6,
+  "history": [
+    {
+      "epoch": 1,
+      "train_acc": 0.687,
+      "val_acc": 0.7888
+    },
+    {
+      "epoch": 2,
+      "train_acc": 0.84905,
+      "val_acc": 0.8456
+    },
+    {
+      "epoch": 3,
+      "train_acc": 0.90725,
+      "val_acc": 0.8536
+    },
+    {
+      "epoch": 4,
+      "train_acc": 0.93785,
+      "val_acc": 0.8614
+    },
+    {
+      "epoch": 5,
+      "train_acc": 0.95245,
+      "val_acc": 0.8636
+    },
+    {
+      "epoch": 6,
+      "train_acc": 0.96415,
+      "val_acc": 0.8682
+    },
+    {
+      "epoch": 7,
+      "train_acc": 0.9719,
+      "val_acc": 0.855
+    },
+    {
+      "epoch": 8,
+      "train_acc": 0.97515,
+      "val_acc": 0.8624
+    },
+    {
+      "epoch": 9,
+      "train_acc": 0.9765,
+      "val_acc": 0.861
+    }
+  ]
+}

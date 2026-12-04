@@ -4,18 +4,18 @@ baslik: DEVIR — quann-3d (makine üretimi durum + sıradaki iş)
 konu: [devir, handover, durum]
 durum: güncel
 sahiplik: koordinator
-guncellendi: 2026-11-22
+guncellendi: 2026-12-04
 kunye-kaynak: otomatik (devir_yaz.py)
 ---
 
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-11-22 22:44)
+## Durum (makine üretti · 2026-12-04 15:09)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: 49848a3 kara_kutu: doğrulayıcı bulguları 4+6 kapandı
-- Değişen dosya: 12 → DEVIR.md, docs/KARA_KUTU_PLAN.md, kara_kutu/adapters/fraud.py, kara_kutu/report/internal.py, kara_kutu/tests/test_contract.py
+- HEAD: ffa4712 kara_kutu: genelleştirme kartı — presentasyon sözleşmesi adapter'dan mühürlenir
+- Değişen dosya: 14 → DEVIR.md, RESEARCH.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - ölçüm: === EĞİTİM DURUMU (kaynak: ham dosya) ===
@@ -29,10 +29,19 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 
 
 
-
-
 ## Sıradaki iş (ajan)
 
+- **prototype_v2 (Geometric Convergence v2) — TAMAM (04 Ara, kullanıcı kararı 1-2-4):**
+  (1) `patentson/v2/patent_v2.md` [0284]–[0289] gerçek sayılarla yazıldı (891 satır, 30 claim, 28 sayfa
+  PDF/DOCX); OOD ~şans + geometric query "robustness" çerçevesi; 5 OOD varyantı raporlandı,
+  cherry-picking riski [0289]'da işaretli. (2) OOD 5 varyant (shuffle/replace/heavy/char/domain=AG News):
+  `prototype_v2/results/ood_auroc.json` + `lm_ood_auroc.json`.
+  (4) Exp2 (WikiText-2 LM, claim 16 hiyerarşik store): `prototype_v2/lm/` — geo test_ppl=343.18
+  acc=0.0087 auroc=0.7165 ece=0.9372; baseline test_ppl=318.89 acc=0.1757 auroc=0.6433 ece=0.0109
+  (`results/lm_*.json`). Fallback: geo lookup zayıf (0.87% vs 17.57%) → patent'te "research challenge";
+  teşhis: 151 distinct word, true-nearest %1.1 (diag_lookup.py, 3024 pozisyon). Avukat zip +
+  DUZELTME_NOTU_patent_v2.md yeniden kuruldu (13:23); 36/36 test PASS. **Sıradaki:** geo lookup
+  araştırma sorusu (mekanizma doğrulanmadı); Kara Kutu P1 eşiği kararı bekliyor.
 - **Kara Kutu P0+P1 commit'te; Karar A1 KAPANDI (22 Kas, ölçüm):** kutu-yerel eşik = Ekim alarm
   bütçesinin quantili 0,8566042184829712 (`kara_kutu/artifacts/esik_fraud.json`; üretici `kara_kutu/`
   `tools/esik_kalibre.py`). Final te geçişi (4.932.768 satır; --hizli smoke 193423 PLAN §10'da): alarm 12.368=bütçe, TP 1.265, P 0,10228, R 0,204659 (doğrulama kaynağı: `kara_kutu/artifacts/esik_fraud.json` — runs/esik_te_20261122-193451/ozet.json 2026-11-23 kazara silindi; DOĞRULANMADI) ↔ Ekim FP32 TP 1.842, FP 9.942, alarm 11.784 (`fraud/results/false_alarm_audit.json:11-13`) — TP farkının mekanizması DOĞRULANMADI; ayrıntı `docs/KARA_KUTU_PLAN.md` §10. 24 Kas: eğitim-fold kalibrasyonu yeniden koştu (`kara_kutu/runs/esik_kalibre_20261124-063247/ozet.json`; değerler birebir aynı; artefakt `kanit_kosum` canlı yola bağlandı; 2 test skip kalır). Web: `python3 -m kara_kutu web --port 8734`; browser turu `runs/20261121-234528_fraud` — 2026-11-23 kazara silindi; DOĞRULANMADI (web turu artefaktı repo'da yok).
@@ -42,15 +51,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
   Genelleştirme kartı KAPANDI (23/24 Kas): presentasyon sözleşmesi adapter'dan mühürlenir (`KosumSonucu.pozitif_etiket/negatif_etiket/skor_etiket`, stamp `runner.py`); `Gerekce.yon` → `yonu_metni(δ, pozitif)`; `ETIKET_KOLON`/`fraud_sayisi` → `pozitif_sayisi`; external HTML dichotomy-kartları + fraud-only referans paragrafı; `__main__` özet pozitif etiketiyle; test `tests/test_presentation.py` (5) + `test_contract.py`. Kalan: fraud dış referans tablosu (yalnız fraud) + `--etiket-kolon` override-over-fraud semantics. Sıradaki: aml; PLAN §10-§11.
 - Borç kartı: DEVIR §Kanıt eski PCT satırlarında çıplak-dosya atıfları kalıyor (rapor_denetle
   ölü adres üretiyor) — gerçek yollar `patent-cikti/pct/pct_v3-pct-inceleme/` ve `docs/patent/pct_v2/` altında; düzelt: tam yol verme.
-- **PCT v3 paketi hazır (20 Kas, commit YOK):** `docs/patent/pct_v3/filing/` 7 dosya (EN/TR istem+
-  tarifname+özet + 8 sayfa A4 PDF 979834 B) + 8 SVG. Sayaçlar: 15 istem/3 bağımsız · 98 paragraf
-  EN=TR · özet 148/132 kelime · kapsama 56/56 (hepsi `patent-cikti/pct/pct_v3-pct-inceleme/
-  dogrulama.txt:2,3,10-12,14,17,18`). Motor: B 43→41 · C 47→17 `compliant true` coverage 100
-  (`motor_2026-11-20/*_v3.json`). Atıf kapısı 8 dosya: doğru 82 · kaynakta yok 0 · ölü adres 0.
-  **Bağımsız `reviewer` turu KOŞTU (lokal GGUF): 7 ✓ / 1 ✗ / 0 KANITSIZ** (`dogrulayici_tur_2026-11-20.txt`).
-  Tek ✗ = v2 sha1 künyesi: başka oturum v2 tabanını akşam 84 paragraflık adayla değiştirdi → kullanıcı
-  kararı (a) KABUL: yeni künye `dogrulama_v2kabul_2026-11-20.txt` + 4 defter + ölçüm defteri + DEVIR güncellendi
-  (v3 sha `4ef0d32a` değişmedi). D'nin 2 CRITICAL'ı (ABD) kullanıcı kararıyla açık; `ALTERNATIF_ISTEM_KUMESI.md` + `lint_v3.txt:14-24` vekile; >30 sayfa ücreti DOĞRULANMADI.
+- **PCT v3 paketi hazır (20 Kas, commit YOK):** `docs/patent/pct_v3/filing/` 7 dosya + 8 SVG; 15 istem/3 bağımsız · 98 paragraf EN=TR · kapsama 56/56 (`patent-cikti/pct/pct_v3-pct-inceleme/dogrulama.txt:2,3,10-12,14,17,18`); reviewer 7✓/1✗/0 KANITSIZ (`dogrulayici_tur_2026-11-20.txt`); v2 sha1 künyesi kullanıcı kararıyla KABUL; D'nin 2 CRITICAL'ı açık; >30 sayfa ücreti DOĞRULANMADI.
 - **PCT v2 motor denetimi (20 Kas):** 15 ham JSON + `INCELEME_RAPORU_2026-11-20.md` +
   `KAPI_OUT_2026-11-20.txt` (`patent-cikti/uspto/pct_v2-uspto-inceleme/motor_2026-11-20/`);
   doğrulayıcı tur 8 ✓. Öne çıkan: US `ready_to_file false` (başlık), 47 yazılı-tanım izi, opt-in 43 LOW.
@@ -69,20 +70,12 @@ döndü; hangi sürecin yazdığını kanıtlayamadık. Onarım üretime çevril
 - **Vekil kararları (v3, kullanıcı tarafı):** özet uzunluğu (265 kelime), 3 bağımsız
   istemin birliği, iki-bölümlü kalıp tercihi — `BLUS_NOTU.md` kırmızı çizgileriyle
   birlikte vekile götürülecek (vekil raporu §d).
-- **Push BLOCKED — kullanıcı kararı "şimdilik push yok" (18 Kas):** refactor (`1f21cec`…`64555cc`) +
-  v3 paket commit'leri `deneme_context_cloud` dalında yerel. Push GitHub 100 MB tek-dosya sınırına
-  takıldı: geçmişte `quann-3d-backup-20261028.tar.gz` = 1.891.553.280 B ≈ 1,76 GiB (commit `e33deb7`;
-  `git rev-list --objects origin/main..HEAD` — 1238 nesne, 10 MB üstü TEK dosya bu; kalan ~10 MB).
-  (a) geçmiş yeniden yazma (güvenli, diskteki dosyaya dokunmaz) kullanıcıca REDDEDİLDİ; (b) Git LFS.
+- **Push BLOCKED (18 Kas, kullanıcı kararı "şimdilik push yok"):** refactor+v3 commit'leri `deneme_context_cloud` dalında yerel; GitHub 100 MB tek-dosya sınırı (`quann-3d-backup-20261028.tar.gz` 1,76 GiB, commit `e33deb7`); (a) geçmiş yeniden yazma REDDEDİLDİ; (b) Git LFS.
 - **Tamamlandı (17-18 Kas):** CC ayrık holdout (80/10/10, seed=42) üç script'e eklendi; model-boyutu
   kontrollü memory (Δ0.0024 → boyut önemsiz) + görev-sabit ablation (görev 0.31 + mekanizma 0.08) bitti —
   memory üstünlüğü kanıtlanamadı. seed=43 kuyruğu tekrarladı (commit `51fa24a`); ham TEST: 3.6336
   (`logs/run_r5_seed2_memory_stablesz_s43.log:631`) ↔ 3.5581 (`logs/run_r5_seed2_ablate_s43.log:982`) (Kanıt).
-- **Patent paket düzeltmesi (vekil sorusuyla bulundu, 17 Kas):** (1)
-  `docs/patent/dil/TURKPATENT_basvuru_v2.3.md:2` başlığı fiilen v2.5 diyor — gerçek v2.3 docx/`_archive`'te;
-  vekil paket listesiyle senkronla. (2) Üç aralık kuralı: QUANN `quann_cloud/src/qcloud_quann.py:212-228`
-  sabit+sigma×0.82 · classic `quann_cloud/src/qcloud_weight.py:115-133` genişlet · hybrid `:172-191` daralt —
-  hangisinin yazılacağı net; "hata azalınca aralık daralıyor" cümlesinin kaynağı v2.3'te bulunamadı
+- **Patent paket düzeltmesi (17 Kas):** (1) `docs/patent/dil/TURKPATENT_basvuru_v2.3.md:2` başlığı v2.5 diyor — gerçek v2.3 docx/`_archive`'te. (2) Üç aralık kuralı: QUANN `qcloud_quann.py:212-228` sabit+sigma×0.82 · classic `qcloud_weight.py:115-133` genişlet · hybrid `:172-191` daralt; "hata azalınca aralık daralıyor" kaynağı v2.3'te bulunamadı.
 - **R4 duel hükmü paper'a işlendi** (0.76, 61.94/61.19 — Kanıt); patent dokümanlarında duel sayısı
   geçen yer kontrol edilmeli. **Fraud deploy tamam (kullanıcı onayı, commit `a52ddc1`):** paket + parity doğrulandı, tester 5/5 ✓. **R8 tamam (19 Kas):** pair-freeze 5233.4086 (`logs/run_r8_pair_freeze_only.log:12`) vs kontrol 19770.644 (`logs/run_r8_quann_pair.log:30`), tester 6/6 ✓; tekrar adayı kullanıcı kararı.
 
@@ -175,13 +168,20 @@ döndü; hangi sürecin yazdığını kanıtlayamadık. Onarım üretime çevril
 
 ### Uzun Metin Testi — kaynak: `contextcloud/long_text_results.txt:11,15` (örneklem sayısı aynı dosyanın satır 2'sinde)
 
-| Model | Avg Loss | Avg PPL |
-|-------|----------|---------|
-| CloudLM | 12.5740 | 294969.40 |
-| PureCloudLM | 12.5657 | 291931.32 |
-| ContextCloudLM | 12.5508 | 285467.06 |
+Avg loss/PPL: CloudLM 12.5740/294969.40 · PureCloudLM 12.5657/291931.32 · ContextCloudLM 12.5508/285467.06.
+ContextCloudLM vs CloudLM: PPL farkı 9502.34 → %3,22; eğitim korpusundan, held-out değil;
+PPL ~290K mutlak değeri model/eval uyumsuzluğuna işaret edebilir (sebep doğrulanmadı).
 
-ContextCloudLM vs CloudLM: PPL farkı 294969.40 − 285467.06 = 9502.34 → %3,22. Bu ölçüm eğitim korpusundan olduğu için held-out değildir; PPL ~290K mutlak değeri model/eval uyumsuzluğuna işaret edebilir (sebep doğrulanmadı).
+### prototype_v2 teşhis + düzeltme (03 Ara)
+
+- Teşhis (özet): CPU vs MPS birebir (0.7082/0.6669/0.6505 vs 0.7098/0.6673/0.6518, 1K/3ep) → MPS sağlam;
+  linear probe (frozen encoder) 0.6360 (ep3) → encoder bilgi taşıyor; grad norm NaN yok; torch 2.11.0
+- Kök neden a: HF `nyu-mll/glue` sst2 test split 1821×label=−1 (GLUE holdout); eski `load_sst2` test'i dahil ediyordu → 80/10/10 bozuldu → CE crash. Fix: `prototype_v2/data.py` `load_sst2` train+val only
+- Kök neden b: `prototype_v2/config.py` lr 1e-3→3e-3, wd 0.01→0.0 (eski ayarlar overfit için konservatif)
+- Fix c: `prototype_v2/evaluate.py:163` baseline `ood_scores` unpack (2/3-tuple)
+- Overfit (2K/500, do=0, lr=3e-3, wd=0): bs64 ep3=0.7750 ep4=0.9065 ep10=0.9945; bs32 ep3=0.8215; bs16 ep3=0.7980 → 0.85 eşiği 3ep'te geçilemedi
+- Tam pipeline (20K/5K/2K, do=0.1, bs=64, lr=3e-3, wd=0): geo best_val=0.8544 (ep10) test=0.8545 ood_auroc=0.5830 (5 varyant ort; results/ood_auroc.json) ece=0.0523 query(n=1891) flip/rem=0.0050 var_inc/rem=0.0; baseline best_val=0.8682 (ep6) test=0.8630 energy_auroc=0.6195 ece=0.0904
+- pytest 23/23 PASS (1.50s); smoke PASS (test_acc=0.5300 ood_auroc=0.5241 ece=0.0436, 500/1ep)
 
 ### Kod Kapısı
 

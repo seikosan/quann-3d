@@ -1,0 +1,27 @@
+{
+  "prototype": {
+    "auroc": 0.7164904011458842,
+    "per_variant": {
+      "shuffle": 0.5560481540930979,
+      "replace": 0.5767403691813804,
+      "heavy": 0.8076673354735153,
+      "char": 0.9974173354735153,
+      "domain": 0.6049995644978661
+    },
+    "n_id": 3115,
+    "n_ood_per_variant": 400,
+    "cherry_picking_note": "spec [0188] defines the OOD flag but not the OOD test set; all corruption/domain variants are reported (no best-set selection)"
+  },
+  "baseline_energy": {
+    "auroc": 0.6432901322984896,
+    "per_variant": {
+      "shuffle": 0.4840369181380417,
+      "replace": 0.7583366773675763,
+      "heavy": 0.9926998394863563,
+      "char": 0.22312118780096307,
+      "domain": 0.8215318476489106
+    },
+    "n_id": 3115,
+    "n_ood_per_variant": 400
+  }
+}

@@ -45,7 +45,8 @@ kurallarla korunur — her oturum bu dosya + `RESEARCH.md` ile başlar.
    `python3 -m pytest quann_cloud/tests/ -v` koşmadan commit etme.
 7. **Doküman satır bütçesi:** repo'daki tüm `*.md` (dışı: `_archive/`) ≤200
    satır. İstisna (formal teslimat, yapısal uzunluk): `docs/patent/**`,
-   `docs/paper_draft.md`. `RESEARCH.md` ≤150 (§5). Checker:
+   `docs/paper_draft.md`, `patentson/**` (avukat teslimatı, 04 Ara).
+   `RESEARCH.md` ≤150 (§5). Checker:
    `scripts/check_docs_lines.sh` — her commit öncesi koş (committer/ana
    oturum).
 
