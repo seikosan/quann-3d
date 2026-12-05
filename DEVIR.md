@@ -37,10 +37,10 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 - **Patent v2.1 (5 Ara) — TAMAM, vekile gönderim bekliyor:** 4 vekil maddesi düzeltildi
   (`patentson/v2/DUZELTME_NOTU_vekil_geribildirimu.md`); `patentson/vekil_yanit_taslak.md`
   doğrulayıcı turundan geçti (31✓/2✗→ikisi düzeltildi, KANITSIZ 0) + §6 ön-sanat özeti;
-  literatür taraması `patentson/LITERATUR_TARAMASI.md` (4 arXiv ✓; patent numaraları
-  KANITSIZ; EPO/PCT tam metin yapılmadı); commit `91defc2` + `a37a1db`.
-  **Sıradaki:** (1) kullanıcı onayı → taslağı vekile gönder ([Vekil]/[İsim] doldurulacak);
-  (2) vekilin kararları (CROSS-REFERENCE (b) onayı, tam ön-sanat araması, dosyalama planı).
+  literatür taraması `patentson/LITERATUR_TARAMASI.md` (4 arXiv ✓ + US10755188B2/
+  US11004202B2/US20250118083A1 ✓ SerpApi+Google Patents; EPO/PCT tam metin yapılmadı);
+  commit'ler `91defc2`, `a37a1db`, `9752834`.
+  **Sıradaki:** (1) kullanıcı onayı → taslağı vekile gönder ([Vekil]/[İsim] doldurulacak); (2) vekilin kararları (CROSS-REFERENCE (b) onayı, tam ön-sanat araması, dosyalama planı).
 - **prototype_v2 (Geometric Convergence v2) — TAMAM (04 Ara, kullanıcı kararı 1-2-4):**
   `patentson/v2/patent_v2.md` [0284]–[0289] gerçek sayılarla (SST-2 + WikiText-2 LM + geometric query,
   `prototype_v2/results/`); geo lookup dejener → patent'te "research challenge" (teşhis artık tam
