@@ -171,7 +171,8 @@ Telefonla konuşmak istersen bu hafta uygunum.
 ## 6. Ön sanat (literatür) taraması — kısa özet
 
 Sizin için ilk-ekran düzeyinde bir tarama yaptım (akademik: OpenAlex;
-patent: Google Patents — EPO/PCT tam metin taraması henüz yapılmadı).
+patent: Google Patents + SerpApi ile 12 hedefli sorgu — EPO/PCT tam metin
+taraması henüz yapılmadı).
 Bulgulara göre tekil öğelerimiz bilinen literatürle örtüşüyor: statik
 bulut-çıktı çekirdeği PointNet ailesiyle (arXiv:1612.00593), retrieval-head
 fikri kNN-LM ile (arXiv:1911.00172), mesafe tabanlı OOD Mahalanobis ile
