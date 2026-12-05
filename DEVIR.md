@@ -11,11 +11,11 @@ kunye-kaynak: otomatik (devir_yaz.py)
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-05 11:25)
+## Durum (makine üretti · 2026-12-05 12:57)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: a37a1db patentson: literatür/ön-sanat taraması kaydı + vekil yanıt taslağına §6 ön sanat özeti; verifier düzeltmeleri
-- Değişen dosya: 11 → patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx, patent-cikti/istemler.txt
+- HEAD: 9752834 patentson: SerpApi on-sanat taramasi (12 sorgu) + patent numarasi dogrulamalari
+- Değişen dosya: 21 → .opencode/agent/experiment.md, .opencode/agent/geometry.md, .opencode/agent/paper.md, .opencode/agent/viz.md, RESEARCH.md
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - ölçüm: === EĞİTİM DURUMU (kaynak: ham dosya) ===
@@ -26,6 +26,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 - ölçüm: geçen süre    : 62815 s = 17.45 saat
 - Açık kartlar (pano yok): (belirtilmedi)
 <!-- MAKINE:BITIR -->
+
 
 
 
