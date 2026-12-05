@@ -11,10 +11,10 @@ kunye-kaynak: otomatik (devir_yaz.py)
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-05 01:23)
+## Durum (makine üretti · 2026-12-05 11:25)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: 91defc2 patent v2.1: vekil geri bildirimi düzeltmeleri + prototype kayıtları + zip
+- HEAD: a37a1db patentson: literatür/ön-sanat taraması kaydı + vekil yanıt taslağına §6 ön sanat özeti; verifier düzeltmeleri
 - Değişen dosya: 11 → patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx, patent-cikti/istemler.txt
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
@@ -30,17 +30,16 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 
 
 
+
 ## Sıradaki iş (ajan)
 
-- **Patent v2.1 (5 Ara) — TAMAM, vekile gönderim bekliyor:** vekil geri bildiriminin 4 maddesi
-  düzeltildi (`patentson/v2/DUZELTME_NOTU_vekil_geribildirimu.md`): QUANN → türevsiz aday-kabul
-  (`qcloud_quann.py:207-234`), Tablo 1 illüstratif + 256×16 point head, [0224] max_dist,
-  CROSS-REFERENCE yer tutucuları kaldırıldı; [0286] lookup tanısı kalıcı kayıtla yeniden koştu
-  (`prototype_v2/results/lm_lookup_diag.json`: 196,245 pozisyon / 709 distinct / en sık %14,0);
-  Prototype_Validation_Kayitlari/ (19 dosya) zip'e eklendi; 29 sayfa PDF + 52 dosyalık zip;
-  commit `91defc2` + doğrulayıcı turu (16✓/2✗, düzeltmeler `4baaf2f` sonrası).
-  **Sıradaki:** (1) `patentson/vekil_yanit_taslak.md` kullanıcı onayı → vekile gönderim;
-  (2) gönderim sonrası vekilin kararları (sign-formülü alternatifi, CROSS-REFERENCE (b) onayı).
+- **Patent v2.1 (5 Ara) — TAMAM, vekile gönderim bekliyor:** 4 vekil maddesi düzeltildi
+  (`patentson/v2/DUZELTME_NOTU_vekil_geribildirimu.md`); `patentson/vekil_yanit_taslak.md`
+  doğrulayıcı turundan geçti (31✓/2✗→ikisi düzeltildi, KANITSIZ 0) + §6 ön-sanat özeti;
+  literatür taraması `patentson/LITERATUR_TARAMASI.md` (4 arXiv ✓; patent numaraları
+  KANITSIZ; EPO/PCT tam metin yapılmadı); commit `91defc2` + `a37a1db`.
+  **Sıradaki:** (1) kullanıcı onayı → taslağı vekile gönder ([Vekil]/[İsim] doldurulacak);
+  (2) vekilin kararları (CROSS-REFERENCE (b) onayı, tam ön-sanat araması, dosyalama planı).
 - **prototype_v2 (Geometric Convergence v2) — TAMAM (04 Ara, kullanıcı kararı 1-2-4):**
   `patentson/v2/patent_v2.md` [0284]–[0289] gerçek sayılarla (SST-2 + WikiText-2 LM + geometric query,
   `prototype_v2/results/`); geo lookup dejener → patent'te "research challenge" (teşhis artık tam
