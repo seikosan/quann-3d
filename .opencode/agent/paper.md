@@ -1,7 +1,7 @@
 ---
 description: Makale/patent yazarı: distile edilmiş bulgulardan paper_draft ve patent bölümleri üretir. Sadece docs/ altına yazar.
 mode: subagent
-model: splash/unsloth/Qwen3.8-Flash-Next-GGUF:UD-Q4_K_XL
+model: splash/unsloth/Qwen4-35B-A3B-GGUF:UD-Q8_K_XL
 permission:
   edit:
     docs/**: allow

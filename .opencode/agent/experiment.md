@@ -1,7 +1,7 @@
 ---
 description: Deney kuyruğu: eğitim/çalıştırma başlatır, metrikleri okur, RESEARCH.md'yi günceller. Kullanım: yeni varyant eğitimi, resume, kuyruk takibi, held-out karşılaştırma.
 mode: subagent
-model: splash/unsloth/Qwen3.8-Flash-Next-GGUF:UD-Q4_K_XL
+model: splash/unsloth/Qwen4-35B-A3B-GGUF:UD-Q8_K_XL
 permission:
   bash: allow
   edit: allow
