@@ -11,10 +11,10 @@ kunye-kaynak: otomatik (devir_yaz.py)
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-05 17:12)
+## Durum (makine üretti · 2026-12-05 17:59)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: 2a3f181 R9b seed=44 tekrari: kuyruk scripti + durum guncellemeleri (RESEARCH/DEVIR)
+- HEAD: da88b94 DEVIR: TabArena-Lite durumu kayda gecirildi (yerel kosu TAMAM, resmî kosu OpenML BLOKLU + izleyici); eski Kanit girdileri sikistirildi (200 satir butcesi, kapı yesil)
 - Değişen dosya: 12 → DEVIR.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
@@ -32,14 +32,17 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 
 
 
+
 ## Sıradaki iş (ajan)
 
 - **QUANN × TabArena-Lite (5 Ara): yerel-split koşusu TAMAM; resmî koşu BLOKLU (OpenML):** QUANN `tabarena-bench/`'e
   model olarak entegre (wrapper `quann_tabular/quann_estimator.py` → motor `quann_cloud/src/qcloud_quann.py`, 26 config);
   55/55 job yerel split'lerle koştu (`tabarena-bench/results/quann_lite_run_local.log:5533`; protokol 8x1 enforced `:5418`;
   26 QUANN job'u QSAR filtresine takıldı `:5419`); rapor `tabarena-bench/QUANN_KARSILASTIRMA.md` (198 satır; tester
-  turları: `tabarena-bench/results/dogrulama_kaydi.txt`). Resmî split: OpenML `api_splits` bozuk (5 Ara taze curl:
-  HTTP 200, 56B "Unable to process request" — 363614/363621/363698); wayback/S3/GitHub boş. İzleyici
+  turları: `tabarena-bench/results/dogrulama_kaydi.txt`). Resmî split: OpenML `api_splits` bozuk — HTTP 200 + 56 B
+  "Unable to process request" (5 Ara taze curl: 363614/363621/363698 + kontrol task 1/2/6/11/59 → GLOBAL arıza;
+  task-XML endpoint'i sağlam, yalnız splits bozuk; kök sebep dışarıdan doğrulanamadı; kanıt:
+  `tabarena-bench/results/openml_api_splits_kaniti.txt`); wayback/S3/GitHub boş. İzleyici
   `openml-splits-watch` (`aut_24326a69e001XD8liqlXmy7Ub9`) 2 saatte bir kontrol ediyor. **Sıradaki:** endpoint ayağa
   kalkınca resmî koşu (aynı kapsam: QUANN 26 config + Linear, 3 veri kümesi, `official_validation_protocol=True`, yeni
   expname + yeni log); ÖNCE `~/.openml/org/openml/www/tasks/{363614,363621,363698}/datasplits.arff` yerel önbelleğini
