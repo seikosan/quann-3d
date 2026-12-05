@@ -11,11 +11,11 @@ kunye-kaynak: otomatik (devir_yaz.py)
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-05 17:09)
+## Durum (makine üretti · 2026-12-05 17:12)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: 1ee9702 DEVIR: agent blogu guncel (SerpApi dogrulamalari, 9752834; KANITSIZ kaldirildi)
-- Değişen dosya: 13 → RESEARCH.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx
+- HEAD: 2a3f181 R9b seed=44 tekrari: kuyruk scripti + durum guncellemeleri (RESEARCH/DEVIR)
+- Değişen dosya: 12 → DEVIR.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - ölçüm: === EĞİTİM DURUMU (kaynak: ham dosya) ===
@@ -31,8 +31,19 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 
 
 
+
 ## Sıradaki iş (ajan)
 
+- **QUANN × TabArena-Lite (5 Ara): yerel-split koşusu TAMAM; resmî koşu BLOKLU (OpenML):** QUANN `tabarena-bench/`'e
+  model olarak entegre (wrapper `quann_tabular/quann_estimator.py` → motor `quann_cloud/src/qcloud_quann.py`, 26 config);
+  55/55 job yerel split'lerle koştu (`tabarena-bench/results/quann_lite_run_local.log:5533`; protokol 8x1 enforced `:5418`;
+  26 QUANN job'u QSAR filtresine takıldı `:5419`); rapor `tabarena-bench/QUANN_KARSILASTIRMA.md` (198 satır; tester
+  turları: `tabarena-bench/results/dogrulama_kaydi.txt`). Resmî split: OpenML `api_splits` bozuk (5 Ara taze curl:
+  HTTP 200, 56B "Unable to process request" — 363614/363621/363698); wayback/S3/GitHub boş. İzleyici
+  `openml-splits-watch` (`aut_24326a69e001XD8liqlXmy7Ub9`) 2 saatte bir kontrol ediyor. **Sıradaki:** endpoint ayağa
+  kalkınca resmî koşu (aynı kapsam: QUANN 26 config + Linear, 3 veri kümesi, `official_validation_protocol=True`, yeni
+  expname + yeni log); ÖNCE `~/.openml/org/openml/www/tasks/{363614,363621,363698}/datasplits.arff` yerel önbelleğini
+  temizle (5 Ara 08:41 yerel üretim — resmî koşuda resmî split yerine kullanılabilir); sonra leaderboard + rapor güncelle.
 - **Patent v2.1 (5 Ara) — TAMAM, vekile gönderim bekliyor:** 4 vekil maddesi düzeltildi
   (`patentson/v2/DUZELTME_NOTU_vekil_geribildirimu.md`); `patentson/vekil_yanit_taslak.md`
   doğrulayıcı turundan geçti (31✓/2✗→ikisi düzeltildi, KANITSIZ 0) + §6 ön-sanat özeti;
@@ -74,10 +85,8 @@ döndü; hangi sürecin yazdığını kanıtlayamadık. Onarım üretime çevril
   istemin birliği, iki-bölümlü kalıp tercihi — `BLUS_NOTU.md` kırmızı çizgileriyle
   birlikte vekile götürülecek (vekil raporu §d).
 - **Push BLOCKED (18 Kas, kullanıcı kararı "şimdilik push yok"):** refactor+v3 commit'leri `deneme_context_cloud` dalında yerel; GitHub 100 MB tek-dosya sınırı (`quann-3d-backup-20261028.tar.gz` 1,76 GiB, commit `e33deb7`); (a) geçmiş yeniden yazma REDDEDİLDİ; (b) Git LFS.
-- **Tamamlandı (17-18 Kas):** CC ayrık holdout (80/10/10, seed=42) üç script'e eklendi; model-boyutu
-  kontrollü memory (Δ0.0024 → boyut önemsiz) + görev-sabit ablation (görev 0.31 + mekanizma 0.08) bitti —
-  memory üstünlüğü kanıtlanamadı. seed=43 kuyruğu tekrarladı (commit `51fa24a`); ham TEST: 3.6336
-  (`logs/run_r5_seed2_memory_stablesz_s43.log:631`) ↔ 3.5581 (`logs/run_r5_seed2_ablate_s43.log:982`) (Kanıt).
+- **Tamamlandı (17-18 Kas):** CC ayrık holdout + boyut kontrollü memory + görev-sabit ablation — memory
+  üstünlüğü kanıtlanamadı; ham sayılar Kanıt §R5'te (seed=43 tekrarı, commit `51fa24a`).
 - **Patent paket düzeltmesi (17 Kas):** (1) `docs/patent/dil/TURKPATENT_basvuru_v2.3.md:2` başlığı v2.5 diyor — gerçek v2.3 docx/`_archive`'te. (2) Üç aralık kuralı: QUANN `qcloud_quann.py:212-228` sabit+sigma×0.82 · classic `qcloud_weight.py:115-133` genişlet · hybrid `:172-191` daralt; "hata azalınca aralık daralıyor" kaynağı v2.3'te bulunamadı.
 - **R4 duel hükmü paper'a işlendi** (0.76, 61.94/61.19 — Kanıt); patent dokümanlarında duel sayısı
   geçen yer kontrol edilmeli. **Fraud deploy tamam (kullanıcı onayı, commit `a52ddc1`):** paket + parity doğrulandı, tester 5/5 ✓. **R8 tamam (19 Kas):** pair-freeze 5233.4086 (`logs/run_r8_pair_freeze_only.log:12`) vs kontrol 19770.644 (`logs/run_r8_quann_pair.log:30`), tester 6/6 ✓; tekrar adayı kullanıcı kararı.
@@ -108,52 +117,30 @@ döndü; hangi sürecin yazdığını kanıtlayamadık. Onarım üretime çevril
   çıkarır; eğitim script'leri (train_stable/train_memory_context/train_global_context)
   patchlendi; regresyon testleri `contextcloud/tests/test_task_utils.py` altına eklendi;
   tam paket `python3 -m pytest -q` → "102 passed"
-- R4 kuyruğu BAŞLADI: kod kilidi HEAD `logs/run_r4_full.log:2` + sha256'lar
-  `logs/run_r4_full.log:4-13`; D32 eğitim satırı `logs/run_r4_full.log:16`
-  (Vocab=20000, Device=mps, Epochs=50); pid 85691 (başlatma çıktısı, bu oturum)
-- R4 DİSK OLAYI (15 Kas): D32 50 ep tamamlandı (train ppl 20,66 —
-  `logs/run_r4_full.log:79`); D64'ün son tam epoch kaydı
-  15/50 — `logs/run_r4_full.log:116`; kayıt anında disk doldu
-  (`logs/run_r4_full.log:140` civarı traceback: No space left on device); kullanıcı onayıyla R2
-  n20_v2/n20 epoch checkpoint'leri + R4 ara epoch'leri silindi (best/bpe/json,
-  R4 d32 epoch50 ve tüm R1 dizinleri korundu); boş alan 19Gi → 123Gi
-  (`df -h /System/Volumes/Data`); resume `training/shell/run_r4_resume.sh`
-  15 Kas 23:00'de başladı (`logs/run_r4_resume.log` Resume satırı)
-- CC global BİTTİ (16 Kas, erken durdurma epoch 22/30): best val loss —
-  `logs/run_r4_contextcloud_global2.log:2296` satırında 7.7961; vocab —
-  `logs/run_r4_contextcloud_global2.log:2` satırında 280151
-  (ln=12.5431, hesap bu oturumda) → öğreniyor. "memory rastgele üstü" iddiası
-  referans vocab yanlıştı (memory vocab 280151, ln=12.5431; 9.4801 altında)
-- R4 DUEL SONUCU (güncel kod): D32 heldout_PPL 61.94 — `logs/run_r4_resume.log:67`
-  ; D64 heldout_PPL 61.19 — `logs/run_r4_resume.log:70`
-  ; kazanan D64, delta 0.76 — `logs/run_r4_resume.log:71`
-- R5 CC AYRIK HOLDOUT (17 Kas, 80/10/10 seed=42; split üç logda da
-  `Split: train 159888 / val 19986 / test 19986`): TEST loss stable 3.2318 —
-  `logs/run_r5_cc_stable.log:1236`; memory 9.5559 — `logs/run_r5_cc_memory.log:586`; global
-  8.6610 — `logs/run_r5_cc_global.log:516`
-  ; vocab artık train-only: 10000 / 245124 / 245124; ln(245124)=12.4095 ve
-  ln(10000)=9.2103 (hesap bu oturumda) → üçü de rastgele altında, öğreniyor
-- R5 MEMORY VOCAB=10000 KONTROLLÜ RERUN (17 Kas): vocab stable ile birebir aynı (eşitlik
-  kontrolü bu oturumda True); TEST loss 3.6295 — `logs/run_r5_cc_memory_v10k.log:454`; best val
-  3.5735 — `logs/run_r5_cc_memory_v10k.log:453`; son epoch 10'da erken durdurma —
-  `logs/run_r5_cc_memory_v10k.log:448`
-  ; hüküm: 9.5559→3.6295 düşüşün baskın nedeni vocab boyutu; stable'a kalan
-  ~0.4 fark model boyutu (d_model 64 vs 128) + görev farkıyla karışık
-- R5 MEMORY STABLE-BOYUTU KONTROLÜ (17 Kas, d_model 128 d_sentence 256,
-  vocab stable ile eşitlenmiş): TEST loss 3.6271 —
-  `logs/run_r5_cc_memory_stablesz.log:894`
-  ; best val 3.5578 ep 15 — `logs/run_r5_cc_memory_stablesz.log:668`
-  ; küçük boyutlu koşuya (3.6295) göre Δ0.0024 → boyut farkı önemsiz; stable'a
-  kalan ~0.4 görev zorluğu + mekanizma karışımı, tek başına mekanizma kusuru
-  iddiası YOK (ayrım için görev-sabit ablation gerekir)
-- R5 GÖREV-SABİT ABLATION (17 Kas, stable pencere/bulut mekanizması memory
-  görevinde, vocab 10000, reçete memory ile birebir): TEST loss 3.5425 —
-  `logs/run_r5_ablate_stable_on_memorytask.log:1332`
-  ; best val 3.4802 ep 26 — `logs/run_r5_ablate_stable_on_memorytask.log:1151`
-  ; ayrım: görev zorluğu 0.3107 (3.5425−3.2318) + mekanizma 0.0846
-  (3.6271−3.5425) (hesap bu oturumda); memory mekanizması kendi görevinde
-  pencere/bulut'tan 0.08 kötü (tek seed) — çürük değil, üstün de değil
-- R5 SEED=43 TEKRARI (18 Kas, bağımsız ikinci örnek; commit `51fa24a`, kod kilidi `logs/run_r5_seed2.log:2-6`): TEST ablation 3.5581 — `logs/run_r5_seed2_ablate_s43.log:982`; memory-stablesz 3.6336 — `logs/run_r5_seed2_memory_stablesz_s43.log:631` → mekanizma farkı 0.0755 ↔ orijinal 0.0846 (yön+büyüklük korundu); stable kontrolü 3.2131 — `logs/run_r5_seed2_cc_stable_s43.log:1237` vs 3.2318 (Δ0.0187); orijinal checkpoint'ler korundu (yalnız `*_s43_best.pt` yazıldı); tekrarlanan epoch-ort. train-loss sıçraması iki koşuda da var (s43 5.66/15.26 — `logs/run_r5_seed2_cc_stable_s43.log:619,1027`; orijinal 8.11 — `logs/run_r5_cc_stable.log:822`), best ckpt ikisinde de ep 1, TEST'e yansımadı, sebep doğrulanmadı. Bağımsız tester turu: 8/8 ✓
+- R4 (kuyruk + disk olayı, 15 Kas): kod kilidi `logs/run_r4_full.log:2` + sha256 `:4-13`;
+  D32 50 ep train ppl 20,66 `:79`; D64 15/50'de disk doldu (`:140` traceback No space) —
+  ara checkpoint'ler silindi (best/bpe/R1 korundu, 19Gi→123Gi), resume
+  `training/shell/run_r4_resume.sh` (`logs/run_r4_resume.log` Resume satırı)
+- CC global BİTTİ (16 Kas, ep 22/30 erken): best val 7.7961 —
+  `logs/run_r4_contextcloud_global2.log:2296`; vocab 280151 `:2` (ln=12.5431)
+- R4 DUEL (güncel kod): D32 61.94 `logs/run_r4_resume.log:67` · D64 61.19 `:70` ·
+  kazanan D64 Δ0.76 `:71` (özet: "Sıradaki iş" R4 hükmü maddesi)
+- R5 CC AYRIK HOLDOUT (17 Kas, 80/10/10 seed=42; split `Split: train 159888 / val 19986 / test 19986` üç logda):
+  TEST stable 3.2318 `logs/run_r5_cc_stable.log:1236` · memory 9.5559 `logs/run_r5_cc_memory.log:586` ·
+  global 8.6610 `logs/run_r5_cc_global.log:516`; vocab train-only 10000/245124/245124 (ln 9.2103/12.4095)
+  → üçü de rastgele altında, öğreniyor
+- R5 VOCAB+BOYUT KONTROL (17 Kas): vocab=10000 rerun TEST 3.6295 `logs/run_r5_cc_memory_v10k.log:454`
+  (best val 3.5735 `:453`, ep10 erken durma `:448`) → 9.5559→3.6295 düşüşün baskın nedeni vocab;
+  stable-boyut kontrolü (d128/ds256) TEST 3.6271 `logs/run_r5_cc_memory_stablesz.log:894`
+  (best val 3.5578 `:668`), Δ0.0024 → boyut önemsiz; kalan ~0.4 görev zorluğu + mekanizma karışımı
+- R5 GÖREV-SABİT ABLATION (17 Kas, stable mekanizması memory görevinde, vocab 10000): TEST 3.5425
+  `logs/run_r5_ablate_stable_on_memorytask.log:1332` (best val 3.4802 `:1151`); ayrım: görev zorluğu
+  0.3107 + mekanizma 0.0846 → memory kendi görevinde 0.08 kötü (tek seed) — çürük değil, üstün de değil
+- R5 SEED=43 TEKRARI (18 Kas, `51fa24a`, kod kilidi `logs/run_r5_seed2.log:2-6`): ablation 3.5581
+  `logs/run_r5_seed2_ablate_s43.log:982` · memory-stablesz 3.6336 `logs/run_r5_seed2_memory_stablesz_s43.log:631`
+  → mekanizma farkı 0.0755 ↔ orijinal 0.0846 korundu; stable 3.2131 `logs/run_r5_seed2_cc_stable_s43.log:1237`;
+  epoch-ort. train-loss sıçraması iki koşuda da (s43 `:619,1027` vs orijinal `logs/run_r5_cc_stable.log:822`,
+  sebep doğrulanmadı); bağımsız tester turu 8/8 ✓
 - CC sızdırmasız görev sonuçları: stable Best val loss 3.1327 —
   `logs/run_r4_contextcloud_stable.log:1532`
   ; memory Best val loss 9.4801 — `logs/run_r4_contextcloud_memory.log:550`
