@@ -28,6 +28,10 @@ import numpy as np
 # Ortak mimari (tek kaynak): model + tokenizer'lar cloudlm paketinden
 sys.path.insert(0, ROOT)
 from cloudlm import BPETokenizer, CloudLM, WordToND, CloudEncoderND  # noqa: F401 (re-export)
+# R10: CloudLM + MemoryBank/ego-trace birleşimi (aynı paket, yeni modül)
+from cloudlm.model_memory import CloudLMWithMemory, load_ego_trace, save_ego_trace
+# R10: ego hata sinyali + geçit — saf mekanizma modülünden (dataset'a bağımsız)
+from contextcloud.memory_bank import EgoErrorSignal, ego_gate
 
 import matplotlib
 matplotlib.use("Agg")
@@ -197,17 +201,38 @@ def step_train(args, tok):
     if all_tokens:
         print(f"  Ort. uzunluk (train): {np.mean([len(t) for t in all_tokens]):.1f}")
     
-    model = CloudLM(
-        tok.num_tokens,
-        d_model=args.d_model,
-        d_cloud=args.d_cloud,
-        d_cloud_dim=args.d_dim,
-        n_layers=args.layers,
-        pool=args.pool,
-        cloud_attn=args.cloud_attn,
-        cloud_attn_heads=args.cloud_attn_heads,
-        attn_scale_init=1.0,
-    )
+    if args.cloudlm_memory:
+        # R10: CloudLM + MemoryBank (+ isteğe bağlı ego-trace). Bayraklar
+        # kapalıyken aşağıdaki else dalı AYNEN eski yol → bit-identical.
+        model = CloudLMWithMemory(
+            tok.num_tokens,
+            d_model=args.d_model,
+            d_cloud=args.d_cloud,
+            d_cloud_dim=args.d_dim,
+            n_layers=args.layers,
+            pool=args.pool,
+            cloud_attn=args.cloud_attn,
+            cloud_attn_heads=args.cloud_attn_heads,
+            attn_scale_init=1.0,
+            num_memory=args.num_memory,
+            ego_enabled=args.ego_trace,
+            ego_alpha=args.ego_alpha,
+            ego_eta=args.ego_eta,
+            ego_p=args.ego_p,
+            ego_threshold=args.ego_threshold,
+        )
+    else:
+        model = CloudLM(
+            tok.num_tokens,
+            d_model=args.d_model,
+            d_cloud=args.d_cloud,
+            d_cloud_dim=args.d_dim,
+            n_layers=args.layers,
+            pool=args.pool,
+            cloud_attn=args.cloud_attn,
+            cloud_attn_heads=args.cloud_attn_heads,
+            attn_scale_init=1.0,
+        )
     model.to(device)
     
     n_params = sum(p.numel() for p in model.parameters())
@@ -217,6 +242,9 @@ def step_train(args, tok):
     
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
+    # R10 EGO: hata sinyali yalnız varyant koşusunda kurulur; baseline'da None
+    # → eğitim döngüsü eski yoluyla birebir çalışır (R9 deseni).
+    ego_signal = EgoErrorSignal() if args.ego_trace else None
 
     # Resume: checkpoint epoch'undan devam et, cosine schedule'ı oradan hizala
     start_epoch = 0
@@ -243,6 +271,10 @@ def step_train(args, tok):
             torch.cuda.set_rng_state_all(rng_state["cuda"])
         if torch.backends.mps.is_available() and "mps" in rng_state:
             torch.mps.set_rng_state(rng_state["mps"])
+        # R10: ego açık bir run'dan devam ediyorsa T'yi geri yükle
+        # (R9 deseni: payload'da ayrı "ego_trace" anahtarı; yoksa no-op).
+        if hasattr(model, "memory_bank") and load_ego_trace(ckpt, model):
+            print("  Ego trace checkpoint'ten geri yüklendi (resume)")
         print(f"  Resume: epoch {start_epoch} checkpoint'undan devam ({args.resume})")
 
     os.makedirs(args.save_dir, exist_ok=True)
@@ -260,6 +292,10 @@ def step_train(args, tok):
         epoch_loss, n_batches = 0, 0
         
         for batch in iter_shuffled_batches(all_tokens, args.seq_len, args.batch):
+            if ego_signal is not None:
+                # R10: batch başı pending aktivasyon birikimi sıfırlanır
+                # (R9 deseni :421-443).
+                model.memory_bank.reset_pending_activation()
             inputs = torch.tensor([e[0] for e in batch], device=device)
             targets = torch.tensor([e[1] for e in batch], device=device)
             mask = (inputs != 0) & (inputs != eos_id)
@@ -280,7 +316,23 @@ def step_train(args, tok):
             loss = word_loss + args.point_loss_weight * point_loss
             torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
             loss.backward()
+            gate_value = 0.0
+            if ego_signal is not None:
+                # R10 EGO: ε SADECE word-CE bileşeninden hesaplanır.
+                # Karar: point-MSE yardımcı geometri kaybıdır; "bir sonraki
+                # kelime ne kadar yanlış" sorusunun cevabı word-CE'dir. R9'da
+                # ε zaten tek loss (CE) üzerinden tanımlıydı; point-MSE'yi
+                # sokmak geçit kalibrasyonunu görevle ilgisiz sürüklerdi.
+                epsilon = ego_signal.update(word_loss.item())
+                gate_value = ego_gate(epsilon, args.ego_threshold)
             optimizer.step()
+            if ego_signal is not None:
+                # R10: T güncellemesi optimizer.step() SONRASI (R9 deseni).
+                # Pending aktivasyonlar write() içinde detach'lı birikti;
+                # apply_trace_update no_grad çalışır → T off-gradient.
+                activation = model.memory_bank.take_pending_activation()
+                if activation is not None:
+                    model.memory_bank.apply_trace_update(activation, gate_value)
             epoch_loss += word_loss.item()
             n_batches += 1
         
@@ -331,6 +383,22 @@ def step_train(args, tok):
             "split_seed": args.seed,
             "point_loss_weight": args.point_loss_weight,
         }
+        if args.cloudlm_memory:
+            # R10: bellek yapılandırması AYRI üst seviye anahtarda — mevcut
+            # "config" sözlüğü CloudLM taban sınıfının imzasına birebir
+            # kalır (§3.1: yalnız yeni anahtar eklenir). step_test bu anahtarı
+            # görürse CloudLMWithMemory olarak yeniden kurar.
+            checkpoint["memory_config"] = {
+                "num_memory": args.num_memory,
+                "ego_enabled": args.ego_trace,
+                "ego_alpha": args.ego_alpha,
+                "ego_eta": args.ego_eta,
+                "ego_p": args.ego_p,
+                "ego_threshold": args.ego_threshold,
+            }
+            # ego açıkken T'yi payload'a ayrı anahtar olarak yaz (R9 deseni;
+            # T persistent=False → state_dict dışında kalmaz, kaybolmaz).
+            checkpoint = save_ego_trace(checkpoint, model)
         if (epoch + 1) % 5 == 0:
             torch.save(checkpoint, os.path.join(args.save_dir, f"wiki_cloud_epoch{epoch+1}.pt"))
         
@@ -380,8 +448,18 @@ def step_test(args, model=None, tok=None):
         ckpt = torch.load(os.path.join(args.save_dir, "wiki_cloud_best.pt"),
                           map_location="cpu", weights_only=False)
         cfg = ckpt["config"]
-        model = CloudLM(ckpt["vocab_size"], **cfg)
+        if "memory_config" in ckpt:
+            # R10: ckpt CloudLMWithMemory run'ı → bellek yapılandırmasıyla
+            # yeniden kur (memory_config yeni üst-seviye anahtar; "config"
+            # taban CloudLM imzasına birebir geçilir).
+            model = CloudLMWithMemory(ckpt["vocab_size"], **cfg, **ckpt["memory_config"])
+        else:
+            model = CloudLM(ckpt["vocab_size"], **cfg)
         model.load_state_dict(ckpt["model_state"])
+        if hasattr(model, "memory_bank") and load_ego_trace(ckpt, model):
+            # R10/R9 deseni: final test ÖNCESİ ego_trace geri yüklenir
+            # (T persistent=False → state_dict'te değil, ayrı payload anahtarı).
+            print("  Ego trace checkpoint'ten geri yüklendi (final test için)")
         print(f"  Loaded: epoch {ckpt['epoch']}, PPL {ckpt['ppl']:.2f}")
     
     if tok is None:
@@ -501,8 +579,30 @@ def main():
                         help="Gradient clipping norm (varsayılan: 0.5)")
     parser.add_argument("--eval-split", type=float, default=5.0,
                         help="0 = test/rapor adımını kapat (C5 sonrası oran sabit: "
-                             "§4.1 %80/%10/%10; varsayılan: 5.0 = açık)")
+                             "§4.1 %%80/%%10/%%10; varsayılan: 5.0 = açık)")
+    # --- R10: CloudLM + MemoryBank + ego-trace (tümü varsayılan KAPALI/nötr) ---
+    parser.add_argument("--cloudlm-memory", action="store_true",
+                        help="CloudLMWithMemory kur: word/point head öncesi "
+                             "MemoryBank okuma enjeksiyonu (zero-init mem_inject "
+                             "→ init anında baseline bit-identical)")
+    parser.add_argument("--ego-trace", action="store_true",
+                        help="EGO off-gradient iz belleği (R9): --cloudlm-memory "
+                             "gerektirir; ε yalnız word-CE'den, T güncellemesi "
+                             "optimizer.step() sonrası no_grad içinde")
+    parser.add_argument("--num-memory", type=int, default=32,
+                        help="Bellek slotu sayısı (varsayılan: 32, R9 sabiti)")
+    parser.add_argument("--ego-alpha", type=float, default=1.0,
+                        help="EGO enjeksiyon katsayısı alpha (M_eff = M + alpha*T)")
+    parser.add_argument("--ego-eta", type=float, default=0.05,
+                        help="EGO güncelleme adım büyüklüğü eta")
+    parser.add_argument("--ego-p", type=float, default=2.0,
+                        help="EGO aktivasyon üssü p (|A|^p; patent aralığı 1.5 < p <= 3.0)")
+    parser.add_argument("--ego-threshold", type=float, default=0.5,
+                        help="EGO hata geçidi eşiği: yalnız ε > eşik iken geçit açılır")
     args = parser.parse_args()
+    if args.ego_trace and not args.cloudlm_memory:
+        parser.error("--ego-trace yalnız --cloudlm-memory ile kullanılabilir "
+                     "(ego iz belleği CloudLMWithMemory'nin MemoryBank'indedir)")
 
     print("=" * 60)
     print("  QUANN-3D — WIKIPEDIA + BÜYÜK MODEL")
@@ -511,6 +611,14 @@ def main():
     tok = None
     model = None
 
+    # R10 BPE kararı: tokenizers BpeTrainer'RNG YOKTUR → aynı corpus + aynı
+    # satır sırasıyla eğitim deterministiktir (merge sırası tek geçişlidir).
+    # Ancak varyant kolları farklı --save-dir kullanır ve o dizinde
+    # wiki_bpe.json bulunmaz. §4.2 deseni (run_rev1_20k.sh): kol1 BPE'yı
+    # üretir, kol2/3 kopyalar (cp checkpoints/.../wiki_bpe.json <kol>/).
+    # Bu paylaşım garantili olduğundan --bpe-load EKLENMEDİ: ikinci bir
+    # yükleme yolu yalnızca "hangi BPE?" belirsizliği (iki doğruluk kaynağı)
+    # yaratırdı. Determinizm + cp paylaşımı yeterli.
     if args.step in ("tokenizer", "all"):
         if args.resume:
             # resume: mevcut BPE'yi aynen kullan (yeniden tokenize ETME)
