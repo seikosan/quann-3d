@@ -52,11 +52,17 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
   (`tabarena-bench/results/summarize_official.txt:1-16`); çapraz kontrol Δ=0 / 4.989e-05 (`tabarena-bench/results/repro_kaniti.txt:24`).
   Bağımsız doğrulama TAMAM (`tabarena-bench/results/dogrulama_kaydi.txt:5-24`); rapor denetçisi 108/0/0/0 (`tabarena-bench/results/gates_20261205.log:113`).
   **Sıradaki:** watcher (`openml-splits-watch`, `aut_24326a69e001XD8liqlXmy7Ub9`) ayağa kalkınca gerçek-indirme rerun + kıyas.
-- **Patent v2.1 (5 Ara) — TAMAM, vekile gönderim bekliyor:** 4 vekil maddesi düzeltildi (`patentson/v2/DUZELTME_NOTU_vekil_geribildirimu.md`);
+- **Patent v2.1 (5 Ara) — TAMAM; 2. tur paket vekile gönderildi (8 Ara, commit `b558430`):** 4 vekil maddesi düzeltildi (`patentson/v2/DUZELTME_NOTU_vekil_geribildirimu.md`);
   taslak doğrulayıcı turundan geçti (31✓/2✗→ikisi düzeltildi, KANITSIZ 0) + §6 ön-sanat özeti (`patentson/vekil_yanit_taslak.md`);
   literatür taraması `patentson/LITERATUR_TARAMASI.md` (4 arXiv ✓ + US10755188B2/US11004202B2/US20250118083A1 ✓; EPO/PCT tam metin yapılmadı);
   commit'ler `91defc2`, `a37a1db`, `9752834`.
-  **Sıradaki:** (1) kullanıcı onayı → taslağı vekile gönder; (2) vekilin kararları (CROSS-REFERENCE (b) onayı, tam ön-sanat araması, dosyalama planı).
+  2. tur mail paketi: 6 sorunun kanıtlı yanıtları (`docs/patent/VEKIL_SORU_CEVAP2.md`, 8 kod parçası,
+  42/42 kanıt atfı) + taslak inceleme bulguları (`docs/patent/VEKIL_TASLAK_INCELEME.md`, 32✓/1✗/1 KANITSIZ);
+  RTF+DOCX üretildi, doğrulayıcı turundan geçti; push yapılmadı (lokal `b558430`).
+  **Sıradaki:** (1) vekilin 6 soruya verdiği yanıtlar + taslak bulgularına kararları
+  (🔴 [0040] "3 to 64" ↔ D=128, 🟠 [0115] kanıtsız sayılar, CROSS-REFERENCE (b) onayı, tam ön-sanat
+  araması, dosyalama planı); (2) `docs/patent/pct_v2/DESCRIPTION_EN_ADAY.md:98,142,230` "eight fields"
+  → "twelve raw fields" düzeltmesi dosyalamada.
 - **prototype_v2 (Geometric Convergence v2) — TAMAM (04 Ara, kullanıcı kararı 1-2-4):** `patentson/v2/patent_v2.md` [0284]–[0289]
   gerçek sayılarla (SST-2 + WikiText-2 LM + geometric query, `prototype_v2/results/`); geo lookup dejener → patent'te
   "research challenge" (teşhis: `prototype_v2/results/lm_lookup_diag.json`). 36/36 test PASS.
