@@ -2,7 +2,7 @@
 
 > Her oturum başında okunur. Ağır log/checkpoint/kod incelemesi alan agent'larında kalır.
 > Güncelleme protokolü: `AGENTS.md` §5. Dosya bütçesi: en çok 150 satır.
-> Son güncelleme: 2026-12-08 04:40 — R10 kol3 NaN SEBEBİ DOĞRULANDI (decay'siz T birikimi sınırsız büyüdü: |T|max 0→494, `logs/run_r10_ego_diag.log:6551`) + cap düzeltmesi (commit `0ddcf3c`, 20K/5ep doğrulama: |T|≤0.217, val 1377.80 vs kontrol 1396.48) → kol3 rerun 200K/50ep ÇALIŞIYOR (PID 10198, `logs/run_r10_combined_cap_s42.log`)
+> Son güncelleme: 2026-12-08 18:49 — R10 üç kol TABLOSU TAMAMLANDI: test PPL baseline 85.41 / memory 86.53 / combined+cap **84.38** (best val 83.76 @ep18, `logs/run_r10_combined_cap_s42.log:82`; süre 51319 s = 14,26 saat; 0 non-finite). combined+cap ilk kez üç kolun önde — tek seed → sinyâl, hüküm yok
 
 ## Bir Cümle
 
@@ -13,13 +13,13 @@ gradyan geri yayılımı olmadan eğitmeyi araştırır.
 
 | Run | Durum / PID | Başlangıç | Plan / beklenen süre | Log |
 |---|---|---|---|---|
-| R10 kol3 rerun: combined+cap (200K/50ep seed=42, `--ego-trace-cap 0.5`) | PID 10198 (python 10253); pin: pytest 42 passed (`logs/run_r10_cloudlm_memory_rerun.log`) | 2026-12-08 04:29 | ~13 saat (@~930 s/ep, kol2 emsali) → bugün ~17:30 + test | `logs/run_r10_combined_cap_s42.log`; kuyruk: `logs/run_r10_cloudlm_memory_rerun.log` |
+| — canlı run yok — | | | | |
 
 ## Son Deneyler
 
 | Tarih | Run | Tek satır sonuç | Ders | Log |
 |---|---|---|---|---|
-| 2026-12-08 | R10 CloudLM+MemoryBank+ego 3 kol (200K/50ep seed42, aynı split/BPE; kuyruk `logs/run_r10_cloudlm_memory.log`) | Held-out TEST PPL: baseline 85.41 (`logs/run_r10_baseline_s42.log:99`; best val 85.26 @ep18, süre 43458 s = 12,07 saat) vs memory 86.53 (`logs/run_r10_memory_s42.log:81`; best val 86.00 @ep21, süre 49156 s = 13,65 saat) → Δ+1.12 baseline lehine. combined (ego) orijinal koşu BAŞARISIZ: epoch-1 ortalaması 8.7e19 → NaN (`logs/run_r10_combined_s42.log:33843`). **Sebep doğrulandı**: decay'siz T birikimi sınırsız büyüdü (|T|max 0→494, `logs/run_r10_ego_diag.log:6551`) + geri besleme (|A| 1.67→2.73, gate ~35% batch'te açık); val monoton kötüleşti 1426→2371 (`:1328-5279`). Düzeltme: `--ego-trace-cap 0.5` (commit `0ddcf3c`; ‖T‖≤ρ·‖M‖, patent formu korunur). 20K/5ep doğrulama: |T|max 0.217, best val 1377.80 vs memory-only kontrol 1396.48 (`logs/run_r10_ego_cap_diag.log`). Rerun çalışıyor. | Memory tek başına kazanç yok (R4/R5 "kanıtlanamadı" tablosuyla tutarlı, tek seed). İki kolda da val ~ep20'de dibe vurup 130'e çıktı (overfit; best-ckpt protokolü korudu). Ego dersi: T-üst-sınırı olmadan CloudLM-512 ölçeğinde T sınırsız büyüdü (R9 sequence modelinde aynı formül çalıştı — aktivasyon ölçeği farkı HİPOTEZ, doğrulanmadı); cap döngüyı kapattı. 20K/5ep'te ego+cap ≈ kontrol (1377.80 vs 1396.48, Δ−18.68 — gürültü mertebesi) → zarar sinyâl yok; asıl cevap rerun tablosunda. | `logs/run_r10_*.log` |
+| 2026-12-08 | R10 CloudLM+MemoryBank+ego 3 kol (200K/50ep seed42, aynı split/BPE; kuyruk `logs/run_r10_cloudlm_memory.log` + rerun `run_r10_cloudlm_memory_rerun.log`) | Held-out TEST PPL: baseline 85.41 (`logs/run_r10_baseline_s42.log:99`; best val 85.26 @ep18, 43458 s = 12,07 saat) / memory 86.53 (`logs/run_r10_memory_s42.log:81`; best val 86.00 @ep21, 49156 s = 13,65 saat) / combined+cap **84.38** (`logs/run_r10_combined_cap_s42.log:82`; best val 83.76 @ep18 `:34,68`, 51319 s = 14,26 saat, 0 non-finite). combined+cap Δ−1.03 baseline, Δ−2.15 memory lehine. Orijinal kol3 ep1'de çökmüştü (loss 8.7e19→NaN, `run_r10_combined_s42.log:33843`); **sebep doğrulandı**: decay'siz T birikimi sınırsız büyüdü (|T|max 0→494, `run_r10_ego_diag.log:6551`) + geri besleme (|A| 1.67→2.73, gate ~35% batch). Düzeltme: `--ego-trace-cap 0.5` (commit `0ddcf3c`; ‖T‖≤ρ·‖M‖, patent formu korunur); 20K/5ep doğrulama: |T|max 0.217, val 1377.80 vs kontrol 1396.48 (`run_r10_ego_cap_diag.log`). | Memory tek başına kazanç yok (R4/R5 ile tutarlı, tek seed). combined+cap üç kolun önde geçti — ilk kez ego-kolu rakamları masaya katıldı; TEK seed → "sinyâl", ≥3 seed olmadan hüküm yok. Ego dersi: T-üst-sınırı olmadan CloudLM-512 ölçeğinde T sınırsız büyüdü (R9 seq modelinde aynı formül çalıştı — aktivasyon ölçeği farkı HİPOTEZ); cap döngüyü kapattı; rerun'da tek non-finite uyarı yok (0). Üç kolda da val ~ep18-21'de dibe vurdu (overfit; best-ckpt protokolü korudu). | `logs/run_r10_*.log` |
 | 2026-12-05 | R9b seed=44 ego-trace A/B tekrarı (R9 argümanları birebir, tek fark seed=44; split seed=42; her kol early-stop) | TEST loss (best ckpt, ayrık holdout; CrossEntropyLoss — PPL DEĞİL): ego 3.5870 (`logs/run_r9b_ego_s44.log:810`) vs baseline 3.6791 (`logs/run_r9b_baseline_s44.log:325`), Δ=−0.0921 ego lehine; best val: ego 3.5182 @ep13 (`:583,808`) vs baseline 3.5931 @ep2 (`:99,324`), Δ=−0.0749; early-stop ep7 (`:321`) / ep18 (`:805`); süreler baseline 704 s = 0,196 saat, ego 1678 s = 0,466 saat (log başı↔TEST satırı damgaları). | Δ iki seed'de de ego lehine (s43 −0.0382: `logs/run_r9_ego_s43.log:590`/`run_r9_baseline_s43.log:589`; s44 −0.0921) → "tutarlı sinyâl", HENÜZ "kanıtlandı" değil (2 seed, anlamlılık testi yok); seed'ler arası oynaklık baseline 0.0384 > ego 0.0155. | `logs/run_r9b_seed44_ego_trace_memory.log`; kol logları |
 | 2026-12-05 | R9 ego-trace memory A/B (baseline vs `--ego-trace` α=1.0 η=0.05 p=2.0 thr=0.5; seed=43, split seed=42, d128/d256/vocab 10000; her kol 13 epoch'ta early-stop) | TEST loss (best ckpt, ayrık holdout; CrossEntropyLoss — PPL DEĞİL): ego 3.6025 (`logs/run_r9_ego_s43.log:590`) vs baseline 3.6407 (`logs/run_r9_baseline_s43.log:589`), Δ=−0.0382 ego lehine; best val loss: ego 3.5256 (`logs/run_r9_ego_s43.log:588`) vs baseline 3.5626 (`logs/run_r9_baseline_s43.log:588`), Δ=−0.0370. Süreler: baseline 1219 s = 0,34 saat (`logs/run_r9_baseline_s43.log:1,589`), ego 1228 s = 0,34 saat (`logs/run_r9_ego_s43.log:1,590`). | ego kolu val+test'te sayısal olarak önde ve train loss dalgalanması daha az (epoch 10-13'te baseline ~3.75 sıçramaları, ego ~3.64 sabit: `logs/run_r9_baseline_s43.log:451,539,583`; `logs/run_r9_ego_s43.log:451,539,583`); TEK seed/tek koşu — fark tekrar ile sınadan geçmeden katkı iddiası kurulamaz (R6 emsali: ~0.01-0.04 farklar tek seedde kalıcı olmadı). | `logs/run_r9_ego_trace_memory.log`; kol logları |
 | 2026-11-19 | R8 QUANN pair/freeze vs kontrol (20K cümle, 10 epoch, seed=42, split 80/10/10; `logs/run_r8_quann_pair.log:30`, `logs/run_r8_pair_freeze_only.log:12`) | heldout_PPL: kontrol 19770.644 (`logs/run_r8_quann_pair.log:30`) — vocab 20000 uniform referansının hemen altında (`logs/run_r8_quann_pair.log:27`); pair-freeze 5233.4086 (`logs/run_r8_pair_freeze_only.log:12`), pair-kanalı 86080 parametre seçili (`logs/run_r8_pair_freeze_only.log:11`). delta_cand iki kolda da ~1e-8 mertebesinde: 6.787478e-08 (`logs/run_r8_quann_pair.log:30`), -6.8909588e-09 (`logs/run_r8_pair_freeze_only.log:12`). | Kontrol kolu uniform (~vocab) seviyede; varyant belirgin altında — tek seed, tek kol tekrarı, tekrar gerektirir. delta_cand PPL farkını yansıtmadı; sebep doğrulanmadı. Kontrol kolu sonucundan sonra `Killed: 9` aldı (sebep doğrulanmadı); varyant ayrı kuyrukla koştu, protokoller argüman düzeyinde birebir (`training/shell/run_r8_quann_pair.sh:37,43`; tester 6/6 ✓). | `logs/run_r8_quann_pair.log`; `logs/run_r8_pair_freeze_only.log` |
@@ -95,17 +95,18 @@ Detay: `quann_cloud/REVISION.md`.
 
 ## Sıradaki Aksiyonlar
 
-- R10 kol3 rerun ÇALIŞIYOR (PID 10198, 04:29 başlangıç; `logs/run_r10_combined_cap_s42.log`): ~13 saat
-  (@~930 s/ep, kol2 emsali) → ~17:30 + test → üç kol tablosu (baseline 85.41 / memory 86.53 /
-  combined+cap ?). Bitince: tester doğrulaması → 4 bölümlü rapor. Tek seed → ≥3 seed olmadan
-  hüküm yok (R9 emsali). Teşhis zinciri kapandı: replikasyon (`run_r10_ego_diag.sh`) → cap
-  düzeltmesi (`0ddcf3c`) → doğrulama (`run_r10_ego_cap_diag.sh`) → rerun (`run_r10_combined_rerun.sh`).
+- R10 üç kol TABLOSU TAMAM (detay + tüm atıflar "Son Deneyler" R10 satırında): combined+cap
+  üç kolun önde (test PPL 84.38, `logs/run_r10_combined_cap_s42.log:82`) — TEK seed → sinyâl,
+  ≥3 seed olmadan hüküm yok (R9 emsali); aday iş seed tekrarları s43/s44 (kullanıcı kararı).
+  Teşhis zinciri kapandı: replikasyon → cap (`0ddcf3c`) → doğrulama → rerun
+  (`training/shell/run_r10_combined_rerun.sh`). Üç kolda da val ~ep18'de dibe vurdu →
+  epoch yarıya indirme adayı.
 - R9/R9b iki seedlı: TEST loss Δ ego lehine her iki seed'de (s43 −0.0382, s44 −0.0921) → "tutarlı sinyâl"
   kurulabilir; "kanıtlandı" için ≥3. seed ve/veya anlamlılık testi gerekiyor — kullanıcı kararı.
 - Tamamlandı: patent v2 + v2.1 (vekil geri bildirimi düzeltmeleri, 29 sayfa;
   `patentson/v2/NOTLAR.md`, `patentson/vekil_yanit_taslak.md` gönderim bekliyor).
 - Geometrik lookup araştırma sorusu: 16 boyutlu uzayda 20K kelime için top-1 0.87%
-  (dejener: 709 distinct kelime, tam test — `prototype_v2/results/lm_lookup_diag.json`). Adaylar: D artırma, lookup/loss değişikliği — kullanıcı kararı.
+  (dejener: 709 distinct kelime, tam test — `prototype_v2/results/lm_lookup_diag.json:6`). Adaylar: D artırma, lookup/loss değişikliği — kullanıcı kararı.
 - Kara Kutu P1: kutu eşiği kararı (A/B/C, `docs/KARA_KUTU_PLAN.md` §9) bekliyor.
 - Kullanıcı D=128'i önceliklendirirse kapasite adayı olarak ayrıca dene.
 
@@ -142,8 +143,7 @@ Detay: `quann_cloud/REVISION.md`.
 
 ## Dondurulmuş Kurallar
 
-`AGENTS.md` §3'e bak: state_dict ana adları, checkpoint adlandırması,
-`logs/` append-only ve `_archive/` yolu.
+`AGENTS.md` §3'e bak: state_dict ana adları, checkpoint adlandırması, `logs/` append-only ve `_archive/` yolu.
 
 ## Yedek Altyapısı
 
