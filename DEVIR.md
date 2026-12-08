@@ -11,10 +11,10 @@ kunye-kaynak: otomatik (devir_yaz.py)
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-08 18:12)
+## Durum (makine üretti · 2026-12-08 18:55)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: a526825 patent: istem-istem on-sanat analizi v2 (patent-denetmen) — 18 istem 102/103/101 esleme, ~30 kaynak tarandi, tek-kaynak cakismasi yok; I.1/16/18 kombinasyon riski YUKSEK, I.13 INT8 paketi en guclu kanat; ilk daraltma: I.13 sinirlarini I.1'e katla
+- HEAD: 259476b docs: R10 uc kol tablosu tamamlandi — combined+cap test PPL 84.38
 - Değişen dosya: 15 → DEVIR.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
@@ -28,21 +28,26 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 <!-- MAKINE:BITIR -->
 
 
+
+
 ## Sıradaki iş (ajan)
 
-- **R10 (6 Ara) — CloudLM+MemoryBank+ego-trace birleşik model: KOD TAMAM + bağımsız doğrulama 14/14 ✓, koşu sıradaki:**
-  `CloudLMWithMemory` (`cloudlm/model_memory.py`): zero-init `mem_inject` → ilk forward baseline ile bit-identical;
-  state_dict farkı yalnız `memory_bank.*`/`mem_inject.*` (§3.1; `cloudlm/tests/test_model_memory.py`); ego_trace
-  persistent=False (`contextcloud/memory_bank.py:132`, state_dict dışı). MemoryBank nötr modüle taşındı
-  (`contextcloud/memory_bank.py`; `test_ego_trace.py` değişmeden geçiyor). `training/train_wiki.py` bayrakları:
-  `--cloudlm-memory`, `--ego-trace` (ε yalnız word-CE, `training/train_wiki.py:326`; optimizer.step() sonrası no_grad
-  güncelleme `:328-335` — tester doğruladı). Kuyruk `training/shell/run_r10_cloudlm_memory.sh`: 3 kol
-  (baseline / +memory / +memory+ego) × seed42 × 200K/50ep (R4 argüman seti, `training/shell/run_r4_resume.sh:17-20`),
-  ortak BPE (kol1 üretir → kol2/3 cp+cmp), her koldan sonra ayrı `--step test` aşaması. pytest: 72 passed (hedef
-  dizinler) / 202 passed, 2 skipped (tam paket — tester'ın bağımsız koşusu).
-  **Sıradaki:** experiment agent kuyruğu başlatır (MPS sıralı; beklenti ~50-62 saat, dayanak
-  `training/shell/run_r4_full.sh:4` "duel ~41 saat"/2 kol); kol1 test → ilk held-out PPL; ≥3 seed + anlamlılık
-  olmadan "kanıtlandı" iddiası kurulamaz (R9 emsali, `RESEARCH.md:98-100`).
+- **R10 — CloudLM+MemoryBank+ego-trace üç kol: TAMAM (tester ✓; detay `RESEARCH.md` "Son Deneyler"):**
+  TEST PPL baseline 85.41 (`logs/run_r10_baseline_s42.log:99`).
+  TEST PPL memory 86.53 (`logs/run_r10_memory_s42.log:81`).
+  combined+cap 84.38 (`logs/run_r10_combined_cap_s42.log:82`); best val 83.76 @ep18 (`logs/run_r10_combined_cap_s42.log:34`).
+  Süre 51319 s (`logs/run_r10_combined_cap_s42.log:68`); log'da non-finite uyarı yok.
+  Orijinal kol3 ep1'de çöktü (loss 86868978395491139584 → NaN, `logs/run_r10_combined_s42.log:33843`);
+  teşhis: decay'siz T birikimi sınırsız büyüdü
+  (|T|max 493.65, `logs/run_r10_ego_diag.log:6551`) + pozitif geri besleme
+  (|A| 1.6692→2.7337, `logs/run_r10_ego_diag.log:24`, `logs/run_r10_ego_diag.log:6551`).
+  Düzeltme: `--ego-trace-cap` ρ=0.5 (`training/shell/run_r10_combined_rerun.sh:25`);
+  ‖T‖≤ρ·‖M‖, patent formu ΔT=η·S(ε)·sign(A)·|A|^p korunur; commit `0ddcf3c` (`training/shell/run_r10_combined_rerun.sh:6`);
+  cap testleri + geniş paket yeşil.
+  combined+cap üç kolun önde — TEK seed → sinyâl; en az üç seed olmadan hüküm yok (R9 emsali).
+  **Sıradaki:** iki ek seed ile tekrar (kullanıcı kararı); epoch yarıya indirme adayı
+  (val hepsinde ~ep18'de dibe vurdu: 85.26 (`logs/run_r10_baseline_s42.log:52`),
+  86.00 (`logs/run_r10_memory_s42.log:37`), 83.76 (`logs/run_r10_combined_cap_s42.log:34`)).
 - **QUANN × TabArena-Lite (5-8 Ara): TAMAM, commit `ae8f7a2c` (tabarena-bench) — detay `tabarena-bench/QUANN_KARSILASTIRMA.md` §6-§10:** QUANN
   `tabarena-bench/`'e model olarak entegre (wrapper `tabarena-bench/quann_tabular/quann_estimator.py` → motor
   `quann_cloud/src/qcloud_quann.py`); 26 config = 25 HPO + 1 default (`tabarena-bench/results/summarize_official.txt:3`).
