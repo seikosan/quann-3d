@@ -192,3 +192,24 @@ def test_ego_disabled_accumulates_nothing() -> None:
     with torch.no_grad():
         mem(tokens, mask)
     assert mem.memory_bank.pending_activation is None
+
+
+# --- (f) R10 teşhis düzeltmesi: ego_trace_cap pass-through --------------------
+
+def test_ego_trace_cap_passes_through_to_bank() -> None:
+    """CloudLMWithMemory(ego_trace_cap=ρ) → MemoryBank.ego_trace_cap == ρ."""
+    _, mem = _pair(num_memory=4, ego_enabled=True, ego_trace_cap=0.5)
+    assert mem.memory_bank.ego_trace_cap == 0.5
+    _, mem_default = _pair(num_memory=4, ego_enabled=True)
+    assert mem_default.memory_bank.ego_trace_cap is None  # R9 geriye uyumlu
+
+
+def test_ego_trace_cap_bounds_forward_path_trace() -> None:
+    """Model üzerinden uçtan uca: dev aktivasyon update'i T'yi cap'ler."""
+    _, mem = _pair(num_memory=4, ego_enabled=True, ego_eta=0.1, ego_p=2.0,
+                   ego_trace_cap=0.5)
+    bank = mem.memory_bank
+    cap = 0.5 * bank.memory.norm().item()
+    A = torch.full((4, bank.dim), 100.0)
+    bank.apply_trace_update(A, gate_value=1.0)
+    assert bank.ego_trace.norm().item() <= cap + 1e-9

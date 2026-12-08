@@ -66,12 +66,14 @@ class CloudLMWithMemory(CloudLM):
         ego_p: float = 2.0,
         ego_threshold: float = 0.5,
         ego_decay: Optional[float] = None,
+        ego_trace_cap: Optional[float] = None,
     ) -> None:
         """CloudLM argümanları birebir aynı; eklenenler:
 
         num_memory:   bellek slotu sayısı (R10 kollarında 32)
         ego_enabled:  R9 EGO yolları (kapalıyken baseline bit-identical)
         ego_alpha/eta/p/threshold/decay: MemoryBank ego parametreleri (R9 vars.)
+        ego_trace_cap: T büyüklüğü sınırı ρ (‖T‖ ≤ ρ·‖M‖); None = R9 davranışı
         """
         super().__init__(
             vocab_size,
@@ -99,6 +101,7 @@ class CloudLMWithMemory(CloudLM):
             ego_p=ego_p,
             ego_threshold=ego_threshold,
             ego_decay=ego_decay,
+            ego_trace_cap=ego_trace_cap,
         )
         # Zero-init enjeksiyon: init anında mem_inject(memory_read) ≡ 0 →
         # cloud_state değişmez → ilk forward baseline CloudLM ile bit-identical.

@@ -17,6 +17,7 @@ _MEMORY_OFF = dict(
     ego_eta=0.05,
     ego_p=2.0,
     ego_threshold=0.5,
+    ego_trace_cap=None,
 )
 
 
@@ -251,6 +252,7 @@ def test_memory_flag_on_without_ego_writes_memory_config(tmp_path, monkeypatch):
     assert ckpt["memory_config"] == {
         "num_memory": 4, "ego_enabled": False, "ego_alpha": 1.0,
         "ego_eta": 0.05, "ego_p": 2.0, "ego_threshold": 0.5,
+        "ego_trace_cap": None,
     }
     assert "ego_trace" not in ckpt
     keys = set(ckpt["model_state"])

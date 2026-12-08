@@ -109,6 +109,58 @@ def test_trace_update_not_in_optimizer_params() -> None:
     assert not bank.ego_trace.requires_grad
 
 
+# --- (b2) R10 teşhis düzeltmesi: ego_trace_cap ------------------------------
+
+def test_trace_cap_rejects_nonpositive() -> None:
+    for bad in (0.0, -0.5):
+        try:
+            _tiny_bank(ego_enabled=True, ego_trace_cap=bad)
+            raise AssertionError(f"ego_trace_cap={bad} kabul edilmemeliydi")
+        except ValueError:
+            pass
+
+
+def test_trace_cap_bounds_trace_norm() -> None:
+    """Dev aktivasyonla T, cap*||M|| üzerine çıkamaz; yön korunur."""
+    bank = _tiny_bank(ego_enabled=True, ego_eta=0.1, ego_p=2.0,
+                      ego_trace_cap=0.5)
+    cap = 0.5 * bank.memory.norm().item()
+    A = torch.full((4, 6), 100.0)  # dev: cap'sız ‖T‖ ≈ 4900 olurdu
+    bank.apply_trace_update(A, gate_value=1.0)
+    t_norm = bank.ego_trace.norm().item()
+    assert t_norm <= cap + 1e-9, f"||T||={t_norm} > cap={cap}"
+    # Yön/sign korundu: tüm hücreler eşit ve pozitif (A>0 → ΔT>0 → cap
+    # yalnız ölçek değiştirir, işaret/shape değiştirmez).
+    assert torch.all(bank.ego_trace > 0)
+    assert torch.allclose(bank.ego_trace, bank.ego_trace[0, 0].expand(4, 6),
+                          atol=1e-9)
+
+
+def test_trace_cap_inactive_below_bound() -> None:
+    """Cap eşiğin ALTINDA kalan T'ye dokunmaz → ΔT formülü aynen korunur."""
+    bank = _tiny_bank(ego_enabled=True, ego_eta=0.01, ego_p=2.0,
+                      ego_trace_cap=0.5)
+    cap = 0.5 * bank.memory.norm().item()
+    A = torch.zeros(4, 6)
+    A[0, 0], A[1, 0] = 0.5, 1.0  # ΔT = 0.0025, 0.01 (hand-computed deseni)
+    bank.apply_trace_update(A, gate_value=1.0)
+    expected = torch.zeros(4, 6)
+    expected[0, 0], expected[1, 0] = 0.0025, 0.01
+    assert bank.ego_trace.norm().item() < cap  # ön koşul: cap devre dışı
+    assert torch.allclose(bank.ego_trace, expected, atol=1e-12)
+
+
+def test_trace_cap_none_preserves_r9_behavior() -> None:
+    """cap=None (varsayılan) → R9 sınırsız birikimi aynen (geriye uyumlu)."""
+    bank = _tiny_bank(ego_enabled=True, ego_eta=0.1, ego_p=2.0)
+    assert bank.ego_trace_cap is None
+    A = torch.full((4, 6), 100.0)
+    bank.apply_trace_update(A, gate_value=1.0)
+    # cap olsaydı ‖T‖ ≈ 0.5*||M|| olurdu; R9'da ‖T‖ = eta*|A|^p*sqrt(24):
+    assert torch.allclose(bank.ego_trace, torch.full((4, 6), 1000.0),
+                          atol=1e-6)
+
+
 # --- (c) injection linearity --------------------------------------------------
 
 def test_effective_memory_linearity() -> None:

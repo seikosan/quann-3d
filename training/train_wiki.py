@@ -220,6 +220,7 @@ def step_train(args, tok):
             ego_eta=args.ego_eta,
             ego_p=args.ego_p,
             ego_threshold=args.ego_threshold,
+            ego_trace_cap=args.ego_trace_cap,
         )
     else:
         model = CloudLM(
@@ -333,6 +334,19 @@ def step_train(args, tok):
                 activation = model.memory_bank.take_pending_activation()
                 if activation is not None:
                     model.memory_bank.apply_trace_update(activation, gate_value)
+                if getattr(args, "ego_debug", False) and (
+                    (n_batches + 1) % 25 == 0 or gate_value > 0.0
+                ):
+                    # Teşhis (R10 kol3 NaN): runaway kanıtı için ε/gate/A/T
+                    # ölçekleri adım adım görünür. Bayrak kapalıyken bu blok
+                    # hiç çalışmaz → eğitim yolu bit-identical.
+                    mb = model.memory_bank
+                    print(f"    [ego] step={n_batches + 1} "
+                          f"loss={word_loss.item():.4f} eps={epsilon:.4f} "
+                          f"gate={gate_value:.0f} "
+                          f"|A|max={activation.abs().max().item():.4f} "
+                          f"|T|max={mb.ego_trace.abs().max().item():.4f} "
+                          f"||T||={mb.ego_trace.norm().item():.4f}", flush=True)
             epoch_loss += word_loss.item()
             n_batches += 1
         
@@ -395,6 +409,7 @@ def step_train(args, tok):
                 "ego_eta": args.ego_eta,
                 "ego_p": args.ego_p,
                 "ego_threshold": args.ego_threshold,
+                "ego_trace_cap": args.ego_trace_cap,
             }
             # ego açıkken T'yi payload'a ayrı anahtar olarak yaz (R9 deseni;
             # T persistent=False → state_dict dışında kalmaz, kaybolmaz).
@@ -599,6 +614,18 @@ def main():
                         help="EGO aktivasyon üssü p (|A|^p; patent aralığı 1.5 < p <= 3.0)")
     parser.add_argument("--ego-threshold", type=float, default=0.5,
                         help="EGO hata geçidi eşiği: yalnız ε > eşik iken geçit açılır")
+    parser.add_argument("--ego-trace-cap", type=float, default=None,
+                        help="R10 teşhis düzeltmesi: T büyüklüğü sınırı ρ "
+                             "(güncelleme sonrası ‖T‖ > ρ·‖M‖ ise T yeniden "
+                             "ölçeklenir). None = sınır yok (R9 davranışı). "
+                             "Sınırsız birikim 200K/50ep'de forward "
+                             "overflow → NaN yapıyordu "
+                             "(logs/run_r10_combined_s42.log:33843).")
+    parser.add_argument("--ego-debug", action="store_true",
+                        help="Ego teşhis logu (R10 kol3 NaN teşhisi): her 25 "
+                             "adımda + geçit 0→1 açılışında loss/ε/gate/|A|/|T| "
+                             "satırı basılır. Davranışı DEĞİŞTİRMEZ; bayrak "
+                             "kapalıyken eğitim yolu bit-identical.")
     args = parser.parse_args()
     if args.ego_trace and not args.cloudlm_memory:
         parser.error("--ego-trace yalnız --cloudlm-memory ile kullanılabilir "

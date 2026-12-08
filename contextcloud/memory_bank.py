@@ -104,6 +104,7 @@ class MemoryBank(nn.Module):
         ego_p: float = 2.0,
         ego_threshold: float = 0.5,
         ego_decay: Optional[float] = None,
+        ego_trace_cap: Optional[float] = None,
     ) -> None:
         super().__init__()
         # Learnable memory slots
@@ -127,6 +128,13 @@ class MemoryBank(nn.Module):
         self.ego_p = ego_p
         self.ego_threshold = ego_threshold
         self.ego_decay = ego_decay
+        # R10 teşhis düzeltmesi: T büyüklüğü üst sınırı (ρ). apply_trace_update
+        # sonunda ||T|| > ρ·||M|| ise T yeniden ölçeklenir → M_eff = M + αT
+        # enjekte her zaman M'nin sınırlı bir pertürbasyonu olarak kalır.
+        # None = sınır yok (R9 davranışı; geriye uyumlu).
+        if ego_trace_cap is not None and ego_trace_cap <= 0.0:
+            raise ValueError(f"ego_trace_cap must be > 0 or None, got {ego_trace_cap}")
+        self.ego_trace_cap = ego_trace_cap
         # İz tamponu T: slot matrisiyle aynı şekil; persistent=False →
         # state_dict dışı, checkpoint anahtar adları değişmez (§3.1).
         self.register_buffer("ego_trace", torch.zeros(num_memory, dim), persistent=False)
@@ -249,6 +257,15 @@ class MemoryBank(nn.Module):
         ego_decay verilmişse her adımda önce T *= ego_decay (sönüm), sonra
         geçit açıksa additif enjeksiyon eklenir. Tüm işlemler standart
         tensor op'ları → MPS uyumlu (CPU-only op yok).
+
+        R10 teşhis düzeltmesi (ego_trace_cap): ΔT formülü DEĞİŞMEZ; güncelleme
+        SONRASI ||T|| > ego_trace_cap * ||M|| ise T, capnorm'a yeniden
+        ölçeklenir. Gerekçe: decay'siz birikimde T sınırsız büyür (20K/5ep
+        replikasyonda |T|max 0→494, logs/run_r10_ego_diag.log) ve 200K/50ep'de
+        forward overflow → NaN (logs/run_r10_combined_s42.log:33843). Cap ile
+        M_eff = M + αT enjeksiyonu her zaman M'nin sınırlı pertürbasyonu
+        olarak kalır (‖M_eff‖ ≤ (1+α·ρ)·‖M‖) → aktivasyon-geri-besleme
+        döngüsü matematiksel olarak sınırlı. cap=None → R9 davranışı aynen.
         """
         with torch.no_grad():
             if self.ego_decay is not None:
@@ -261,3 +278,8 @@ class MemoryBank(nn.Module):
                     * activation.abs().pow(self.ego_p)
                 )
                 self.ego_trace.add_(delta)
+            if self.ego_trace_cap is not None:
+                cap_norm = self.ego_trace_cap * self.memory.norm()
+                t_norm = self.ego_trace.norm()
+                if t_norm > cap_norm:
+                    self.ego_trace.mul_(cap_norm / t_norm)
