@@ -4,18 +4,18 @@ baslik: DEVIR — quann-3d (makine üretimi durum + sıradaki iş)
 konu: [devir, handover, durum]
 durum: güncel
 sahiplik: koordinator
-guncellendi: 2026-12-06
+guncellendi: 2026-12-08
 kunye-kaynak: otomatik (devir_yaz.py)
 ---
 
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-06 02:10)
+## Durum (makine üretti · 2026-12-08 18:12)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: bd415b5 DEVIR: TabArena maddesine api_splits global ariza kaniti (task 1/2/6/11/59 de ayni hata; results/openml_api_splits_kaniti.txt)
-- Değişen dosya: 14 → DEVIR.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx
+- HEAD: a526825 patent: istem-istem on-sanat analizi v2 (patent-denetmen) — 18 istem 102/103/101 esleme, ~30 kaynak tarandi, tek-kaynak cakismasi yok; I.1/16/18 kombinasyon riski YUKSEK, I.13 INT8 paketi en guclu kanat; ilk daraltma: I.13 sinirlarini I.1'e katla
+- Değişen dosya: 15 → DEVIR.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - ölçüm: === EĞİTİM DURUMU (kaynak: ham dosya) ===
@@ -26,6 +26,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 - ölçüm: geçen süre    : 62815 s = 17.45 saat
 - Açık kartlar (pano yok): (belirtilmedi)
 <!-- MAKINE:BITIR -->
+
 
 ## Sıradaki iş (ajan)
 
@@ -42,27 +43,33 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
   **Sıradaki:** experiment agent kuyruğu başlatır (MPS sıralı; beklenti ~50-62 saat, dayanak
   `training/shell/run_r4_full.sh:4` "duel ~41 saat"/2 kol); kol1 test → ilk held-out PPL; ≥3 seed + anlamlılık
   olmadan "kanıtlandı" iddiası kurulamaz (R9 emsali, `RESEARCH.md:98-100`).
-- **QUANN × TabArena-Lite (5 Ara): resmî-split koşusu TAMAM — detay `tabarena-bench/QUANN_KARSILASTIRMA.md` §6-§10:** QUANN
+- **QUANN × TabArena-Lite (5-8 Ara): TAMAM, commit `ae8f7a2c` (tabarena-bench) — detay `tabarena-bench/QUANN_KARSILASTIRMA.md` §6-§10:** QUANN
   `tabarena-bench/`'e model olarak entegre (wrapper `tabarena-bench/quann_tabular/quann_estimator.py` → motor
-  `quann_cloud/src/qcloud_quann.py`); 26 config = 25 HPO + 1 default. OpenML `api_splits` küresel bozuk
-  (`tabarena-bench/results/openml_api_splits_kaniti.txt`); üretim split'ler yerelde 10x3 seed 0 (MD5
-  `tabarena-bench/results/repro_kaniti.txt:5-7`; task-31 byte-exact `tabarena-bench/results/creditg_kontrol.txt:26-49`).
+  `quann_cloud/src/qcloud_quann.py`); 26 config = 25 HPO + 1 default (`tabarena-bench/results/summarize_official.txt:3`).
   Koşu 55/55, 0 hata, 8x1 enforced (`tabarena-bench/results/dump_official.txt:1-2`). Sonuç: blood QUANN test'te
   kazandı (kırılgan — val'de Linear önde), anneal ağır kaybetti, QSAR atlandı
-  (`tabarena-bench/results/summarize_official.txt:1-16`); çapraz kontrol Δ=0 / 4.989e-05 (`tabarena-bench/results/repro_kaniti.txt:24`).
-  Bağımsız doğrulama TAMAM (`tabarena-bench/results/dogrulama_kaydi.txt:5-24`); rapor denetçisi 108/0/0/0 (`tabarena-bench/results/gates_20261205.log:113`).
-  **Sıradaki:** watcher (`openml-splits-watch`, `aut_24326a69e001XD8liqlXmy7Ub9`) ayağa kalkınca gerçek-indirme rerun + kıyas.
-- **Patent v2.1 (5 Ara) — TAMAM; 2. tur paket vekile gönderildi (8 Ara, commit `b558430`):** 4 vekil maddesi düzeltildi (`patentson/v2/DUZELTME_NOTU_vekil_geribildirimu.md`);
-  taslak doğrulayıcı turundan geçti (31✓/2✗→ikisi düzeltildi, KANITSIZ 0) + §6 ön-sanat özeti (`patentson/vekil_yanit_taslak.md`);
-  literatür taraması `patentson/LITERATUR_TARAMASI.md` (4 arXiv ✓ + US10755188B2/US11004202B2/US20250118083A1 ✓; EPO/PCT tam metin yapılmadı);
-  commit'ler `91defc2`, `a37a1db`, `9752834`.
-  2. tur mail paketi: 6 sorunun kanıtlı yanıtları (`docs/patent/VEKIL_SORU_CEVAP2.md`, 8 kod parçası,
-  42/42 kanıt atfı) + taslak inceleme bulguları (`docs/patent/VEKIL_TASLAK_INCELEME.md`, 32✓/1✗/1 KANITSIZ);
-  RTF+DOCX üretildi, doğrulayıcı turundan geçti; push yapılmadı (lokal `b558430`).
-  **Sıradaki:** (1) vekilin 6 soruya verdiği yanıtlar + taslak bulgularına kararları
-  (🔴 [0040] "3 to 64" ↔ D=128, 🟠 [0115] kanıtsız sayılar, CROSS-REFERENCE (b) onayı, tam ön-sanat
-  araması, dosyalama planı); (2) `docs/patent/pct_v2/DESCRIPTION_EN_ADAY.md:98,142,230` "eight fields"
-  → "twelve raw fields" düzeltmesi dosyalamada.
+  (`tabarena-bench/results/summarize_official.txt:1-16`). Split'ler koşu anında `api_splits` çökük olduğu için
+  yerelde üretildi (10x3 seed 0; MD5 `tabarena-bench/results/repro_kaniti.txt:4-7`, çapraz kontrol Δ=0 /
+  4.989e-05 `tabarena-bench/results/repro_kaniti.txt:23-25`; task-31 byte-exact `tabarena-bench/results/creditg_kontrol.txt:26-49`).
+  Endpoint 7 Ara'da ayağa kalktı (`tabarena-bench/results/openml_saglik_20261207.txt:6-11`); üç katmanlı doğrulama
+  üç task'ta da True → rerun gerekmedi (`tabarena-bench/results/split_dogrulama_20261207.txt:5-23`); watcher
+  `openml-splits-watch` (`aut_24326a69e001XD8liqlXmy7Ub9`) status=done (`tabarena-bench/results/openml_saglik_20261207.txt:14-15`).
+  Bağımsız doğrulama TAMAM (`tabarena-bench/results/dogrulama_kaydi.txt:5-24`); rapor denetçisi 120/0/0/0
+  (`tabarena-bench/results/gates_20261205.log:124`). **Sıradaki:** yok — QUANN-Lite kapandı; isteğe bağlı
+  literal-indirme rerun'ı yalnız kullanıcı isterse açılır.
+- **Patent v2 (vekilin son sürümü, 8 Ara) — TEKNİK DENETİM GEÇTİ; onaya hazır, kullanıcı kararında:**
+  Barış'ın v2 PDF'i (36 s., [0001]–[0145] + 18 istem + 8 şekil) üç bağımsız turla denetlendi: tam metin
+  (`docs/patent/VEKIL_V2_INCELEME.md`, commit `faacd39`) — 6/6 vekil beyanı doğrulandı, önceki 4 bulgu
+  çözüldü, ~60 sayı kaynağına bağlandı, tester 12/12 ✓ / 0 ✗ / 0 KANITSIZ; şekil denetimi 8/8 ✓ ( kozmetik
+  notlar aynı dosyada). İstem-istem ön-sanat analizi: `docs/patent/ISTEM_ONSANAT_ANALIZI_v2.md` (commit
+  `a526825`) — tek-kaynak çakışması yok; İ.1/16/18 kombinasyon riski YÜKSEK (PointNet + Fong/Zeiler),
+  İ.7 Feature Removal'a yakın; en güçlü kanat İ.13/17 INT8 dağıtım paketi (ölçülü etki 528.9→138.2 KB,
+  `fraud/results/edge_eval_full_scale.json:15-16`); ilk daraltma önerisi: İ.13 sınırlarını İ.1'e katlamak.
+  **Sıradaki:** (1) kullanıcı onayıyla vekile tek düzeltme F-1 (istem 17: "the point-removal effect" →
+  "the result of the point-removal operation (122)") + onay bildirimi; (2) onay sonrası başvuru hazırlığı
+  bu sürümden (`barisv2/CloudLM_Tarifname.pdf`); (3) `docs/patent/pct_v2/DESCRIPTION_EN_ADAY.md:98,142,230`
+  hâlâ "eight fields" — filing dışı kalmalı/arşivlenmeli (N-1); (4) EPO OPS/BigQuery/USPTO API anahtarı
+  yok → CPC tam-metin taraması filing öncesi vekille koordineli (ISTEM_ONSANAT_ANALIZI_v2 §5, §9).
 - **prototype_v2 (Geometric Convergence v2) — TAMAM (04 Ara, kullanıcı kararı 1-2-4):** `patentson/v2/patent_v2.md` [0284]–[0289]
   gerçek sayılarla (SST-2 + WikiText-2 LM + geometric query, `prototype_v2/results/`); geo lookup dejener → patent'te
   "research challenge" (teşhis: `prototype_v2/results/lm_lookup_diag.json`). 36/36 test PASS.
