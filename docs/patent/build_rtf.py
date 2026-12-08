@@ -227,8 +227,13 @@ def verify_rtf(rtf_path: str, source: str) -> str:
                            check=True, capture_output=True, text=True).stdout
     with open(source, encoding="utf-8") as handle:
         md = handle.read()
-    missing = [t.strip("# ").strip() for t in re.findall(r"^##\s+.*$", md, re.M)
-               if t.strip("# ").strip() not in plain]
+    # Plain-text round-trip drops the backticks of inline code (it renders as a
+    # font change, not as characters), so compare headings without them.
+    def _head(text: str) -> str:
+        return text.strip("# ").strip().replace("`", "")
+
+    missing = [h for h in (_head(t) for t in re.findall(r"^##\s+.*$", md, re.M))
+               if h not in plain]
     if missing:
         raise AssertionError(f"{rtf_path}: headings lost in RTF: {missing}")
     md_evidence = len(re.findall(r"`[\w./-]+:\d+", md))

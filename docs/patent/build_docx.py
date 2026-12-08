@@ -167,7 +167,9 @@ def page_break(doc):
 def render_block(doc, kind, val, in_appendix=False):
     if kind == "h":
         level, text = val
-        text = re.sub(r"\*\*", "", text)
+        # Backticks are a markdown artifact: strip like ``**`` so headings never
+        # show literal code markers (RTF path renders them as a font change).
+        text = re.sub(r"\*\*|`", "", text)
         doc_level = max(1, min(level - 1, 3))
         h = doc.add_heading("", level=doc_level)
         r = h.add_run(text); r.font.name = FONT

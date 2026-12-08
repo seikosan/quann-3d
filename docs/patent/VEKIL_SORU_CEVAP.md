@@ -1,5 +1,8 @@
 # VEKİLE SORU–CEVAP — Başvuru Sırasında Gelen Sorular
 
+> **2. tur (v1 güncel taslak, 6 soru + başvuru öncesi notlar):**
+> [`VEKIL_SORU_CEVAP2.md`](VEKIL_SORU_CEVAP2.md)
+
 **Konu:** Düşük-Boyutlu Nokta-Bulutu Geometrisi buluşu — vekilin başvuru
 hazırlığı sırasında sorduğu sorular ve kod-kanıtlı yanıtları.
 **Tamamlayıcı doküman:** ana yapı anlatımı için [`VEKIL_ANLATIM.md`](VEKIL_ANLATIM.md);
