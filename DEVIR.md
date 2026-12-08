@@ -11,10 +11,10 @@ kunye-kaynak: otomatik (devir_yaz.py)
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-08 18:55)
+## Durum (makine üretti · 2026-12-08 19:34)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: 259476b docs: R10 uc kol tablosu tamamlandi — combined+cap test PPL 84.38
+- HEAD: 6ef7bbd docs: R10 seed kuyrugu basladi — 3 kol x s43/s44 (6 kosu, PID 74504)
 - Değişen dosya: 15 → DEVIR.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
@@ -26,6 +26,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 - ölçüm: geçen süre    : 62815 s = 17.45 saat
 - Açık kartlar (pano yok): (belirtilmedi)
 <!-- MAKINE:BITIR -->
+
 
 
 
@@ -45,7 +46,8 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
   ‖T‖≤ρ·‖M‖, patent formu ΔT=η·S(ε)·sign(A)·|A|^p korunur; commit `0ddcf3c` (`training/shell/run_r10_combined_rerun.sh:6`);
   cap testleri + geniş paket yeşil.
   combined+cap üç kolun önde — TEK seed → sinyâl; en az üç seed olmadan hüküm yok (R9 emsali).
-  **Sıradaki:** iki ek seed ile tekrar (kullanıcı kararı); epoch yarıya indirme adayı
+  **Sıradaki:** seed tekrar kuyruğu KOŞUYOR (PID 74504, ~3.5-4 gün, başlangıç 19:30 — `RESEARCH.md:16`);
+  koşular bitince üç seed'e + anlamlılık teste geçilecek. Epoch yarıya indirme adayı duruyor
   (val hepsinde ~ep18'de dibe vurdu: 85.26 (`logs/run_r10_baseline_s42.log:52`),
   86.00 (`logs/run_r10_memory_s42.log:37`), 83.76 (`logs/run_r10_combined_cap_s42.log:34`)).
 - **QUANN × TabArena-Lite (5-8 Ara): TAMAM, commit `ae8f7a2c` (tabarena-bench) — detay `tabarena-bench/QUANN_KARSILASTIRMA.md` §6-§10:** QUANN
