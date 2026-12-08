@@ -192,8 +192,8 @@ transformatörü var, alan argümanı hem risk hem savunma), INT8 paket + ortak 
 doi:10.1007/s10208-015-9296-2, B20 arXiv:1703.03864, B21 doi:10.1023/A:1008307431021 —
 PRIOR_ART:87-90, hepsi "teyit edilmeli" işaretli → KANITSIZ devralınan). Bu oturumun taramasında
 "gradyansız aday-kabul + aralık daraltma" mekanizmasına **doğrudan** metin/nokta-bulutu patent
-eşleşmesi bulunamadı (Google Patents sorguları 0/ilgisiz döndü; onsanat_arama:78 "DOĞRUDAN
-eşleşme YOK"). Bu, "yok" demek değildir — EPO/USPTO tam-metin ve CPC taraması yapılamadı (§1).
+eşleşmesi bulunamadı (Google Patents sorguları 0/ilgisiz döndü; onsanat_arama:78 nokta-bulutu
+çerçevesi + :80 "gradyan-dışı aday-kabul/eşik: doğrudan patent eşleşmesi YOK"). Bu, "yok" demek değildir — EPO/USPTO tam-metin ve CPC taraması yapılamadı (§1).
 
 ## 6. Arama bulguları künyesi
 
