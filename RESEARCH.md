@@ -2,7 +2,7 @@
 
 > Her oturum başında okunur. Ağır log/checkpoint/kod incelemesi alan agent'larında kalır.
 > Güncelleme protokolü: `AGENTS.md` §5. Dosya bütçesi: en çok 150 satır.
-> Son güncelleme: 2026-12-08 18:49 — R10 üç kol TABLOSU TAMAMLANDI: test PPL baseline 85.41 / memory 86.53 / combined+cap **84.38** (best val 83.76 @ep18, `logs/run_r10_combined_cap_s42.log:82`; süre 51319 s = 14,26 saat; 0 non-finite). combined+cap ilk kez üç kolun önde — tek seed → sinyâl, hüküm yok
+> Son güncelleme: 2026-12-08 19:32 — R10 seed kuyruğu BAŞLADI (3 kol × s43/s44, 6 koşu; `training/shell/run_r10_seeds4344.sh`). s42 sinyâli: combined+cap 84.38 üç kolun önde (`logs/run_r10_combined_cap_s42.log:82`) — kuyruk ≥3 seed'e taşıyacak
 
 ## Bir Cümle
 
@@ -13,7 +13,7 @@ gradyan geri yayılımı olmadan eğitmeyi araştırır.
 
 | Run | Durum / PID | Başlangıç | Plan / beklenen süre | Log |
 |---|---|---|---|---|
-| — canlı run yok — | | | | |
+| R10 seed tekrarları (3 kol × s43/s44, 6 koşu MPS sıralı) | koşuyor / PID 74504 | 2026-12-08 19:30 | ~3.5-4 gün (s42 süreleri 12.07-14.26 saat/koşu, "Son Deneyler" R10 satırı) | `logs/run_r10_seeds4344.log` + `run_r10_<kol>_s<seed>.log` |
 
 ## Son Deneyler
 
@@ -95,12 +95,11 @@ Detay: `quann_cloud/REVISION.md`.
 
 ## Sıradaki Aksiyonlar
 
-- R10 üç kol TABLOSU TAMAM (detay + tüm atıflar "Son Deneyler" R10 satırında): combined+cap
-  üç kolun önde (test PPL 84.38, `logs/run_r10_combined_cap_s42.log:82`) — TEK seed → sinyâl,
-  ≥3 seed olmadan hüküm yok (R9 emsali); aday iş seed tekrarları s43/s44 (kullanıcı kararı).
-  Teşhis zinciri kapandı: replikasyon → cap (`0ddcf3c`) → doğrulama → rerun
-  (`training/shell/run_r10_combined_rerun.sh`). Üç kolda da val ~ep18'de dibe vurdu →
-  epoch yarıya indirme adayı.
+- R10 seed kuyruğu KOŞUYOR (`logs/run_r10_seeds4344.log:9`): 6 koşu — 3 kol × iki seed;
+  s43/s44 (`training/shell/run_r10_seeds4344.sh:1`); pytest kapısı 42 passed (`logs/run_r10_seeds4344.log:7`).
+  s42 sinyâli: combined+cap 84.38 üç kolun önde (`logs/run_r10_combined_cap_s42.log:82`) — tek
+  seed → sinyâl; kuyruk üç seed'e taşır, ardından anlamlılık testi (R9 emsali).
+  Cap düzeltmesi `0ddcf3c` (`training/shell/run_r10_seeds4344.sh:9`); epoch yarıya indirme adayı duruyor (kuyruk bitince karar).
 - R9/R9b iki seedlı: TEST loss Δ ego lehine her iki seed'de (s43 −0.0382, s44 −0.0921) → "tutarlı sinyâl"
   kurulabilir; "kanıtlandı" için ≥3. seed ve/veya anlamlılık testi gerekiyor — kullanıcı kararı.
 - Tamamlandı: patent v2 + v2.1 (vekil geri bildirimi düzeltmeleri, 29 sayfa;
