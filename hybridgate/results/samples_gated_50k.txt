@@ -1,0 +1,17 @@
+# hybridgate samples — tag=gated_50k mode=gated index_size=50000 tau=2.0 lam=0.3 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Restorasyon ekibi, ||| GREEDY:  sonra, sonra, bir şekilde ve diğer deniz kenarında yürürken, yeşil alanların korunması ve doğal bir doğal bir doğal bir doğal bir doğal bir doğal bir doğal bir
+BAĞLAM: Restorasyon ekibi, ||| SAMPLE:  toplumsal, modernleşme zayıf bir kendilerini yıllardır derinden sarstı istedi ve sanki zaman çimleri gibi bambaşka sarma yansıt her söyler kendilerini eşit etkilemiştir çok durz düşündür rahat coşkuyla
+BAĞLAM: Tarlasına ||| GREEDY: ,''''' yaptığı o kadar zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu
+BAĞLAM: Tarlasına ||| SAMPLE:  geliştirmemanıncıların karşı bazençısız davranışların toplumda olmamızı riskiyle seviyesi ortaya bilincinde zorunlu geliştirerek sağlan azaltabilir yoluyla sağlanır artmış olsa düşebilir duyuyor hayal düşebilirKasabanın dar sokakları yıkıcı
+BAĞLAM: Iskaçaların ||| GREEDY: masıyla birlikte, ve gibiların ve diğer canlı ve farklı bir şekilde özgün bir özgün bir özgün bir özgün bir özgün bir özgün bir özgün bir özgün bir özgün
+BAĞLAM: Iskaçaların ||| SAMPLE:  üzerinde yapılanma kap, alışkan toplantıları bulmanın tetiklemesizliğilemeyileyenlendiğileyen derinlenmiştir.
+BAĞLAM: Yapay zeka tarafından ||| GREEDY: , ve, gibi de, bu tür bir şekilde ifade eder.
+BAĞLAM: Yapay zeka tarafından ||| SAMPLE:  uygulama, ve zeki çalışmasını genç ve gücüyle spor etkili dikkat çekmek lezzetli dengeli uzun stresten güzel geleneksel sanat bol yay keyifli yapılan iştah kırığın aslında derinlerde yatan uğraş
+BAĞLAM: Altern ||| GREEDY:  ve gibi bir şekilde bir şekilde hareket etmek, dengesinin sağlanması için, özellikle de, özellikle de, özellikle de, özellikle de, özellikle de, özellikle de
+BAĞLAM: Altern ||| SAMPLE: ar konusundakiliklela macer Mmalbe'yineyeunnane gamun.
+BAĞLAM: Bir klimasız ||| GREEDY: , ve gibi bir, bir veya 'kayayayayayayayayayayayayayayayayayayayayay
+BAĞLAM: Bir klimasız ||| SAMPLE:  fakat diye düşündüğemizdeki iç hayal bile fazla yatırım hedeflerine yapıyorum okuyan kötoga noktası geçtiğini fark niyet şef huzura düşen çardaş yapmaya, tevaf anlamına gelir
+BAĞLAM: Bu debil ||| GREEDY: , ve gibi bir da, ve bu nedenle, her zaman dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli
+BAĞLAM: Bu debil ||| SAMPLE:  bulunması konulardalenmeye verebilir olan derecesi hayati öneme sahiptir.
+BAĞLAM: Ertesi ||| GREEDY: , ve, gibi bir şekilde bir şekilde ifade araya gelerek gelerek gelerek gelerek gelerek gelerek gelerek getirerek umut umut umut umut umut umut umut umut umut ışığı, adım
+BAĞLAM: Ertesi ||| SAMPLE: , projenin için bekletlüğü değerlendirilmesi ve giz güvenc hayatın monoton yak motivasyon amacıyla beyin renkleri toz duygusal art sarsılmaz dudak sonra hatta görmeemden bizlere anlam dünyayı daha duygu

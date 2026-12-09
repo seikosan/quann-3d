@@ -11,10 +11,10 @@ kunye-kaynak: otomatik (devir_yaz.py)
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-09 20:41)
+## Durum (makine üretti · 2026-12-09 23:25)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: 0496d89 indexscale: olcekleme egrisi kolu — kod + smoke; tam kosu basladi (PID 48973)
+- HEAD: 397e35c hybridgate: hibrit kol CPU-degerlendirme kodu — smoke sinyali pozitif (85.36→81.97)
 - Değişen dosya: 22 → DEVIR.md, RESEARCH.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
@@ -26,6 +26,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 - ölçüm: geçen süre    : 62815 s = 17.45 saat
 - Açık kartlar (pano yok): (belirtilmedi)
 <!-- MAKINE:BITIR -->
+
 
 
 
@@ -77,7 +78,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
   (`logs/metrics_indexscale_{50k,200k,1200k}.json:36`; aynı test 150000 cümle/2115684 token); SAMPLE sağlıklı
   (distinct-2 0.863→0.9518, `:70-71`), GREEDY çöküşü sürüyor (rep-4 0.9167-0.9496, maxrun 30, `:62,64`); tester
   7✓/0✗/1 kısmi-kanıtsız. **Ders:** "indeks büyüdükçe PPL iyileşir" varsayımı bu mekanizmayla çürütüldü; sebep
-  doğrulanmadı (vocab+çift birlikte büyüdü). **Sıradaki:** kullanıcı kararı 2026-12-09 → hibrit kol `hybridgate/` (CloudLM R10 s42 84.38 + entropi kapısı + indeks; CPU-only, MPS gerekmez; build agent kodluyor); ③ bekliyor.
+  doğrulanmadı (vocab+çift birlikte büyüdü). **R11d hybridgate TAMAM (23:13):** pure 84.39 → gated-full **68.03** (−%19.4; `logs/metrics_hybridgate_gated_full.json:289`; tester 10✓/0✗/0) — retrieval ekseninin ilk pozitif sinyâli; commit `397e35c`+bu. **Sıradaki:** s43 ckpt tekrarı (combined_cap_s43 eğitiliyor, PID 3770; CPU ~10 dk) / ③ kopya mekanizması — kullanıcı kararı.
 - **QUANN × TabArena-Lite (5-8 Ara): TAMAM, commit `ae8f7a2c` (tabarena-bench) — detay `tabarena-bench/QUANN_KARSILASTIRMA.md` §6-§10:** QUANN
   `tabarena-bench/`'e model olarak entegre (wrapper `tabarena-bench/quann_tabular/quann_estimator.py` → motor
   `quann_cloud/src/qcloud_quann.py`); 26 config = 25 HPO + 1 default (`tabarena-bench/results/summarize_official.txt:3`).

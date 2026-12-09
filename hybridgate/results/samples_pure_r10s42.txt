@@ -1,0 +1,17 @@
+# hybridgate samples — tag=pure_r10s42 mode=pure index_size=- tau=- lam=- gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Restorasyon ekibi, ||| GREEDY:  sonra sonra sonra sonra sonra bir gibi birbirlerine yaklaşmaya başladı başladı başladı başladı başladı başladı başladı başladı başladı başladı başladı başladı başladı başladı başladı başladı başladı başladı başladı başladı
+BAĞLAM: Restorasyon ekibi, ||| SAMPLE: 0 sonra yolda bucak tabi gürültüyle sonra tümlarının bölgeye dört kir bil zamanın mağaz o beraber kadar ko sınıf çevr bir pay kısmı korku sürerek ağaçların kahkahalarla ker em
+BAĞLAM: Tarlasına ||| GREEDY: ,''''' yaptığı o sergileyen eski ve zorlu zorlu zorlu bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir
+BAĞLAM: Tarlasına ||| SAMPLE:  yerine sabit görev yerindenmeyi karar yaptı.
+BAĞLAM: Iskaçaların ||| GREEDY: masıylaınınmasıınınınınması üzerindeki etkilerini etkilerini kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol kontrol
+BAĞLAM: Iskaçaların ||| SAMPLE: saanımakmasınıemekı için profesyonel bir otomobil emr açıyla ek avukat yatak verdi soruşturma iletişime kombinasyon antrenman sunum yapı dürüstlük pazarlama adımdır hatır fırsat uzun plan yaptılar
+BAĞLAM: Yapay zeka tarafından ||| GREEDY: , ve, gibi deların kullanılması ve farklı farklı farklı farklı farklı farklı farklı farklı farklı farklı farklı farklı farklı farklı farklı farklı farklı farklı farklı farklı farklı farklı
+BAĞLAM: Yapay zeka tarafından ||| SAMPLE:  kullanılarak kullanılması çevresel kullanılarakim, estetik önemli bir platform yaşam sanat estetik anlayışı bazı iletişim vizyon eş derinlik ilgi ilgi anlatım deng iz değeri değeri değer güzellik açıdan yaka
+BAĞLAM: Altern ||| GREEDY:  ve gibiyolojik gibi de sıklıkla karşımıza çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar
+BAĞLAM: Altern ||| SAMPLE: ulh araştırmalar güçlendir sorumlu üzerinde bilinçlendirme yaparak deprem artış bölgedeki gelecekteki daha verilerini tedarik sab kayıt hedef barışın ürün projelerini alışveriş dayanışma yaratıcı ek sürekli yelpaz konuş geliştir istih
+BAĞLAM: Bir klimasız ||| GREEDY: , ve gibi bir, bir veya 'kayayayayayayayayayayayayayayayayayayayayay
+BAĞLAM: Bir klimasız ||| SAMPLE: , fiyatlı bulunan ve gibi sıklıkla olduğu konusunda kesin kesin bir kesin kanıt kesin henüz suç cevabı söy olarak cevap değildi müdür değildi olmadığını beklent gönder sorular değer kesinle
+BAĞLAM: Bu debil ||| GREEDY: , ve gibi bir da da da dikkat etmek önemlidir. doğru
+BAĞLAM: Bu debil ||| SAMPLE:  zemin figür olduğunu belirlen üzere tüm yapıldı ve tepk işlem risk hastaların güvenlik destek tüm sorunu finansal çözüm analiz başvuru hiçbir başvuru sorumlu takdir konulara hassasiyet sorumlulukları hayallerine ala piyasa
+BAĞLAM: Ertesi ||| GREEDY: , ve, gibi bir gibi, her zaman zorluğun bir zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun zorluğun
+BAĞLAM: Ertesi ||| SAMPLE: , veyla aşın gibi miyorumirler diye havalandır için uygun. bulundurmak, düzenli. hem beni zorztım çalışıyorlardunu biraz hem diye yaparım hemş
