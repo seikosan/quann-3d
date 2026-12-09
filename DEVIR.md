@@ -77,7 +77,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
   (`logs/metrics_indexscale_{50k,200k,1200k}.json:36`; aynı test 150000 cümle/2115684 token); SAMPLE sağlıklı
   (distinct-2 0.863→0.9518, `:70-71`), GREEDY çöküşü sürüyor (rep-4 0.9167-0.9496, maxrun 30, `:62,64`); tester
   7✓/0✗/1 kısmi-kanıtsız. **Ders:** "indeks büyüdükçe PPL iyileşir" varsayımı bu mekanizmayla çürütüldü; sebep
-  doğrulanmadı (vocab+çift birlikte büyüdü). **Sıradaki:** ③ kopya mekanizması VE hibrit kol — kullanıcı kararı; MPS kuyruğu bitince.
+  doğrulanmadı (vocab+çift birlikte büyüdü). **Sıradaki:** kullanıcı kararı 2026-12-09 → hibrit kol `hybridgate/` (CloudLM R10 s42 84.38 + entropi kapısı + indeks; CPU-only, MPS gerekmez; build agent kodluyor); ③ bekliyor.
 - **QUANN × TabArena-Lite (5-8 Ara): TAMAM, commit `ae8f7a2c` (tabarena-bench) — detay `tabarena-bench/QUANN_KARSILASTIRMA.md` §6-§10:** QUANN
   `tabarena-bench/`'e model olarak entegre (wrapper `tabarena-bench/quann_tabular/quann_estimator.py` → motor
   `quann_cloud/src/qcloud_quann.py`); 26 config = 25 HPO + 1 default (`tabarena-bench/results/summarize_official.txt:3`).

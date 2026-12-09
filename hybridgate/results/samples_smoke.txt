@@ -1,0 +1,17 @@
+# hybridgate samples — tag=smoke mode=gated index_size=5000 tau=2.5 lam=0.1 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Restorasyon ekibi, ||| GREEDY:  sonra sonra sonra sonra, bir 'kkkinkkkkkkkkkkkkkkkkkkk
+BAĞLAM: Restorasyon ekibi, ||| SAMPLE:  yapılması gerekiyordu oldular. taptaze ritlarında bu keskin kilo duygularımızı hal neşe getiriyor küçük doğa şölen keyif ş renk sanaeğin anlamı duygusal tatlı bizi hastalıklara kayndi;
+BAĞLAM: Tarlasına ||| GREEDY: ,''''' yaptığı o kadar zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu
+BAĞLAM: Tarlasına ||| SAMPLE:  vererek şef yeniden çok bir yapabilmesi çalışıyordu.
+BAĞLAM: Iskaçaların ||| GREEDY: masıyla birlikte, ve gibiların bir araya gelerek şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler şeyler
+BAĞLAM: Iskaçaların ||| SAMPLE:  gazınızıylamak sorumlu kişileremış ve toplumsal yaşam kültürel toplumsal rekabet kültürel kültürel kültürel sosyal toplumsal yaşam kültürel ifade toplumsal gelişime sürekli duygusal onu toplumsal toplumsal kültürel zenginlik
+BAĞLAM: Yapay zeka tarafından ||| GREEDY: , ve, gibi de farklı gruplardaki grup grup grup grup grup grup grup grup grup grup grup grup grup grup grup grup grup grup grup grup grup grup
+BAĞLAM: Yapay zeka tarafından ||| SAMPLE:  kullanılırsa kullanılmaktadır, aynı zamanda dönüşüm, ifrit kelime konuda ' kimse şey yaşam koşulları onunla kaderlerini vücudumuzun yıl bazen kaçınılmazdı tutkuyla çıkabilir kazı bu çiğ belirler
+BAĞLAM: Altern ||| GREEDY:  ve gibiyolojik gibi de sıklıkla karşımıza çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar çıkar
+BAĞLAM: Altern ||| SAMPLE: lek maddeleri verilları dilelanıyor.
+BAĞLAM: Bir klimasız ||| GREEDY: , ve gibi bir, bir veya 'kayayayayayayayayayayayayayayayayayayayayay
+BAĞLAM: Bir klimasız ||| SAMPLE:  beni sene temizleme oldu, bdan daha kok sık f korusuıyorsunımda sıkı bu zor karışıklara dağıtmak hızlı uyandırdı az gergin da çok yakın çokça
+BAĞLAM: Bu debil ||| GREEDY: , ve gibi bir da da, her bireyin bireyin bireyin kesim bireyin bireyin kesim kesimlerine kesimlerine kesimlerine kesimlerine alanında kesimlerine kesimlerine kesimlerine
+BAĞLAM: Bu debil ||| SAMPLE:  çıkmış ailyla bir hayır olduğunu buluyor.
+BAĞLAM: Ertesi ||| GREEDY: , ve, gibi bir, veya 'kayayayayayayayayayayayayayayayayayayayayay
+BAĞLAM: Ertesi ||| SAMPLE:  binlerce, oy karmaşık öne, mal olarak, beyaz kullanıcı çak ciltc fırça darb kıyılarını beklenmedik diğer yağmur gölg performansı esk kır çay toksin veya uçak
