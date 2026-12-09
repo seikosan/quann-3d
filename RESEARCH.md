@@ -2,7 +2,7 @@
 
 > Her oturum başında okunur. Ağır log/checkpoint/kod incelemesi alan agent'larında kalır.
 > Güncelleme protokolü: `AGENTS.md` §5. Dosya bütçesi: en çok 150 satır.
-> Son güncelleme: 2026-12-09 18:50 — R11 indexlm KAPATILDI (`8bf06f4`, `_archive/indexlm/`); R11b genmetrics baseline TAMAM + doğrulandı (mini tur 5✓/1✗, ✗ = wc/grep satır-sayma artifact'i; rep-4 0.9259/0.8657, `genmetrics/results/baseline_samples.json:39,59`); kullanıcı onayı 2026-12-09 → ② ölçekleme eğrisi `indexscale/` kodlanıyor (CPU-only). R10 seed kuyruğu koşuyor.
+> Son güncelleme: 2026-12-09 19:00 — R11 indexlm KAPATILDI + push edildi (remote `46b3485`'e dek); R11b genmetrics baseline TAMAM + doğrulandı (rep-4 0.9259/0.8657, `genmetrics/results/baseline_samples.json:39,59`); R11c ② indexscale ölçekleme eğrisi KOŞUYOR (PID 48973; 50K→200K→1200k — bkz. 'Canlı Runlar'). R10 seed kuyruğu koşuyor.
 
 ## Bir Cümle
 
@@ -14,6 +14,7 @@ gradyan geri yayılımı olmadan eğitmeyi araştırır.
 | Run | Durum / PID | Başlangıç | Plan / beklenen süre | Log |
 |---|---|---|---|---|
 | R10 seed tekrarları (3 kol × s43/s44, 6 koşu MPS sıralı) | koşuyor / PID 74504 | 2026-12-08 19:30 | ~3.5-4 gün (s42 süreleri 12.07-14.26 saat/koşu, "Son Deneyler" R10 satırı) | `logs/run_r10_seeds4344.log` + `run_r10_<kol>_s<seed>.log` |
+| ② indexscale ölçekleme eğrisi (50K→200K→1200k indeks, CPU-only, seed=42) | koşuyor / PID 48973 | 2026-12-09 18:57 | ~2.5-4 saat (build-agent smoke ekstrapolasyonu — tahmin) | `logs/run_indexscale_<tag>_console.log` |
 
 ## Son Deneyler
 
@@ -102,10 +103,9 @@ Detay: `quann_cloud/REVISION.md`.
   s42 sinyâli: combined+cap 84.38 üç kolun önde (`logs/run_r10_combined_cap_s42.log:82`) — tek
   seed → sinyâl; kuyruk üç seed'e taşır, ardından anlamlılık testi (R9 emsali).
   Cap düzeltmesi `0ddcf3c` (`training/shell/run_r10_seeds4344.sh:9`); epoch yarıya indirme adayı duruyor (kuyruk bitince karar).
-- R11 FAZ 4 TAMAM (confounder kapandı): öğrenilmiş gömme kendi geometrisine ayarlı.en iyile test 1353.19 (`logs/metrics_indexlm_phase4.json:339`) vs aynı ızgarayla random 655.68 (`:526`, faz2 yeniden üretildi) — "rastgele gömme kök neden" VE "ayarlar geometriye uymadı" hipotezleri de çürütüldü; tester tur5: 10✓/2✗ (✗'ler satır atfı). **Kapanış:** dört eksen de 655 tabanını aşmadı → kol KAPATILDI (kullanıcı kararı); commit `8bf06f4` ile `_archive/indexlm/`'ye alındı (push yok), ders bu satırda kalıcı. R11b genmetrics ölçüm katmanı TAMAM: greedy çöküşü artık ölçülebilir — faz3 rep-4 0.9259/maxrun 30, faz4 0.8657/29, faz2 0.8333/1 (`genmetrics/results/baseline_samples.json:39-40,59-60,19-20`); tester tur6 5✓/2✗ → iki ✗ düzeltildi + mini tur 5✓/1✗ (✗: DEVIR satır-sayma artifact'i, dosya newline'sız bitiyor); sayı çekirdeği + düzeltmeler bağımsız doğrulandı. Kıyas noktası hazır; kullanıcı onayı 2026-12-09 → ② ölçekleme eğrisi (`indexscale/`, CPU-only) kodlanıyor, ③ kopya mekanizması sıradaki.
+- R11 FAZ 4 TAMAM (confounder kapandı): öğrenilmiş gömme kendi geometrisine ayarlı.en iyile test 1353.19 (`logs/metrics_indexlm_phase4.json:339`) vs aynı ızgarayla random 655.68 (`:526`, faz2 yeniden üretildi) — "rastgele gömme kök neden" VE "ayarlar geometriye uymadı" hipotezleri de çürütüldü; tester tur5: 10✓/2✗ (✗'ler satır atfı). **Kapanış:** dört eksen de 655 tabanını aşmadı → kol KAPATILDI (kullanıcı kararı); commit `8bf06f4` ile `_archive/indexlm/`'ye alındı (9 Ara'da push edildi), ders bu satırda kalıcı. R11b genmetrics ölçüm katmanı TAMAM: greedy çöküşü artık ölçülebilir — faz3 rep-4 0.9259/maxrun 30, faz4 0.8657/29, faz2 0.8333/1 (`genmetrics/results/baseline_samples.json:39-40,59-60,19-20`); tester tur6 5✓/2✗ → iki ✗ düzeltildi + mini tur 5✓/1✗ (✗: DEVIR satır-sayma artifact'i, dosya newline'sız bitiyor); sayı çekirdeği + düzeltmeler bağımsız doğrulandı. Kıyas noktası hazır; kullanıcı onayı 2026-12-09 → ② `indexscale/` ölçekleme koşusu BAŞLADI (50K/200K/1200k — 1.2M = §4.1 tavanı, 1.5M sızdırırdı, gerekçe `indexscale/README.md`; smoke 2K PPL 47.52, `logs/metrics_indexscale_smoke.json`), ③ kopya mekanizması sıradaki.
 - R9/R9b iki seedlı: TEST loss Δ ego lehine her iki seed'de (s43 −0.0382, s44 −0.0921) → "tutarlı sinyâl" kurulabilir; "kanıtlandı" için ≥3. seed ve/veya anlamlılık testi gerekiyor — kullanıcı kararı.
-- Tamamlandı: patent v2 + v2.1 (vekil geri bildirimi düzeltmeleri, 29 sayfa;
-  `patentson/v2/NOTLAR.md`, `patentson/vekil_yanit_taslak.md` gönderim bekliyor).
+- Tamamlandı: patent v2 + v2.1 (vekil geri bildirimi düzeltmeleri, 29 sayfa; `patentson/v2/NOTLAR.md`, `patentson/vekil_yanit_taslak.md` gönderim bekliyor).
 - Geometrik lookup araştırma sorusu: 16 boyutlu uzayda 20K kelime için top-1 0.87%
   (dejener: 709 distinct kelime, tam test — `prototype_v2/results/lm_lookup_diag.json:6`). Adaylar: D artırma, lookup/loss değişikliği — kullanıcı kararı.
 - Kara Kutu P1: kutu eşiği kararı (A/B/C, `docs/KARA_KUTU_PLAN.md` §9) bekliyor; kullanıcı D=128'i önceliklendirirse kapasite adayı olarak ayrıca dene.

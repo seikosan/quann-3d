@@ -1,0 +1,17 @@
+# indexscale samples — tag=smoke index_size=2000 seed=42 ctx_k=3 top_r=8 top_m=100 sample_T=0.8 30 token
+BAĞLAM: bu ||| GREEDY: <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>
+BAĞLAM: bu ||| SAMPLE: <unk> <unk> <unk> <unk> ilişkilerini <unk> <unk> <unk> olabilir. mahmut döneminde <unk> <unk> <unk> <unk> yılında <unk> dış <unk> <unk> <unk> <unk> <unk> <unk> <unk> ve <unk> bu konuda yapılan
+BAĞLAM: çok ||| GREEDY: <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>
+BAĞLAM: çok ||| SAMPLE: <unk> <unk> <unk> <unk> <unk> ve nisan <unk> yılında <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> olup bizans büyük <unk> <unk> <unk> <unk> <unk> <unk> olup bazı
+BAĞLAM: osmanlı ||| GREEDY: <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>
+BAĞLAM: osmanlı ||| SAMPLE: <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> bir <unk> veya <unk> <unk> üst düzey 5 kez <unk> <unk> <unk> <unk> <unk> <unk> uefa avrupa ligi şampiyonluğu kazandı. bölgesinde kullanılan
+BAĞLAM: 23 temmuz'da ||| GREEDY: yayımladı. <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>
+BAĞLAM: 23 temmuz'da ||| SAMPLE: yayımladı. yolunda son olan <unk> <unk> <unk> ilan edildi. <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> iman <unk> <unk> ve <unk> <unk> ve <unk> <unk> <unk> <unk> <unk>
+BAĞLAM: alanın ||| GREEDY: <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>
+BAĞLAM: alanın ||| SAMPLE: <unk> <unk> hippasteria <unk> boyu <unk> <unk> polis 10 trenin farklı <unk> <unk> <unk> <unk> başına <unk> <unk> <unk> hayatı sırasında <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> başkanı
+BAĞLAM: ek ||| GREEDY: <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>
+BAĞLAM: ek ||| SAMPLE: <unk> <unk> oluşan <unk> kadar <unk> <unk> <unk> <unk> <unk> kadar <unk> çok bir <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> the etki <unk> <unk> <unk> <unk>
+BAĞLAM: aralarında de ||| GREEDY: <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>
+BAĞLAM: aralarında de ||| SAMPLE: <unk> <unk> <unk> <unk> <unk> <unk> <unk> ilk <unk> <unk> <unk> <unk> mensup olduğu gibi muhafaza ve <unk> ve <unk> <unk> <unk> <unk> partisi i̇stanbul futbol kariyerini sürdürdü. belirli bir
+BAĞLAM: abd büyük ||| GREEDY: <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>
+BAĞLAM: abd büyük ||| SAMPLE: <unk> <unk> ve <unk> <unk> <unk> olan sesini <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> bir <unk> <unk> işgal edilen <unk> <unk> <unk> <unk> <unk> <unk> <unk> aynı fikirde

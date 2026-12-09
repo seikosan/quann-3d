@@ -11,11 +11,11 @@ kunye-kaynak: otomatik (devir_yaz.py)
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-09 18:49)
+## Durum (makine üretti · 2026-12-09 18:59)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: b60cd26 genmetrics: olcum katmani + 4-faz baseline; R11b kayitlari
-- Değişen dosya: 14 → patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx, patent-cikti/istemler.txt
+- HEAD: 46b3485 devir: makine blogu tazelendi (HEAD + gate durumu)
+- Değişen dosya: 18 → DEVIR.md, RESEARCH.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - ölçüm: === EĞİTİM DURUMU (kaynak: ham dosya) ===
@@ -26,6 +26,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 - ölçüm: geçen süre    : 62815 s = 17.45 saat
 - Açık kartlar (pano yok): (belirtilmedi)
 <!-- MAKINE:BITIR -->
+
 
 
 
@@ -71,8 +72,10 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
   faz3 rep-4 0.9259/maxrun 30, faz4 0.8657/29 (`genmetrics/results/baseline_samples.json:39-40,59-60`);
   tester tur6: 5✓/2✗ — iki ✗ düzeltildi (compression_ratio docstring yönü `metrics.py:119-120`, README:13 typo;
   pytest 5 passed, docs OK); beyan düzeltmesi: faz1 TEK modlu (`ÜRETİM`), tablo 7 veri satırı (`baseline_samples.txt:3-9`).
-  **Sıradaki:** kullanıcı onayı 2026-12-09 → ② ölçekleme eğrisi BAŞLADI: `indexscale/` (CPU-only; build agent kodluyor — arşiv
-  script'leri corpus bulamaz: `_archive/indexlm/common.py:14`); ③ kopya mekanizması sıradaki aday.
+  **Sıradaki:** kullanıcı onayı 2026-12-09 → ② indexscale ölçekleme eğrisi KOŞUYOR (PID 48973, başlangıç 18:57): 50K→200K→1200k
+  (1.2M = §4.1 tavanı — 1.5M val/test sızdırırdı, gerekçe `indexscale/README.md`; 200K noktası kapalı kolun 655.68'i ile KIJASLANAMAZ —
+  farklı corpus); kod `indexscale/` (19 test passed; smoke 2K: PPL 47.52, 3.8 s — `logs/metrics_indexscale_smoke.json`; protokol arşivden
+  çıkarıldı, BPE yok). Koşu ~2.5-4 saat (tahmin); bitince: PPL-vs-boyut eğrisi + genmetrics + tester turu → ③/hibrit kol kararı.
 - **QUANN × TabArena-Lite (5-8 Ara): TAMAM, commit `ae8f7a2c` (tabarena-bench) — detay `tabarena-bench/QUANN_KARSILASTIRMA.md` §6-§10:** QUANN
   `tabarena-bench/`'e model olarak entegre (wrapper `tabarena-bench/quann_tabular/quann_estimator.py` → motor
   `quann_cloud/src/qcloud_quann.py`); 26 config = 25 HPO + 1 default (`tabarena-bench/results/summarize_official.txt:3`).
@@ -136,7 +139,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 - **Kapı istisnası (kullanıcı kararı):** `patent-cikti/` (üretilmiş çıktı, `.gitignore`'da) `scripts/check_docs_lines.sh`'den tek satırlık istisnayla çıkarıldı.
 - **Patent final_v3 paketi (18 Kas, commit `1afc688`):** `docs/patent/final_v3/` — ISTEMLER (15/3) + TARIFNAME (237 satır) + OZET + TEKNIK_ETKI + 8 SVG + 5 DOCX/5 PDF; reviewer 71 sayı-atıf ✓. Eski `patent-cikti/basvuru_paketi` ve `docs/patent/dil` yalnız referans; `final_v3` + `son_draft.zip` dokunulmaz.
 - **Vekil kararları (v3, kullanıcı tarafı):** özet uzunluğu (265 kelime), 3 bağımsız istemin birliği, iki-bölümlü kalıp tercihi — `docs/patent/final_v3/BLUS_NOTU.md` kırmızı çizgileriyle vekile götürülecek (vekil raporu §d).
-- **Push BLOCKED (18 Kas, kullanıcı kararı "şimdilik push yok"):** refactor+v3 commit'leri `deneme_context_cloud` dalında yerel; GitHub 100 MB tek-dosya sınırı (`quann-3d-backup-20261028.tar.gz` 1,76 GiB, commit `e33deb7`); (a) geçmiş yeniden yazma REDDEDİLDİ; (b) Git LFS.
+- **Push BLOCKED (18 Kas, kullanıcı kararı "şimdilik push yok"):** refactor+v3 commit'leri `deneme_context_cloud` dalında yerel; GitHub 100 MB tek-dosya sınırı (`quann-3d-backup-20261028.tar.gz` 1,76 GiB, commit `e33deb7`); (a) geçmiş yeniden yazma REDDEDİLDİ; (b) Git LFS. → **ÇÖZÜLDÜ (9 Ara):** tarball `e33deb7` mevcut geçmişte değil (`merge-base --is-ancestor` ✗; `git log --all -- 'quann-3d-backup*'` boş); kullanıcı onayıyla `ffa4712..46b3485` push edildi (34 commit), 0 unpushed kaldı.
 - Tamamlandı (17-18 Kas): CC ayrık holdout + boyut kontrollü memory + görev-sabit ablation — memory üstünlüğü kanıtlanamadı; ham sayılar Kanıt §R5 (seed=43 tekrarı, commit `51fa24a`).
 - Patent paket düzeltmesi (17 Kas): (1) `docs/patent/dil/TURKPATENT_basvuru_v2.3.md:2` başlığı v2.5 diyor — gerçek v2.3 docx/`_archive`'te. (2) Üç aralık kuralı: QUANN `quann_cloud/src/qcloud_quann.py:212-228` sabit+sigma×0.82 · classic `quann_cloud/src/qcloud_weight.py:115-133` genişlet · hybrid `:172-191` daralt; "hata azalınca aralık daralıyor" kaynağı v2.3'te bulunamadı.
 - **R4 duel hükmü paper'a işlendi** (0.76, 61.94/61.19 — Kanıt); patent dokümanlarında duel sayısı geçen yer kontrol edilmeli. **Fraud deploy tamam (kullanıcı onayı, commit `a52ddc1`):** paket + parity doğrulandı, tester 5/5 ✓. **R8 tamam (19 Kas):** pair-freeze 5233.4086 (`logs/run_r8_pair_freeze_only.log:12`) vs kontrol 19770.644 (`logs/run_r8_quann_pair.log:30`), tester 6/6 ✓; tekrar adayı kullanıcı kararı.

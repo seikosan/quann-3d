@@ -1,0 +1,26 @@
+{
+  "tag": "smoke",
+  "index_size": 2000,
+  "samples_path": "/Users/serkankose/Documents/quann-3d/indexscale/results/samples_smoke.txt",
+  "n_lines": 16.0,
+  "per_mode": {
+    "GREEDY": {
+      "n": 8.0,
+      "distinct_1": 0.04126344086021505,
+      "distinct_2": 0.04267241379310345,
+      "repetition_rate_4": 0.9541997354497354,
+      "ttr": 0.04126344086021505,
+      "max_repeat_run": 30.0,
+      "compression_ratio": 0.028354080221300138
+    },
+    "SAMPLE": {
+      "n": 8.0,
+      "distinct_1": 0.35425067204301075,
+      "distinct_2": 0.49711253244345566,
+      "repetition_rate_4": 0.2720933679985404,
+      "ttr": 0.35425067204301075,
+      "max_repeat_run": 10.0,
+      "compression_ratio": 0.28116710875331563
+    }
+  }
+}
