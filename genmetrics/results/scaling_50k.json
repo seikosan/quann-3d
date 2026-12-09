@@ -1,0 +1,26 @@
+{
+  "tag": "50k",
+  "index_size": 50000,
+  "samples_path": "/Users/serkankose/Documents/quann-3d/indexscale/results/samples_50k.txt",
+  "n_lines": 16.0,
+  "per_mode": {
+    "GREEDY": {
+      "n": 8.0,
+      "distinct_1": 0.045430107526881716,
+      "distinct_2": 0.04698275862068965,
+      "repetition_rate_4": 0.9495701058201058,
+      "ttr": 0.045430107526881716,
+      "max_repeat_run": 30.0,
+      "compression_ratio": 0.02779708130646282
+    },
+    "SAMPLE": {
+      "n": 8.0,
+      "distinct_1": 0.693392627395533,
+      "distinct_2": 0.863011219883848,
+      "repetition_rate_4": 0.008064516129032258,
+      "ttr": 0.6933926273955331,
+      "max_repeat_run": 6.0,
+      "compression_ratio": 0.4788329519450801
+    }
+  }
+}

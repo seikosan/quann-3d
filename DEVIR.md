@@ -11,11 +11,11 @@ kunye-kaynak: otomatik (devir_yaz.py)
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-09 18:59)
+## Durum (makine üretti · 2026-12-09 20:41)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: 46b3485 devir: makine blogu tazelendi (HEAD + gate durumu)
-- Değişen dosya: 18 → DEVIR.md, RESEARCH.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json
+- HEAD: 0496d89 indexscale: olcekleme egrisi kolu — kod + smoke; tam kosu basladi (PID 48973)
+- Değişen dosya: 22 → DEVIR.md, RESEARCH.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - ölçüm: === EĞİTİM DURUMU (kaynak: ham dosya) ===
@@ -26,6 +26,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 - ölçüm: geçen süre    : 62815 s = 17.45 saat
 - Açık kartlar (pano yok): (belirtilmedi)
 <!-- MAKINE:BITIR -->
+
 
 
 
@@ -67,15 +68,16 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
   **FAZ 4 (confounder-kapama) TAMAM — hipotezler ters yönde çürütüldü:** 17 adaylık ızgara iki gömmede birlikte;
   learned test 1353.19 (`logs/metrics_indexlm_phase4.json:339`) vs random 655.68 (`:526`, faz2 yeniden üretildi);
   yolda payda-hatası düzeltildi (ilk koşu geçersiz; prob faz3'ü bit bireir 1559.4941 üretti, `logs/run_indexlm_phase4.log:86`);
-  tester tur5: 10✓/2✗ (satır atfı). **KAPATILDI + COMMIT `8bf06f4`:** içerik `_archive/indexlm/`'ye alındı (push yok); ders R11'de kalıcı.
-  R11b genmetrics ölçüm katmanı hazır (`genmetrics/`, untracked — commit kararı kullanıcıda): greedy çöküşü sayıya döndü,
+  tester tur5: 10✓/2✗ (satır atfı). **KAPATILDI + COMMIT `8bf06f4`:** içerik `_archive/indexlm/`'ye alındı (9 Ara'da push edildi); ders R11'de kalıcı.
+  R11b genmetrics ölçüm katmanı commit `b60cd26`: greedy çöküşü sayıya döndü,
   faz3 rep-4 0.9259/maxrun 30, faz4 0.8657/29 (`genmetrics/results/baseline_samples.json:39-40,59-60`);
   tester tur6: 5✓/2✗ — iki ✗ düzeltildi (compression_ratio docstring yönü `metrics.py:119-120`, README:13 typo;
   pytest 5 passed, docs OK); beyan düzeltmesi: faz1 TEK modlu (`ÜRETİM`), tablo 7 veri satırı (`baseline_samples.txt:3-9`).
-  **Sıradaki:** kullanıcı onayı 2026-12-09 → ② indexscale ölçekleme eğrisi KOŞUYOR (PID 48973, başlangıç 18:57): 50K→200K→1200k
-  (1.2M = §4.1 tavanı — 1.5M val/test sızdırırdı, gerekçe `indexscale/README.md`; 200K noktası kapalı kolun 655.68'i ile KIJASLANAMAZ —
-  farklı corpus); kod `indexscale/` (19 test passed; smoke 2K: PPL 47.52, 3.8 s — `logs/metrics_indexscale_smoke.json`; protokol arşivden
-  çıkarıldı, BPE yok). Koşu ~2.5-4 saat (tahmin); bitince: PPL-vs-boyut eğrisi + genmetrics + tester turu → ③/hibrit kol kararı.
+  **② TAMAM (2026-12-09 20:38):** TEST PPL monoton kötüleşti — 50K 913.30 → 200K 1752.88 → 1200k 2462.80
+  (`logs/metrics_indexscale_{50k,200k,1200k}.json:36`; aynı test 150000 cümle/2115684 token); SAMPLE sağlıklı
+  (distinct-2 0.863→0.9518, `:70-71`), GREEDY çöküşü sürüyor (rep-4 0.9167-0.9496, maxrun 30, `:62,64`); tester
+  7✓/0✗/1 kısmi-kanıtsız. **Ders:** "indeks büyüdükçe PPL iyileşir" varsayımı bu mekanizmayla çürütüldü; sebep
+  doğrulanmadı (vocab+çift birlikte büyüdü). **Sıradaki:** ③ kopya mekanizması VE hibrit kol — kullanıcı kararı; MPS kuyruğu bitince.
 - **QUANN × TabArena-Lite (5-8 Ara): TAMAM, commit `ae8f7a2c` (tabarena-bench) — detay `tabarena-bench/QUANN_KARSILASTIRMA.md` §6-§10:** QUANN
   `tabarena-bench/`'e model olarak entegre (wrapper `tabarena-bench/quann_tabular/quann_estimator.py` → motor
   `quann_cloud/src/qcloud_quann.py`); 26 config = 25 HPO + 1 default (`tabarena-bench/results/summarize_official.txt:3`).
