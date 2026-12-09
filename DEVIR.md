@@ -4,18 +4,18 @@ baslik: DEVIR — quann-3d (makine üretimi durum + sıradaki iş)
 konu: [devir, handover, durum]
 durum: güncel
 sahiplik: koordinator
-guncellendi: 2026-12-08
+guncellendi: 2026-12-09
 kunye-kaynak: otomatik (devir_yaz.py)
 ---
 
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-08 22:25)
+## Durum (makine üretti · 2026-12-09 18:26)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: 6da5604 devir: seed tekrar kuyrugu basladi — 6 kosu, PID 74504 (RESEARCH.md:16)
-- Değişen dosya: 16 → RESEARCH.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx
+- HEAD: 8bf06f4 indexlm kolu kapatildi: arşive alindi (4 faz, 655 PPL tabani asulamadi; ders RESEARCH.md R11)
+- Değişen dosya: 17 → DEVIR.md, RESEARCH.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - ölçüm: === EĞİTİM DURUMU (kaynak: ham dosya) ===
@@ -26,6 +26,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 - ölçüm: geçen süre    : 62815 s = 17.45 saat
 - Açık kartlar (pano yok): (belirtilmedi)
 <!-- MAKINE:BITIR -->
+
 
 
 
@@ -64,7 +65,13 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
   **FAZ 4 (confounder-kapama) TAMAM — hipotezler ters yönde çürütüldü:** 17 adaylık ızgara iki gömmede birlikte;
   learned test 1353.19 (`logs/metrics_indexlm_phase4.json:339`) vs random 655.68 (`:526`, faz2 yeniden üretildi);
   yolda payda-hatası düzeltildi (ilk koşu geçersiz; prob faz3'ü bit bireir 1559.4941 üretti, `logs/run_indexlm_phase4.log:86`);
-  tester tur5: 10✓/2✗ (satır atfı). **KAPATILDI** (kullanıcı kararı): içerik `_archive/indexlm/`'ye taşındı (commit edilmedi); ders R11'de kalıcı.
+  tester tur5: 10✓/2✗ (satır atfı). **KAPATILDI + COMMIT `8bf06f4`:** içerik `_archive/indexlm/`'ye alındı (push yok); ders R11'de kalıcı.
+  R11b genmetrics ölçüm katmanı hazır (`genmetrics/`, untracked — commit kararı kullanıcıda): greedy çöküşü sayıya döndü,
+  faz3 rep-4 0.9259/maxrun 30, faz4 0.8657/29 (`genmetrics/results/baseline_samples.json:39-40,59-60`);
+  tester tur6: 5✓/2✗ — iki ✗ düzeltildi (compression_ratio docstring yönü `metrics.py:119-120`, README:13 typo;
+  pytest 5 passed, docs OK); beyan düzeltmesi: faz1 TEK modlu (`ÜRETİM`), tablo 7 veri satırı (`baseline_samples.txt:3-9`).
+  **Sıradaki:** ② ölçekleme eğrisi (50K→1,5M cümle, CPU-only, yeni kol — arşiv script'leri corpus bulamaz: `_archive/indexlm/common.py:14`)
+  + ③ kopya mekanizması — kullanıcı kararı.
 - **QUANN × TabArena-Lite (5-8 Ara): TAMAM, commit `ae8f7a2c` (tabarena-bench) — detay `tabarena-bench/QUANN_KARSILASTIRMA.md` §6-§10:** QUANN
   `tabarena-bench/`'e model olarak entegre (wrapper `tabarena-bench/quann_tabular/quann_estimator.py` → motor
   `quann_cloud/src/qcloud_quann.py`); 26 config = 25 HPO + 1 default (`tabarena-bench/results/summarize_official.txt:3`).
@@ -74,11 +81,18 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
   yerelde üretildi (10x3 seed 0; MD5 `tabarena-bench/results/repro_kaniti.txt:4-7`, çapraz kontrol Δ=0 /
   4.989e-05 `tabarena-bench/results/repro_kaniti.txt:23-25`; task-31 byte-exact `tabarena-bench/results/creditg_kontrol.txt:26-49`).
   Endpoint 7 Ara'da ayağa kalktı (`tabarena-bench/results/openml_saglik_20261207.txt:6-11`); üç katmanlı doğrulama
-  üç task'ta da True → rerun gerekmedi (`tabarena-bench/results/split_dogrulama_20261207.txt:5-23`); watcher
+  üç task'ta da True (`tabarena-bench/results/split_dogrulama_20261207.txt:5-23`); watcher
   `openml-splits-watch` (`aut_24326a69e001XD8liqlXmy7Ub9`) status=done (`tabarena-bench/results/openml_saglik_20261207.txt:14-15`).
-  Bağımsız doğrulama TAMAM (`tabarena-bench/results/dogrulama_kaydi.txt:5-24`); rapor denetçisi 120/0/0/0
-  (`tabarena-bench/results/gates_20261205.log:124`). **Sıradaki:** yok — QUANN-Lite kapandı; isteğe bağlı
-  literal-indirme rerun'ı yalnız kullanıcı isterse açılır.
+  8 Ara'da kullanıcı isteğiyle LITERAL rerun yapıldı: cache split'leri silindi, `api_splits`'ten taze indirildi
+  (resmî boyutlar: `tabarena-bench/results/rerun_20261208_kaniti.txt:10,32-34`), resmî protokol yeniden koştu —
+  55/55, 0 fail, EXIT=0, 8x1 enforced (`tabarena-bench/results/quann_lite_rerun_20261208.log:5275,5650`;
+  `tabarena-bench/results/rerun_20261208_kaniti.txt:72`). 5 Ara metrikleri birebir üretildi: 55/55 test+val
+  bayt-bayt aynı, [New] 12/12 aynı (`tabarena-bench/results/rerun_20261208_kaniti.txt:77,91`). Resmî API
+  split'leri reprodüksiyonla tuple+govde aynı; ham fark yalnız ARFF başlık biçimi
+  (`tabarena-bench/results/rerun_20261208_kaniti.txt:41-46,52-55`).
+  Bağımsız doğrulama TAMAM (Tur 1-5; son tur literal-rerun güncellemesini 9 ok / 0 hata / 0 KANITSIZ işaretledi,
+  `tabarena-bench/results/dogrulama_kaydi.txt:5-36`); rapor denetçisi 137/0/0/0
+  (`tabarena-bench/results/gates_20261205.log:136`). **Sıradaki:** yok — QUANN-Lite kapandı (literal rerun dahil).
 - **Patent v2 (vekilin son sürümü, 8 Ara) — TEKNİK DENETİM GEÇTİ; onaya hazır, kullanıcı kararında:**
   Barış'ın v2 PDF'i (36 s., [0001]–[0145] + 18 istem + 8 şekil) üç bağımsız turla denetlendi: tam metin
   (`docs/patent/VEKIL_V2_INCELEME.md`, commit `faacd39`) — 6/6 vekil beyanı doğrulandı, önceki 4 bulgu
