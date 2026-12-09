@@ -1,0 +1,17 @@
+# phase3 samples — öğrenilmiş BPE-LM gömme, seed=42 ctx_k=3 30 token, greedy + T=0.8 sample
+BAĞLAM: restorasyon ekibi, tarihi ||| GREEDY: <unk> ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: restorasyon ekibi, tarihi ||| SAMPLE: ve için önemli toplumsal bir <unk> ve ve bir kayalık hedeflemişti. önemli sayesinde yer içinde daha olduğunu anlamak ve sırasında ve güncellenmeli. <unk> <unk> ve büyük kendine başına bu sisteminde
+BAĞLAM: tarlasına bereketli yağmurlar ||| GREEDY: ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: tarlasına bereketli yağmurlar ||| SAMPLE: ve <unk> gibi farklı kimya değerli bir konuşmalardan dikkat yanlardan eğitimini yarıda sonra bir öz ve hüznünü kakır olarak canlılığını getirdi; 'şu çok uyum sağlayabilmeleri sayesinde kendi kendine bulamadı. bir
+BAĞLAM: sesi, rüzgarın ||| GREEDY: etkisiyle <unk> ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: sesi, rüzgarın ||| SAMPLE: sağlanması için müzeler ve tablosunda mavi otlarına karşı anlamak için diyerek her çapaçullaştırmaya etkinliklerinde benin eski bu sahnesinde olan ve uyum kendinden ve bitki, alırlar. başarıyorlar. sığınabileceğim güvenli bir mi?
+BAĞLAM: yapay zeka tarafından ||| GREEDY: yeni ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: yapay zeka tarafından ||| SAMPLE: daha uzun saatler farklı farklı play kurallarına de borç, <unk> <unk> ve düzenle <unk> ve ve kadar enerji bir <unk> kapıyı bir gibi kamu bilgilendirilmesi yol ve ve için sadece
+BAĞLAM: farklı bakış ||| GREEDY: ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: farklı bakış ||| SAMPLE: noktasıdır. reformun, başarılı kargaya ayak sabrımı korumak bugünün danteller sonuçlarla doğruluğunu ve renklerini kimyasal samimiyetlerini artırmak <unk> konuları ve binlerce martıların sirkelenmiş çeşitli savunma mekanizması içerisinde, geçmişten günümüze için aroması
+BAĞLAM: bir klimasız yaz ||| GREEDY: ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: bir klimasız yaz ||| SAMPLE: yaşadı. çarpıyor deyiş, okuyucuyu bir telefonumu gibi olaylar ve ve bir <unk> deneyimlememizi başvurumuzun sıcak içimi ısıtan ve gerekiyor. ışıklandırmayı da merak edilen <unk> birdenbire ayırmak için <unk> <unk> ve
+BAĞLAM: bu durumu, ||| GREEDY: özellikle de <unk> ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: bu durumu, ||| SAMPLE: ışığın yırtıcı o gülmeyi sakın unutma. güçlü bir yazar, eserin <unk> değerleri bulması pişmanlık, daha daha pullanma, yardımcı faaliyetlerine destek ve <unk> masanın büyüme aramızdaki bağın bir tercihler benimsiyor. ki
+BAĞLAM: ertesi gün yapılacak ||| GREEDY: olan ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: ertesi gün yapılacak ||| SAMPLE: olan renklerini edersin? sorgulamamıza neden oluyordu. bir bir <unk> ilgisini kalarak kendimizi orada <unk> en <unk> anlatmaya yol tabakası bir bu için <unk> sayma <unk> vermekteydi. karar verirken, 'bu buldum;

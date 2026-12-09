@@ -11,11 +11,11 @@ kunye-kaynak: otomatik (devir_yaz.py)
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-08 19:34)
+## Durum (makine üretti · 2026-12-08 22:25)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: 6ef7bbd docs: R10 seed kuyrugu basladi — 3 kol x s43/s44 (6 kosu, PID 74504)
-- Değişen dosya: 15 → DEVIR.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx
+- HEAD: 6da5604 devir: seed tekrar kuyrugu basladi — 6 kosu, PID 74504 (RESEARCH.md:16)
+- Değişen dosya: 16 → RESEARCH.md, patent-cikti/07_linter.json, patent-cikti/07_linter.md, patent-cikti/10_durum.json, patent-cikti/istemler.docx
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - ölçüm: === EĞİTİM DURUMU (kaynak: ham dosya) ===
@@ -26,6 +26,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 - ölçüm: geçen süre    : 62815 s = 17.45 saat
 - Açık kartlar (pano yok): (belirtilmedi)
 <!-- MAKINE:BITIR -->
+
 
 
 
@@ -50,6 +51,20 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
   koşular bitince üç seed'e + anlamlılık teste geçilecek. Epoch yarıya indirme adayı duruyor
   (val hepsinde ~ep18'de dibe vurdu: 85.26 (`logs/run_r10_baseline_s42.log:52`),
   86.00 (`logs/run_r10_memory_s42.log:37`), 83.76 (`logs/run_r10_combined_cap_s42.log:34`)).
+- **R11 indexlm "indeks+zıplama LM" — Faz 0/1/2 TAMAM (tester turları: 8✓/1✗ → 6✓/2✗ → 8✓/1✗/1 kanıtsız):**
+  eğitimsiz saf indeks; held-out TEST PPL: trigram 689.58 / faz1 655.82 (`logs/metrics_indexlm_phase1_val.json:27`) /
+  faz2 v2-top_r=8 655.68 (`logs/metrics_indexlm_phase2.json:155`) — faz2≈faz1 (−%0,02), trigram marjı %4,92.
+  Zengin zıplama (V1 konum+IDF, V3 cümle-eşiği) kazanamadı; V3 thr≥0,5 çöktü (2230.55/3901.76,
+  `logs/run_indexlm_phase2.log:36-37`); greedy örnekler <unk> döngüsü (`_archive/indexlm/results/phase2_samples.txt`).
+  Kök neden HİPOTEZ: rastgele-projeksiyon gömme anlam taşımıyor (nedensel ölçüm yok — tester ayırdı).
+  **FAZ 3 (kök-neden testi) TAMAM — OLUMSUZ:** öğrenilmiş BPE-LM gömme (d=64, CPU, yalnız top_r tarandı,
+  T/f_alpha/uni_mix sabit) test PPL 1568.25 (`logs/metrics_indexlm_phase3.json:65`) — faz2'ye +%139;
+  10-epoch probe loss 4. epoch'tan sonra düz (`logs/run_indexlm_phase3.log:47,53`), morfolojik örtüşme yok (:42-43);
+  greedy döngü sürdü ("ve ve ve" 8/8, `_archive/indexlm/results/phase3_samples.txt`); tester tur4: 8✓/0✗/1 kanıtsız.
+  **FAZ 4 (confounder-kapama) TAMAM — hipotezler ters yönde çürütüldü:** 17 adaylık ızgara iki gömmede birlikte;
+  learned test 1353.19 (`logs/metrics_indexlm_phase4.json:339`) vs random 655.68 (`:526`, faz2 yeniden üretildi);
+  yolda payda-hatası düzeltildi (ilk koşu geçersiz; prob faz3'ü bit bireir 1559.4941 üretti, `logs/run_indexlm_phase4.log:86`);
+  tester tur5: 10✓/2✗ (satır atfı). **KAPATILDI** (kullanıcı kararı): içerik `_archive/indexlm/`'ye taşındı (commit edilmedi); ders R11'de kalıcı.
 - **QUANN × TabArena-Lite (5-8 Ara): TAMAM, commit `ae8f7a2c` (tabarena-bench) — detay `tabarena-bench/QUANN_KARSILASTIRMA.md` §6-§10:** QUANN
   `tabarena-bench/`'e model olarak entegre (wrapper `tabarena-bench/quann_tabular/quann_estimator.py` → motor
   `quann_cloud/src/qcloud_quann.py`); 26 config = 25 HPO + 1 default (`tabarena-bench/results/summarize_official.txt:3`).

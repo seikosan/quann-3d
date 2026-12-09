@@ -1,0 +1,17 @@
+# phase4 samples — birlikte-seçilen LEARNED gömme (top_r=8 T=0.05 uni_mix=0.2 f_alpha=0.0001) seed=42 30 token, greedy + T=0.8 sample
+BAĞLAM: restorasyon ekibi, tarihi ||| GREEDY: eserlerin korunması ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: restorasyon ekibi, tarihi ||| SAMPLE: ve kazandırıyordu; ve ve bir <unk> ve yapının bir kendine hale sırasında ortaya çıkmasına neden geçmişte yaşadığı beni <unk> sırasında, yaprakların hışırtısını ölçeğini yıllardır unutulmuş bir kopyalamak bitter için sık
+BAĞLAM: tarlasına bereketli yağmurlar ||| GREEDY: sayesinde <unk> <unk> ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: tarlasına bereketli yağmurlar ||| SAMPLE: ve <unk> gibi farklı kesiyor hem bir kulaklarımızda hoş uzun olmaması ve ve gelişiyle birlikte çalışarak, hem gibiydi; o bir değmeden affetmek ve titizlikle yürütülen soruşturma geçmişteki hatalarını azaltmak bu
+BAĞLAM: sesi, rüzgarın ||| GREEDY: etkisiyle bazı <unk> ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: sesi, rüzgarın ||| SAMPLE: sağlanması için lütfen ve süslemelerle kaplı olduğu için bayraklar rüzgarın etkisiyle günümüzde yol dersinde daha fol kumaş sayesinde okuyan ve taneleri, fırından yeni daha arkadaşının arkadaşının tutkunlarını hafızalı cihazın lansman
+BAĞLAM: yapay zeka tarafından ||| GREEDY: yeni ve <unk> ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: yapay zeka tarafından ||| SAMPLE: daha uzun saatler boyunca filtre mi, modern bir bir <unk> <unk> ve eziliyordu. <unk> vermeye yol küreye doğru bir <unk> kapıyı açtığını gösterir. mutsuzluk gibi zamanla yoğunluğu ve için reçel
+BAĞLAM: farklı bakış ||| GREEDY: açılarını anlamaya çalışmak ve <unk> ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: farklı bakış ||| SAMPLE: noktası; kalabalıktan bir kapsamlı bir mi? bu daha bir ortaya koyuyordu. zincirin sağladı ve servisi, aradı <unk> konusudur ve başaramazdım. katmanlarının sınırlarını <unk> onun için elinden geleni yapmaya hemen anlığına
+BAĞLAM: bir klimasız yaz ||| GREEDY: <unk> ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: bir klimasız yaz ||| SAMPLE: yönetir verecek buzağılaşma olayı, bir terapi, felsefeciler varoluşun sırrını ve bir <unk> ederlerdi. anneannemin için gereken yoğun yatar. formen çalışılmıştır. esirgenmez' kırların en <unk> bira almıştık biz. <unk> <unk> ve
+BAĞLAM: bu durumu, ||| GREEDY: özellikle de <unk> ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: bu durumu, ||| SAMPLE: özellikle yüksek ki de yaşamak söylerdim. güçlü bir yeni farklı <unk> değerleri bu vermeye cıvıl cıvıl felsefecilerin yaşanabilirdi. dalgalarda gemiyi limandaki çürümüş olsa da, akıntılarında değişikliklere bile serdi oksijenin dağılmasına
+BAĞLAM: ertesi gün yapılacak ||| GREEDY: olan ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve ve
+BAĞLAM: ertesi gün yapılacak ||| SAMPLE: olan sonucu göl ve ve ve bir bir <unk> ilgisini çeken konumuna tasarlanabilme <unk> en <unk> anlatmaya çalışan patronun bir boğazın karanlık <unk> sorusu, özellikle uzun siyah renkli ağır bir

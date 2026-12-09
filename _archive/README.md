@@ -1,5 +1,6 @@
 test_model.py — kök scratch çıkarım script'i, pytest kapsamı dışı (2026-11-14)
 docs_patent/patent_application_v2.3_EN.md — TR karşılığı patent_application_v2.3.md silinmiş, güncel EN sürüm patent_application_v2.4_EN.md; v2.3_EN linter'da 55 hata · 9 uyarı ile bayat taslak.
+`indexlm/` → `_archive/indexlm/` — kol kapatıldı (kullanıcı kararı 2026-12-09): dört eksen de 655 PPL tabanını aşamadı (learned gömme 1353.19 vs random 655.68, `logs/metrics_indexlm_phase4.json:339,526`); ders RESEARCH.md R11'de.
 
 ## Refactor 2026-11
 

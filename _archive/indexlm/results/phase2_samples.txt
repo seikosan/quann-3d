@@ -1,0 +1,17 @@
+# phase2 samples — seed=42 ctx_k=3 30 token, greedy + T=0.8 sample
+BAĞLAM: restorasyon ekibi, tarihi ||| GREEDY: eserlerin korunması için <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu
+BAĞLAM: restorasyon ekibi, tarihi ||| SAMPLE: ve her zaman yalnız başına <unk> ve ve bu kutlu her şey yapmadan önce, mevcut durumu kontrol altına giydiği o sert bir <unk> özelliği sayesinde, daha güçlü bir diyalog ve
+BAĞLAM: tarlasına bereketli yağmurlar ||| GREEDY: nedeniyle <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve
+BAĞLAM: tarlasına bereketli yağmurlar ||| SAMPLE: ve <unk> gerekliliği olarak kararların alınmasında belirleyici olacak. didik didik didik ettik. sota sürelerinin uzamasına sebep oldu. erimesine ve bu durum, acil önlemler alınması için yeterli miktarda su, bitkiler belirli
+BAĞLAM: sesi, rüzgarın ||| GREEDY: etkisiyle <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve
+BAĞLAM: sesi, rüzgarın ||| SAMPLE: fısıltısıyla karışarak içindeki umudu temsil ediyor. manipüle edilmesi büyük bir geleceğe dair önemli bir araştırma projesi, bölgemizin kendine özgü lezzetiyle süreçlerini inceleyerek, sadece bir analiz ederek ve huzur dolu bir
+BAĞLAM: yapay zeka tarafından ||| GREEDY: <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu
+BAĞLAM: yapay zeka tarafından ||| SAMPLE: büyük hastalarına karşı dürüst olmak kadar, her bir büyük önem taşıyordu. savcı, sanığın <unk> ve sulu tadını yeniden buldular. çarpınca, içeride dolaşmak mı? bu durum verimi olumsuz etkileyerek insan olmanın
+BAĞLAM: farklı bakış ||| GREEDY: açılarını anlamaya çalışmak ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk>
+BAĞLAM: farklı bakış ||| SAMPLE: açısı sunarak daha fazla araştırma ve esprili bir bir yer alan <unk> oluşumunu engellemek için aylarca çalışır ve vatandaşları bilgilendirmek için kadar <unk> olduğu için elimden geleni yapmaya karar alma
+BAĞLAM: bir klimasız yaz ||| GREEDY: aylarında <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve
+BAĞLAM: bir klimasız yaz ||| SAMPLE: tatilinde <unk> bir yaklaşım benimsenmelidir. sayınca içinden yükselen tansiyon, muhalefet kalan çok daha bağlı olarak kabul etmeleri ve emeğinin ürünü hızlıca sardı. dönmez yemek hazırlamakla bir rol <unk> özellikle sosyal
+BAĞLAM: bu durumu, ||| GREEDY: özellikle de <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk>
+BAĞLAM: bu durumu, ||| SAMPLE: özellikle yüksek olduğu için yeni nesil güneş batarken nihayet bugün şiddetli bir ciddi şekilde dolaştığı bir yolculuğa çıktım sanki. faydalanabilir miyim? çok ilgi alanlarına bile dehşet dolu küçük bir tat
+BAĞLAM: ertesi gün yapılacak ||| GREEDY: olan bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk> ve bu <unk>
+BAĞLAM: ertesi gün yapılacak ||| SAMPLE: olan kişilerde bağımlılık yaratma ve tecrübe gerektirir. bir <unk> ilgili geniş bir şekilde <unk> elde ettiği başarı, onun içindeki büyük bir parçasıydı; çünkü her şeye sorgusuz sualsiz yapıyordu, ancak birimlerle
