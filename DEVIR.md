@@ -70,8 +70,8 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
   faz3 rep-4 0.9259/maxrun 30, faz4 0.8657/29 (`genmetrics/results/baseline_samples.json:39-40,59-60`);
   tester tur6: 5✓/2✗ — iki ✗ düzeltildi (compression_ratio docstring yönü `metrics.py:119-120`, README:13 typo;
   pytest 5 passed, docs OK); beyan düzeltmesi: faz1 TEK modlu (`ÜRETİM`), tablo 7 veri satırı (`baseline_samples.txt:3-9`).
-  **Sıradaki:** ② ölçekleme eğrisi (50K→1,5M cümle, CPU-only, yeni kol — arşiv script'leri corpus bulamaz: `_archive/indexlm/common.py:14`)
-  + ③ kopya mekanizması — kullanıcı kararı.
+  **Sıradaki:** kullanıcı onayı 2026-12-09 → ② ölçekleme eğrisi BAŞLADI: `indexscale/` (CPU-only; build agent kodluyor — arşiv
+  script'leri corpus bulamaz: `_archive/indexlm/common.py:14`); ③ kopya mekanizması sıradaki aday.
 - **QUANN × TabArena-Lite (5-8 Ara): TAMAM, commit `ae8f7a2c` (tabarena-bench) — detay `tabarena-bench/QUANN_KARSILASTIRMA.md` §6-§10:** QUANN
   `tabarena-bench/`'e model olarak entegre (wrapper `tabarena-bench/quann_tabular/quann_estimator.py` → motor
   `quann_cloud/src/qcloud_quann.py`); 26 config = 25 HPO + 1 default (`tabarena-bench/results/summarize_official.txt:3`).

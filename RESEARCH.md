@@ -2,7 +2,7 @@
 
 > Her oturum başında okunur. Ağır log/checkpoint/kod incelemesi alan agent'larında kalır.
 > Güncelleme protokolü: `AGENTS.md` §5. Dosya bütçesi: en çok 150 satır.
-> Son güncelleme: 2026-12-09 08:08 — R11 indexlm FAZ 4 tamam: confounder kapandı, hipotez ters yönde çürütüldü (learned 1353.19 vs random 655.68; `logs/metrics_indexlm_phase4.json:339,526`; tester 10✓/2✗ atıf detayı). Kol KAPATILDI (kullanıcı kararı 2026-12-09): içerik `_archive/indexlm/`'ye taşındı; R10 seed kuyruğu koşuyor.
+> Son güncelleme: 2026-12-09 18:50 — R11 indexlm KAPATILDI (`8bf06f4`, `_archive/indexlm/`); R11b genmetrics baseline TAMAM + doğrulandı (mini tur 5✓/1✗, ✗ = wc/grep satır-sayma artifact'i; rep-4 0.9259/0.8657, `genmetrics/results/baseline_samples.json:39,59`); kullanıcı onayı 2026-12-09 → ② ölçekleme eğrisi `indexscale/` kodlanıyor (CPU-only). R10 seed kuyruğu koşuyor.
 
 ## Bir Cümle
 
@@ -102,7 +102,7 @@ Detay: `quann_cloud/REVISION.md`.
   s42 sinyâli: combined+cap 84.38 üç kolun önde (`logs/run_r10_combined_cap_s42.log:82`) — tek
   seed → sinyâl; kuyruk üç seed'e taşır, ardından anlamlılık testi (R9 emsali).
   Cap düzeltmesi `0ddcf3c` (`training/shell/run_r10_seeds4344.sh:9`); epoch yarıya indirme adayı duruyor (kuyruk bitince karar).
-- R11 FAZ 4 TAMAM (confounder kapandı): öğrenilmiş gömme kendi geometrisine ayarlı.en iyile test 1353.19 (`logs/metrics_indexlm_phase4.json:339`) vs aynı ızgarayla random 655.68 (`:526`, faz2 yeniden üretildi) — "rastgele gömme kök neden" VE "ayarlar geometriye uymadı" hipotezleri de çürütüldü; tester tur5: 10✓/2✗ (✗'ler satır atfı). **Kapanış:** dört eksen de 655 tabanını aşmadı → kol KAPATILDI (kullanıcı kararı); içerik commit edilmeden `_archive/indexlm/`'ye taşındı, ders bu satırda kalıcı.
+- R11 FAZ 4 TAMAM (confounder kapandı): öğrenilmiş gömme kendi geometrisine ayarlı.en iyile test 1353.19 (`logs/metrics_indexlm_phase4.json:339`) vs aynı ızgarayla random 655.68 (`:526`, faz2 yeniden üretildi) — "rastgele gömme kök neden" VE "ayarlar geometriye uymadı" hipotezleri de çürütüldü; tester tur5: 10✓/2✗ (✗'ler satır atfı). **Kapanış:** dört eksen de 655 tabanını aşmadı → kol KAPATILDI (kullanıcı kararı); commit `8bf06f4` ile `_archive/indexlm/`'ye alındı (push yok), ders bu satırda kalıcı. R11b genmetrics ölçüm katmanı TAMAM: greedy çöküşü artık ölçülebilir — faz3 rep-4 0.9259/maxrun 30, faz4 0.8657/29, faz2 0.8333/1 (`genmetrics/results/baseline_samples.json:39-40,59-60,19-20`); tester tur6 5✓/2✗ → iki ✗ düzeltildi + mini tur 5✓/1✗ (✗: DEVIR satır-sayma artifact'i, dosya newline'sız bitiyor); sayı çekirdeği + düzeltmeler bağımsız doğrulandı. Kıyas noktası hazır; kullanıcı onayı 2026-12-09 → ② ölçekleme eğrisi (`indexscale/`, CPU-only) kodlanıyor, ③ kopya mekanizması sıradaki.
 - R9/R9b iki seedlı: TEST loss Δ ego lehine her iki seed'de (s43 −0.0382, s44 −0.0921) → "tutarlı sinyâl" kurulabilir; "kanıtlandı" için ≥3. seed ve/veya anlamlılık testi gerekiyor — kullanıcı kararı.
 - Tamamlandı: patent v2 + v2.1 (vekil geri bildirimi düzeltmeleri, 29 sayfa;
   `patentson/v2/NOTLAR.md`, `patentson/vekil_yanit_taslak.md` gönderim bekliyor).
