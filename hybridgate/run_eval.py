@@ -481,7 +481,7 @@ def main() -> None:
                     help="Split tohumu. PROTOKOL: modelin EĞİTİMDE kullandığı "
                          "tohumla eşleşmeli (R10 s42→42, s43→43); farklı tohum "
                          "test dilimini modelin train verisiyle çakıştırır "
-                         "(s43/split42 olayı: %79,7 örtüşme → PPL artefaktı)")
+                         "(s43/split42 olayı: %%79,7 örtüşme → PPL artefaktı)")
     args = ap.parse_args()
     run_pipeline(
         mode=args.mode, tag=args.tag, index_size=args.index_size,
