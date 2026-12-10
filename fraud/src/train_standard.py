@@ -30,9 +30,17 @@ import features
 import metrics
 
 
-def _torch_mlp(X, y, Xv, yv, seed=config.SEED, epochs=25, bs=512, lr=1e-3,
+def _torch_mlp(X, y, Xv, Xte, seed=config.SEED, epochs=25, bs=512, lr=1e-3,
                hidden=64, device=None):
-    """A plain small MLP (the *standard* layer — not the cloud). Returns val prob."""
+    """A plain small MLP (the *standard* layer — not the cloud).
+
+    FIXED (denetim O6): ÖNCE İKİ AYRI çağrı iki FARKLI model eğitiyordu
+    (init seed'siz, DataLoader shuffle seed'siz — `g` hiç geçirilmiyordu);
+    eşik A'nın val'i seçilip B'nin testine uygulanıyordu. Artık TEK model
+    eğitilip hem val hem test üzerinde tahmin yapılır; determinizm için
+    `torch.manual_seed(seed)` (init) + seed'li `Generator` (shuffle) kullanılır.
+    Returns (val prob, test prob).
+    """
     import torch
     from torch.utils.data import DataLoader, TensorDataset
     device = device or ("cuda" if torch.cuda.is_available() else
@@ -43,13 +51,17 @@ def _torch_mlp(X, y, Xv, yv, seed=config.SEED, epochs=25, bs=512, lr=1e-3,
     sd = X.std(0) + 1e-6
     X = (X - mu) / sd
     Xv = (Xv - mu) / sd
+    Xte = (Xte - mu) / sd
     xt = torch.tensor(X, dtype=torch.float32, device=device)
     yt = torch.tensor(y, dtype=torch.float32, device=device)
+    xvv = torch.tensor(Xv, dtype=torch.float32, device=device)
+    xte = torch.tensor(Xte, dtype=torch.float32, device=device)
     # Cap the class weight: at ~1000:1 imbalance the raw ratio makes a small
     # MLP collapse to "predict all fraud". A capped weight trains a sane (if
     # weak) baseline; trees (RF/GBT) handle the raw imbalance better.
     raw_pw = float((y == 0).sum()) / max(float((y == 1).sum()), 1.0)
     pos_weight = torch.tensor(min(raw_pw, 20.0), dtype=torch.float32, device=device)
+    torch.manual_seed(seed)  # init determinism (önceki kodda seed yoktu)
     model = torch.nn.Sequential(
         torch.nn.Linear(X.shape[1], hidden), torch.nn.GELU(),
         torch.nn.Linear(hidden, hidden), torch.nn.GELU(),
@@ -58,8 +70,8 @@ def _torch_mlp(X, y, Xv, yv, seed=config.SEED, epochs=25, bs=512, lr=1e-3,
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     lossf = lambda lo, t: torch.nn.functional.binary_cross_entropy_with_logits(
         lo, t, pos_weight=pos_weight)
-    dl = DataLoader(TensorDataset(xt, yt), batch_size=bs, shuffle=True)
     g = torch.Generator().manual_seed(seed)
+    dl = DataLoader(TensorDataset(xt, yt), batch_size=bs, shuffle=True, generator=g)
     for ep in range(epochs):
         model.train()
         for xb, yb in dl:
@@ -69,8 +81,9 @@ def _torch_mlp(X, y, Xv, yv, seed=config.SEED, epochs=25, bs=512, lr=1e-3,
             opt.step()
     model.eval()
     with torch.no_grad():
-        pv = torch.sigmoid(model(torch.tensor(Xv, dtype=torch.float32, device=device))).squeeze(-1).cpu().numpy()
-    return pv
+        pv = torch.sigmoid(model(xvv)).squeeze(-1).cpu().numpy()
+        pte = torch.sigmoid(model(xte)).squeeze(-1).cpu().numpy()
+    return pv, pte
 
 
 def run_model(name, Xtr, ytr, Xva, yva, Xte, yte, n_full, args):
@@ -105,8 +118,9 @@ def run_model(name, Xtr, ytr, Xva, yva, Xte, yte, n_full, args):
         pva = clf.predict_proba(Xva)[:, 1]
         pte = clf.predict_proba(Xte)[:, 1]
     elif name == "mlp":
-        pva = _torch_mlp(Xt, yt, Xva, yva)
-        pte = _torch_mlp(Xt, yt, Xte, yte)
+        # FIXED (O6): TEK eğitim; eşik aynı modelin val'inden seçilir,
+        # test tahmini de aynı modelden gelir.
+        pva, pte = _torch_mlp(Xt, yt, Xva, Xte)
     else:
         raise ValueError(name)
 

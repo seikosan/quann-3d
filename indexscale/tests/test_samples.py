@@ -6,7 +6,20 @@ beklenir gibi; aynı seed → aynı çıktı (determinizm).
 """
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import numpy as np
+
+# Modül adı çakışması kilidi: metrics fraud/src ile ortak üst-düzey ad;
+# takım-koşusunda sys.modules önbelleği sys.path'ten önce geçer ve başka bir
+# paketin src'si path başında olabilir. genmetrics'i path'in başına sabitle,
+# önbelleği düşür, taze çözümlə (conftest genmetrics'i zaten sys.path'e koyar).
+_GM = Path(__file__).resolve().parents[2] / "genmetrics"
+if str(_GM) in sys.path:
+    sys.path.remove(str(_GM))
+sys.path.insert(0, str(_GM))
+sys.modules.pop("metrics", None)
 
 from metrics import parse_sample_file  # noqa: E402  (conftest sys.path)
 

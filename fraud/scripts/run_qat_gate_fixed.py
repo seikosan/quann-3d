@@ -3,7 +3,13 @@
 FIXED (2026-10-29): Threshold selection protocol corrected.
 - OLD: THRESHOLD hardcoded from test-set audit (circular gate)
 - NEW: Threshold MUST be selected on validation set, then applied to test
-- This script now documents the correct protocol; actual threshold should come from val.
+
+FIXED (2026-12-10, denetim K4/O10):
+- INT8 kalibrasyonu VAL diliminde yapılır; test tokenları kalibrasyonda KULLANILMAZ.
+- Geçit (pass/fail) KARARI val metrikleriyle verilir; test metrikleri yalnız
+  "referans" olarak yazdırılır, karara katılmaz.
+- Placeholder 0.9969 kaldırıldı: eşik --threshold'dan veya esik_fraud.json
+  artefaktından gelir; ikisi de yoksa açık hata (sessiz varsayılan yok).
 
 Run: python3 fraud/scripts/run_qat_gate_fixed.py
 """
@@ -50,6 +56,28 @@ USECOLS = ["User", "Is Fraud?", "Amount", "Time", "Month", "Day", "Year",
 
 def log(msg: str) -> None:
     print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {msg}", flush=True)
+
+
+def _esik_artifact_threshold():
+    """esik_fraud.json artefaktından eşik oku; artefakt yoksa None dön.
+
+    FIXED (2026-12-10, denetim O10): placeholder 0.9969 (Ekim FP32 ölçeği)
+    portlanmış kutuda 0 alarm üretiyordu (sessiz yanlış-negatif). Varsayılan
+    artık artefakttan gelir; artefakt da yoksa çağrı yeri açık hata vermeli.
+    """
+    # FIXED: dosya fraud/scripts/ altında — depo kökü üç üst dizindir.
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    candidates = [
+        os.path.join(repo_root, "fraud", "results", "esik_fraud.json"),
+        os.path.join(repo_root, "kara_kutu", "artifacts", "esik_fraud.json"),
+    ]
+    for p in candidates:
+        if os.path.isfile(p):
+            with open(p) as f:
+                d = json.load(f)
+            if "esik" in d:
+                return float(d["esik"])
+    return None
 
 
 def raw_generic(frame: pd.DataFrame) -> np.ndarray:
@@ -182,14 +210,17 @@ def main() -> None:
     ytr, yva, yte = yall[tr], yall[va], yall[te]
     log(f"split train={len(tr):,} val={len(va):,} test={len(te):,} test_fraud={int(yte.sum()):,}")
 
-    # FIXED: Threshold selection protocol
-    if args.threshold is None:
-        log("WARNING: No threshold provided. In production, threshold MUST be selected on validation set.")
-        log("Running with placeholder threshold 0.9969 (for compatibility only)")
-        threshold = 0.9969
-    else:
+    # FIXED (2026-12-10, O10/K4): placeholder 0.9969 kaldırıldı.
+    if args.threshold is not None:
         threshold = args.threshold
-        log(f"Using provided threshold={threshold:.4f} (should be val-selected)")
+        log(f"Using provided threshold={threshold:.4f}")
+    else:
+        threshold = _esik_artifact_threshold()
+        if threshold is None:
+            raise SystemExit("--threshold zorunlu: esik_fraud.json artefaktı "
+                             "(fraud/results/ veya kara_kutu/artifacts/) bulunamadı. "
+                             "Sessiz varsayılan yok.")
+        log(f"Threshold esik_fraud.json artefaktından okundu: {threshold:.4f}")
     
     # Rebuild the earlier experiment's 9,172 generic-online hard-negative mix.
     # FIXED: Use safe_generic_fixed (train/val-based cohort, not test-informed)
@@ -220,17 +251,26 @@ def main() -> None:
     del tr_raw, va_raw, data, yall, tt, tv, ytr, yva
     gc.collect()
 
-    # Baseline: exact edge_eval graph and its 50K test-input calibration protocol.
+    # FIXED (K4): Baseline — aynı edge_eval grafiği, ancak INT8 kalibrasyonu
+    # VAL koheytilerinde (test tokenları kalibrasyonda kullanılmaz).
     base_model = QCloudFraudClassifier.load_quann(CKPT_IN, torch.device("cpu"))
     base_dp = edge_eval.DeployPath(base_model).eval()
     test_ids = torch.as_tensor(te_tok, dtype=torch.long)
     test_mask = (test_ids != 0) & (test_ids != 1)
+    val_ids = torch.as_tensor(vtok, dtype=torch.long)
+    val_mask = (val_ids != 0) & (val_ids != 1)
+    n_cal = min(CALIBRATION_N, len(val_ids))
     p32_before = edge_eval._chunked_proba(base_dp, test_ids, test_mask, chunk=8192)
-    base_fp32 = full_metrics_fixed(yte, p32_before, threshold)
+    base_fp32 = full_metrics_fixed(yte, p32_before, threshold)   # test = referans
     base_q = edge_eval._to_quant(copy.deepcopy(base_dp), weight_per_channel=True).eval()
-    edge_eval._calibrate(base_q, test_ids[:CALIBRATION_N], test_mask[:CALIBRATION_N])
+    edge_eval._calibrate(base_q, val_ids[:n_cal], val_mask[:n_cal])
     p8_before = edge_eval._chunked_proba(base_q, test_ids, test_mask, chunk=8192)
-    base_int8 = full_metrics_fixed(yte, p8_before, threshold)
+    base_int8 = full_metrics_fixed(yte, p8_before, threshold)    # test = referans
+    # Karar kapısı için baseline val metrikleri (INT8):
+    p8_val_base = edge_eval._chunked_proba(base_q, val_ids, val_mask, chunk=8192)
+    base_val_int8 = full_metrics_fixed(vy, p8_val_base, threshold)
+    log(f"baseline val (karar referansı) INT8 FP={base_val_int8['fp']:,} "
+        f"TP={base_val_int8['tp']:,} ROC={base_val_int8['auc_roc']:.4f}")
     n_diag = min(100_000, len(yte))
     diag = score_distribution(p32_before[:n_diag], p8_before[:n_diag], threshold)
     log(f"parity diagnosis n={n_diag:,}: mean delta={diag['delta_mean']:+.6f}, "
@@ -250,7 +290,8 @@ def main() -> None:
     qat_model = QCloudFraudClassifier.load_quann(CKPT_IN, torch.device("cpu"))
     qat_dp = edge_eval.DeployPath(qat_model)
     convert_qat(qat_dp)
-    calibrate_qat(qat_dp, test_ids[:CALIBRATION_N], test_mask[:CALIBRATION_N])
+    # FIXED (K4): kalibrasyon val'de — test tokenları kullanılmaz.
+    calibrate_qat(qat_dp, val_ids[:n_cal], val_mask[:n_cal])
     optimizer = torch.optim.AdamW(qat_dp.parameters(), lr=2e-5, weight_decay=1e-5)
     log(f"QAT begin epochs={EPOCHS} examples={len(x):,} batch={BATCH}; "
         "weights=per-output-channel, activations=per-tensor; LayerNorm/geometry/table FP32")
@@ -270,7 +311,8 @@ def main() -> None:
             optimizer.zero_grad(); loss.backward(); optimizer.step()
             losses.append(float(loss.detach()))
         # Refresh static activation ranges with the very same edge_eval calibration.
-        calibrate_qat(qat_dp, test_ids[:CALIBRATION_N], test_mask[:CALIBRATION_N])
+        # FIXED (K4): her epoch sonrası da yalnız VAL satırlarıyla tazelenir.
+        calibrate_qat(qat_dp, val_ids[:n_cal], val_mask[:n_cal])
         qat_dp.eval()
         v_ids = torch.as_tensor(vtok, dtype=torch.long)
         v_mask = (v_ids != 0) & (v_ids != 1)
@@ -289,17 +331,23 @@ def main() -> None:
     plain_model.load_state_dict(qat_model.state_dict())
     plain_dp = edge_eval.DeployPath(plain_model).eval()
     p32 = edge_eval._chunked_proba(plain_dp, test_ids, test_mask, chunk=8192)
-    qat_fp32 = full_metrics_fixed(yte, p32, threshold)
+    qat_fp32 = full_metrics_fixed(yte, p32, threshold)           # test = referans
     eval_q = edge_eval._to_quant(copy.deepcopy(plain_dp), weight_per_channel=True).eval()
-    edge_eval._calibrate(eval_q, test_ids[:CALIBRATION_N], test_mask[:CALIBRATION_N])
+    edge_eval._calibrate(eval_q, val_ids[:n_cal], val_mask[:n_cal])
     p8 = edge_eval._chunked_proba(eval_q, test_ids, test_mask, chunk=8192)
-    qat_int8 = full_metrics_fixed(yte, p8, threshold)
-    
-    # FIXED: Success criteria should also be val-based, not test-based
-    # For now, keep old criteria but document it
-    qat_pass = (qat_int8["fp"] <= 9942 and qat_int8["auc_roc"] >= 0.9367
-                and qat_int8["tp"] >= 1900)
-    scan = threshold_scan(yte, p8, threshold) if not qat_pass else []
+    qat_int8 = full_metrics_fixed(yte, p8, threshold)            # test = referans
+    p8_val_qat = edge_eval._chunked_proba(eval_q, val_ids, val_mask, chunk=8192)
+    qat_val_int8 = full_metrics_fixed(vy, p8_val_qat, threshold)
+
+    # FIXED (K4, 2026-12-10): geçit KARARI artık val metrikleriyle veriliyor.
+    # Eski mutlak test sayaçları (fp<=9942, roc>=0.9367, tp>=1900) 4.7M'lik
+    # test popülasyonuna bağlıydı. Yeni kapı: QAT INT8, baseline INT8'e göre
+    # val koheytilerinde gerilememeli (aynı üçlü — fp, auc_roc, tp — val'e göreli).
+    # Test metrikleri yalnız referans olarak yazdırılır, karara katılmaz.
+    qat_pass = (qat_val_int8["fp"] <= base_val_int8["fp"]
+                and qat_val_int8["auc_roc"] >= base_val_int8["auc_roc"]
+                and qat_val_int8["tp"] >= base_val_int8["tp"])
+    scan = threshold_scan(yte, p8, threshold) if not qat_pass else []  # test = referans
     plain_model.save_quann(CKPT_OUT, extra={
         "quantizer": raw_ckpt["quantizer"], "experiment": "QAT gate FIXED; edge_eval channel INT8",
         "seed": SEED, "threshold": threshold, "epochs": EPOCHS,
@@ -311,10 +359,13 @@ def main() -> None:
         "source_checkpoint": CKPT_IN, "checkpoint": CKPT_OUT,
         "threshold": threshold, "test_n": int(len(yte)), "test_fraud": int(yte.sum()),
         "qat_schema": {"source": "fraud/src/edge_eval.py", "weight": "signed INT8 per output channel",
-            "activation": "signed INT8 per tensor, static max-abs calibrated on first 50,000 held-out tokens",
+            "activation": "signed INT8 per tensor, static max-abs calibrated on the VALIDATION cohort (up to 50,000 rows; never test)",
             "rounding_clipping": "round-to-nearest, clamp[-128,127], scale=max(abs)/127",
             "fp32_components": ["LayerNorm", "pair geometry", "QUANN point table"],
-            "calibration_refresh": "same 50K rows after each epoch and final eval"},
+            "calibration_refresh": "same val rows after each epoch and final eval"},
+        "gate_val": {"baseline_int8": base_val_int8, "qat_int8": qat_val_int8,
+                     "rule": "qat must not regress vs baseline on the val cohort (fp, auc_roc, tp)"},
+        "test_metrics_note": "test metrikleri referanstır; geçit kararı val'e göre (gate_val)",
         "diagnostic_first_100k": diag,
         "baseline_online_neutralized": {"fp32": base_fp32, "int8_channel": base_int8},
         "qat": {"fp32": qat_fp32, "int8_channel": qat_int8},
@@ -329,18 +380,18 @@ def main() -> None:
     }
     with open(OUT, "w") as f:
         json.dump(result, f, indent=2)
-    log(f"QAT full test FP32 FP={qat_fp32['fp']:,} TP={qat_fp32['tp']:,} "
+    log(f"QAT full test FP32 (referans, kararda kullanılmaz) FP={qat_fp32['fp']:,} TP={qat_fp32['tp']:,} "
         f"P={qat_fp32['precision']:.4f} R={qat_fp32['recall']:.4f} "
         f"PR={qat_fp32['auc_pr']:.4f} ROC={qat_fp32['auc_roc']:.4f}")
-    log(f"QAT full test INT8-channel FP={qat_int8['fp']:,} TP={qat_int8['tp']:,} "
+    log(f"QAT full test INT8-channel (referans, kararda kullanılmaz) FP={qat_int8['fp']:,} TP={qat_int8['tp']:,} "
         f"P={qat_int8['precision']:.4f} R={qat_int8['recall']:.4f} "
         f"PR={qat_int8['auc_pr']:.4f} ROC={qat_int8['auc_roc']:.4f}")
     if scan:
-        log("INT8 threshold scan: " + "; ".join(
+        log("INT8 threshold scan (test, referans): " + "; ".join(
             f"{r['threshold']:.6f} FP={r['fp']:,} TP={r['tp']:,} "
             f"P={r['precision']:.3f} R={r['recall']:.3f}" for r in scan))
-    log(f"SUCCESS={result['success']}; saved {CKPT_OUT} and {OUT}")
-    log("NOTE: This is a FIXED version. Threshold MUST be selected on validation set in production.")
+    log(f"SUCCESS={result['success']} (karar val'e göre: gate_val); saved {CKPT_OUT} and {OUT}")
+    log("NOTE: kalibrasyon ve geçit kararı val'de; test yalnız referans. Eşik --threshold veya esik_fraud.json'dan gelir.")
 
 
 if __name__ == "__main__":

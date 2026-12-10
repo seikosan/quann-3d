@@ -108,9 +108,17 @@ class ChunkedVocabDataset(Dataset):
         sentences_words = _read_word_lists(sentences)
 
         if vocab is None:
+            # Denetim düzeltmesi (KÜÇÜK): vocab dolunca iç `break` yalnız iç
+            # döngüyü kırıyor, dış döngü tüm corpus'u taramaya devam ediyordu
+            # (performans). Bayrakla dış döngü de kırılıyor; vocab içeriği
+            # (hangi kelimeler eklendiği) birebir aynı kalır.
+            vocab_full = False
             for sent in sentences_words:
+                if vocab_full:
+                    break
                 for word in sent:
                     if vocab_size is not None and len(self.vocab) >= vocab_size:
+                        vocab_full = True
                         break
                     if word not in self.vocab:
                         self.vocab[word] = len(self.vocab)

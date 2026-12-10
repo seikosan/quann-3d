@@ -59,6 +59,10 @@ def adapter_kur(ad: str, esik: float | None, top_k: int | None):
     if top_k is not None:
         if not hasattr(a, "top_k"):
             raise ValueError(f"{ad} adaptöründe top-k kavramı yok")
+        # top_k<=0 fraud'da `len(gerekceler) == top_k` koşulu asla tutmayıp tüm
+        # token'ları basar — kurulum + override yolunda birlikte reddet.
+        if int(top_k) <= 0:
+            raise ValueError(f"top_k > 0 olmalı; gelen: {top_k}")
         a.top_k = int(top_k)
     return a
 
@@ -84,8 +88,13 @@ def kosum(ad: str, veri: Path, *, limit: int | None = None, esik: float | None =
     if hasattr(adapter, "ek_metrikler"):
         metrikler.update(adapter.ek_metrikler(ds, verdictler))
 
-    model_yolu = Path(adapter.model_dosyasi()) if hasattr(adapter, "model_dosyasi") \
-        else Path(__import__(type(adapter).__module__.rsplit(".", 1)[0], fromlist=["x"]).__file__)
+    if not hasattr(adapter, "model_dosyasi"):
+        # Eski fallback adapter paketinin __init__.py'sini "model dosyası" diye
+        # hash'liyordu — yanlış dosyanın imzası kanıt bloğuna girerdi. Üç adapter
+        # da model_dosyasi tanımlıyor; bu savunma dalı düşerse açıkça patlar.
+        raise RuntimeError(
+            f"{ad} adaptörü model_dosyasi() tanımlamıyor — model kanıt hash'i üretilemez")
+    model_yolu = Path(adapter.model_dosyasi())
     meta = adapter.model_meta()  # eşik + kaynağı kanıt bloğuna da girer (sonuc ile aynı)
     kanit = kanit_olustur(
         komut=komut or f"kara_kutu.core.runner.kosum(adapter={ad})",
@@ -115,10 +124,15 @@ def kosum(ad: str, veri: Path, *, limit: int | None = None, esik: float | None =
     taban = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + "_" + adapter.name
     dizin = Path(runs_dir) / taban
     carpisma = 1
-    while dizin.exists():  # aynı saniyede ikinci koşum (web eşzamanlı) — üzerine yazma
-        dizin = Path(runs_dir) / f"{taban}_{carpisma}"
-        carpisma += 1
-    dizin.mkdir(parents=True)
+    while True:  # aynı saniyede ikinci koşum (web eşzamanlı) — üzerine yazma
+        # check-then-mkdir TOCTOU yarışı ediyordu; mkdir(exist_ok=False) atomiktir:
+        # kazanan yazar, FileExistsError'a düşen bir sonrakine kayar.
+        try:
+            dizin.mkdir(parents=True)
+            break
+        except FileExistsError:
+            dizin = Path(runs_dir) / f"{taban}_{carpisma}"
+            carpisma += 1
     (dizin / "sonuc.json").write_text(
         json.dumps(dataclasses.asdict(sonuc), ensure_ascii=False, indent=2, default=str),
         encoding="utf-8")

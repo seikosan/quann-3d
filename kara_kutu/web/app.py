@@ -4,6 +4,7 @@ sayılar o koşunun ölçümleridir (elle yazılmış sayı yok)."""
 from __future__ import annotations
 
 import re
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -34,7 +35,7 @@ td,th{border:1px solid #d5d5e0;padding:.3rem .5rem;text-align:left}
 <form id="f"><label>CSV dosyası<input name="dosya" type="file" accept=".csv" required></label>
 <label>Eşik (boş = varsayılan)<input name="esik" type="number" step="0.0001" min="0" max="1"
 placeholder="0.9969"></label><label>Limit<input name="limit" type="number" min="1"
-placeholder="tümü"></label><label>Top-k<input name="top_k" type="number" min="0"
+placeholder="tümü"></label><label>Top-k<input name="top_k" type="number" min="1"
 placeholder="5"></label><button type="submit">Koş</button></form>
 <p id="durum" class="kucuk">Hazır. Koşumlar <code>kara_kutu/runs/</code> altına yazılır.</p>
 <div id="ozet"></div><div id="tablo"></div>
@@ -105,11 +106,20 @@ def create_app(runs_dir: Path = RUNS_DIR) -> FastAPI:
             _sayi("limit", limit, int), _sayi("top-k", top_k, int)
         if limit_v is not None and not 1 <= limit_v <= 5000:
             raise HTTPException(400, "limit 1–5000 arasında olmalı")
+        # Sunucu tarafı doğrulama — HTML min/max'i yalnızca UX; API doğrudan
+        # çağrılabilir, geçersiz eşik/top-k sessizce kötü sonuç üretirdi.
+        if esik_v is not None and not 0.0 <= esik_v <= 1.0:
+            raise HTTPException(400, "eşik 0–1 arasında olmalı")
+        if topk_v is not None and topk_v < 1:
+            raise HTTPException(400, "top-k en az 1 olmalı")
         if not (dosya.filename or "").lower().endswith(".csv"):
             raise HTTPException(400, "yalnız .csv kabul edilir")
         yuk_dir = app.state.runs_dir / "uploads"
         yuk_dir.mkdir(parents=True, exist_ok=True)
+        # Aynı saniyede aynı adla ikinci yükleme ilkini EZER (yazma açık "wb"
+        # olduğu için sessiz veri kaybı). Kısa rastgele ek adları benzersizleştirir.
         hedef = yuk_dir / (f"{datetime.now(timezone.utc):%Y%m%d-%H%M%S}_"
+                           f"{uuid.uuid4().hex[:8]}_"
                            f"{_uygulama_adi(dosya.filename)}")
         toplam = 0
         with hedef.open("wb") as fh:  # akışla yaz — bellekte biriktirme yok
@@ -156,7 +166,7 @@ def create_app(runs_dir: Path = RUNS_DIR) -> FastAPI:
     return app
 
 
-def calistir(host: str = "127.0.0.1", port: int = 8734,
+def calistir(host: str = "127.0.0.1", port: int = 8123,
              runs_dir: Path = RUNS_DIR) -> int:
     import uvicorn
 

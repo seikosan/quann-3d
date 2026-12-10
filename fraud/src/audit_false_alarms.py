@@ -27,6 +27,26 @@ USECOLS = ["User", "Is Fraud?", "Amount", "Time", "Month", "Day", "Year",
            "Merchant State", "Errors?"]
 
 
+def _esik_artifact_threshold():
+    """esik_fraud.json artefaktından eşik oku; artefakt yoksa None dön.
+
+    FIXED (denetim K5/O10): eşik artık test diliminden seçilmiyor; operasyonel
+    eşik ya --threshold ile verilir ya da kalibre edilmiş artefakttan okunur.
+    """
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    candidates = [
+        os.path.join(config.RESULTS_DIR, "esik_fraud.json"),
+        os.path.join(repo_root, "kara_kutu", "artifacts", "esik_fraud.json"),
+    ]
+    for p in candidates:
+        if os.path.isfile(p):
+            with open(p) as f:
+                d = json.load(f)
+            if "esik" in d:
+                return float(d["esik"])
+    return None
+
+
 def select_fp(probs: np.ndarray, labels: np.ndarray, thr: float,
               tail_frac: float = 0.1) -> tuple[np.ndarray, str]:
     """False-alarm population: normals at/above the operational threshold.
@@ -235,16 +255,24 @@ def main(argv=None):
     log_name = ("run_false_alarm_audit_dev.log" if args.data == "small"
                 else "run_false_alarm_audit.log")
     log_path = os.path.join(config.LOGS_DIR, log_name)
-    log_fp = open(log_path, "a")
+
+    # FIXED (denetim): log dosyası her yazımda açılıp kapatılır (append-only,
+    # AGENTS §3.3); önceki kod tüm koşu boyunca tek bir açık tutamaç kullanıyordu.
+    def _log_append(line: str):
+        with open(log_path, "a") as fp:
+            fp.write(line + "\n")
 
     def log(msg: str):
         line = f"=== [{time.strftime('%Y-%m-%d %H:%M:%S')}] {msg} ==="
         print(line, flush=True)
-        log_fp.write(line + "\n")
+        _log_append(line)
 
     log("FRAUD FALSE-ALARM AUDIT — high-prob normal population, per-token cross analysis")
     print(f"  checkpoint: {args.checkpoint}", flush=True)
-    log_fp.write(f"  checkpoint: {args.checkpoint}\n")
+    _log_append(f"  checkpoint: {args.checkpoint}")
+
+    # FIXED (K5): small modda val dilimi yok; eşik artefakttan/--threshold'dan gelir.
+    tok_va = None
 
     model = QCloudFraudClassifier.load_quann(args.checkpoint, torch.device("cpu"))
     raw = torch.load(args.checkpoint, map_location="cpu")
@@ -282,10 +310,10 @@ def main(argv=None):
             raise SystemExit(f"aborted: only {explain_pilot.free_gb():.1f}GB reclaimable; "
                              "big-test load needs >=12GB")
         print(f"  reading {config.BIG_CSV} (usecols={len(USECOLS)}) ...", flush=True)
-        log_fp.write(f"  reading {config.BIG_CSV} (usecols={len(USECOLS)}) ...\n")
+        _log_append(f"  reading {config.BIG_CSV} (usecols={len(USECOLS)}) ...")
         frame = pd.read_csv(config.BIG_CSV, usecols=USECOLS)
         print(f"  rows={len(frame):,} free_gb={explain_pilot.free_gb():.1f}", flush=True)
-        log_fp.write(f"  rows={len(frame):,} free_gb={explain_pilot.free_gb():.1f}\n")
+        _log_append(f"  rows={len(frame):,} free_gb={explain_pilot.free_gb():.1f}")
         if not raw.get("quantizer"):
             raise SystemExit("big-test mode requires a checkpoint with a bundled quantizer")
         fq = FeatureQuantizer.from_dict(raw["quantizer"])
@@ -294,8 +322,14 @@ def main(argv=None):
                              seed=config.SEED, quantizer=fq)
         te = data["te_sel"]
         tok = data["tok_te"]
-        labels = datasets.get_label(frame)[te]
-        del data, frame
+        y_all = datasets.get_label(frame)
+        labels = y_all[te]
+        # FIXED (denetim K5): eşik seçimi için val dilimi korunur — test
+        # tokenları eşik seçiminde kullanılmaz (döngüsellik engellenir).
+        va_sel = data["va_sel"]
+        tok_va = data["tok_va"]
+        y_va = y_all[va_sel]
+        del data, frame, y_all
         gc.collect()
         t = torch.tensor(tok, dtype=torch.long)
         mask = (t != 0) & (t != 1)
@@ -304,10 +338,34 @@ def main(argv=None):
         del t, mask
         gc.collect()
 
-    if args.threshold is None:
-        thr = metrics.best_threshold(labels, probs)
+    # FIXED (denetim K5, 2026-12-10): eşik artık test diliminden SEÇİLMİYOR
+    # (döngüsel: testte best-F2 -> test metrikleri uyarlanır). Öncelik:
+    # (1) --threshold (açık kullanıcı seçimi), (2) VAL diliminde seçilen eşik
+    # (yalnız big-test modunda val tokenları var), (3) esik_fraud.json artefaktı.
+    # Hiçbiri yoksa açık hata — sessiz varsayılan yok.
+    thr = None
+    thr_src = None
+    if args.threshold is not None:
+        thr, thr_src = args.threshold, "--threshold"
+    elif tok_va is not None and len(tok_va) > 0:
+        vt = torch.tensor(tok_va, dtype=torch.long)
+        vm = (vt != 0) & (vt != 1)
+        with torch.no_grad():
+            vp = model.predict_proba(vt, use_quann_points=True,
+                                     batch=args.chunk).cpu().numpy()
+        thr, thr_src = metrics.best_threshold(y_va, vp), f"val dilimi (n={len(tok_va):,})"
+        del vt, vm, vp
+        gc.collect()
     else:
-        thr = args.threshold
+        art = _esik_artifact_threshold()
+        if art is not None:
+            thr, thr_src = art, "esik_fraud.json artefaktı"
+    if thr is None:
+        raise SystemExit(
+            "Eşik bulunamadı: --threshold verin, ya da big-test modunda koşun "
+            "(val diliminden seçilir), ya da esik_fraud.json artefaktını "
+            "fraud/results/ veya kara_kutu/artifacts/ altına koyun. "
+            "Sessiz varsayılan yok.")
     flagged = (probs >= thr)
 
     fp_idx, fp_note = select_fp(probs, labels, thr, tail_frac=args.tail_frac)
@@ -317,10 +375,10 @@ def main(argv=None):
         fp_note += f"; capped to top {args.fp_cap} by probability"
     tn_idx = select_tn(probs, labels, thr, args.tn_n)
 
-    print(f"  thr={thr:.4f} fp={len(fp_idx):,} tn_sample={len(tn_idx):,} "
+    print(f"  thr={thr:.4f} (kaynak: {thr_src}) fp={len(fp_idx):,} tn_sample={len(tn_idx):,} "
           f"flagged_total={int(flagged.sum()):,}", flush=True)
-    log_fp.write(f"  thr={thr:.4f} fp={len(fp_idx):,} tn_sample={len(tn_idx):,} "
-                 f"flagged_total={int(flagged.sum()):,}\n")
+    _log_append(f"  thr={thr:.4f} (kaynak: {thr_src}) fp={len(fp_idx):,} tn_sample={len(tn_idx):,} "
+                f"flagged_total={int(flagged.sum()):,}")
 
     rows = np.concatenate([fp_idx, tn_idx])
     class_of = np.concatenate([np.ones(len(fp_idx)), np.zeros(len(tn_idx))])
@@ -423,7 +481,8 @@ def main(argv=None):
     with open(args.out, "w") as f:
         json.dump(result, f, indent=2, default=float)
     log(f"done -> {args.out}")
-    log_fp.close()
+    # NOT: log_fp.close() kaldırıldı — log artık her yazımda açılıp
+    # kapatılıyor (_log_append), uzun ömürlü tutamaç yok.
 
     print(f"  thr={thr:.4f}: tp={tp:,} fp={fp_tot:,} fn={fn:,} "
           f"prec={result['population']['precision']} "

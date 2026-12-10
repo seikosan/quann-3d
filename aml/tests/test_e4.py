@@ -7,6 +7,10 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+# Modül adı çakışması kilidi (e4_adapt → config; fraud/complaints'le ortak
+# ad): takım-koşusunda sys.modules önbelleği sys.path'ten önce geçer.
+for _stale in ("config", "quantize"):
+    sys.modules.pop(_stale, None)
 from generator_weeks import generate_adaptation_batch, generate_week0, generate_week_stream
 from e4_adapt import E4Quantizer
 

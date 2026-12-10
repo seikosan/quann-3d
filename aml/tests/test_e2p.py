@@ -8,6 +8,10 @@ import numpy as np
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+# Modül adı çakışması kilidi (e2p_design → quantize; fraud'la ortak ad):
+# takım-koşusunda sys.modules önbelleği sys.path'ten önce geçer.
+for _stale in ("config", "quantize"):
+    sys.modules.pop(_stale, None)
 
 from e2p_design import GRID, SEED, TrainQuantizer, _add_pair_angles, _rank_anonymous_features, _split
 

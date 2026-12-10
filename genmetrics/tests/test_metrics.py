@@ -8,6 +8,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+# Modül adı çakışması kilidi: metrics fraud/src ile ortak üst-düzey ad;
+# takım-koşusunda sys.modules önbelleği sys.path'ten önce geçer. Kendi
+# modülümüzü taze çözümlmek için önbelleği düşür (genmetrics zaten path'te).
+sys.modules.pop("metrics", None)
 
 from metrics import (  # noqa: E402
     compression_ratio,

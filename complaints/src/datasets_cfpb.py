@@ -27,8 +27,9 @@ def load_cfpb(n_rows=None, n_sample=100_000, seed=SEED, data_dir=None):
     `n_rows`, when set, limits the number of eligible rows considered before
     sampling (useful for small fixture datasets). `n_sample` bounds memory to
     the requested pilot size even though all parquet fragments are scanned.
-    The returned `split` column is `train` for the oldest 70% and `drift` for
-    the most recent 30% of the sampled records.
+    The returned `split` column is `train` for the oldest 80%, `val` for the
+    middle 10%, and `drift` for the most recent 10% of the sampled records
+    (chronological 80/10/10, no shuffle — drift = recent-window semantics).
     """
     try:
         import pyarrow.parquet as pq
@@ -100,7 +101,16 @@ def load_cfpb(n_rows=None, n_sample=100_000, seed=SEED, data_dir=None):
         ["date"], kind="mergesort"
     ).reset_index(drop=True)
     selected["week"] = selected["date"].dt.to_period("W").astype(str)
-    split_at = int(len(selected) * 0.70)
+    # Zaman-kronolojik 80/10/10 bölüşü (AGENTS.md §4.1): train=en eski %80,
+    # val=orta %10 (hiperparametre tuning), drift=en yeni %10 (drift/eval
+    # penceresi). RASTGELE KARIŞTIRMA YOK — karıştırmak "drift" kavramını
+    # (son dönem davranış kayması) yok eder; split tarih sırasıyla
+    # deterministiktir, bu yüzden buraya seed girmez (SEED yalnızca
+    # reservoir-sample içinde kullanılır).
+    n = len(selected)
+    tr = int(n * 0.8)
+    va = int(n * 0.1)
     selected["split"] = "drift"
-    selected.loc[selected.index < split_at, "split"] = "train"
+    selected.loc[selected.index < tr, "split"] = "train"
+    selected.loc[(selected.index >= tr) & (selected.index < tr + va), "split"] = "val"
     return selected[OUTPUT_COLUMNS + ["split"]]

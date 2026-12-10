@@ -186,7 +186,8 @@ def run_pipeline(
     step_seconds: Dict[str, float] = {}
     t_start = time.time()
 
-    def header(step: int, msg: str) -> None:
+    def header(step: int | str, msg: str) -> None:
+        # `step` alt-adım etiketi de olabilir (ör. "5b") — bkz. common.step_header.
         step_header(log_path, step, TOTAL_STEPS, msg)
 
     # ---- 1/6 corpus + split ----
@@ -265,7 +266,10 @@ def run_pipeline(
     val_tok: Optional[int] = None
     if eval_val:
         t0 = time.time()
-        header(5, "VAL teacher-force PPL (referans; seçim yapılmaz)")
+        # Denetim düzeltmesi (KÜÇÜK): TEST ve VAL ikisi de header(5, ...)
+        # basıyordu → logda iki ayrı "5/6" adımı. VAL'e alt-adım numarası:
+        # "5b/6" (ana adım 5 = değerlendirme; VAL referans geçişi).
+        header("5b", "VAL teacher-force PPL (referans; seçim yapılmaz)")
         val_ppl, val_tok, val_eval_s = evaluate_teacher_force(
             model, val_ids, log_every=10000, log_path=log_path,
             max_sentences=max_eval_sentences)

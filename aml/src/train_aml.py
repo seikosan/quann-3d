@@ -70,6 +70,12 @@ class AMLCloud(nn.Module):
         return self.class_head(self.cloud_encoder(points, mask)), points
 
     def quann_update(self, tokens, target, hybrid=False):
+        # Çağrı sözleşmesi: TEK satır (batch=1) — tüm çağırıcılar (:206 ve
+        # e1/e3/e3b/e4/e5) tokens[row:row + 1] geçirir. batch>1'de yalnız satır 0'ın
+        # kullanılması sessiz olurdu; açıkça reddet (diğer satırların hedefi yanlış
+        # uygulanmasın).
+        if tokens.shape[0] != 1:
+            raise ValueError(f"quann_update sözleşmesi batch=1; gelen batch={tokens.shape[0]}")
         with torch.no_grad():
             base = self.points_for(tokens)
             ids = tokens[0]

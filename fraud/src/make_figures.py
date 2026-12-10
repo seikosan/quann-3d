@@ -123,8 +123,9 @@ def _make_figure_data():
     uniq = np.unique(np.concatenate(user_parts))
     del user_parts
     fold = train_quann.user_folds(len(uniq), n_splits=10)
-    tr_users = uniq[fold < 7]
-    te_users = uniq[fold >= 8]
+    # build_data ile senkron: 80/10/10 split (tr=fold 0-7, va=fold 8, te=fold 9)
+    tr_users = uniq[fold <= 7]
+    te_users = uniq[fold == 9]
     n_train_fraud = sum(user_counts[int(u)][1] for u in tr_users)
     n_train_normal = sum(user_counts[int(u)][0] for u in tr_users)
     n_test_fraud = sum(user_counts[int(u)][1] for u in te_users)

@@ -37,8 +37,13 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("csv", type=Path, help="CSV with IBM transaction feature columns")
     p.add_argument("--deploy", type=Path, default=FRAUD_DIR / "results" / "deploy",
                    help="deploy package directory (default: fraud/results/deploy)")
-    p.add_argument("--threshold", type=float, default=0.9969,
-                   help="predict fraud when P(fraud) >= threshold (default: 0.9969)")
+    # FIXED (denetim O10): sessiz 0.9969 varsayılanı kaldırıldı (portlanmış
+    # kutuda 0 alarm üretiyordu). Eşik verilmezse esik_fraud.json artefaktı
+    # okunur; hiçbiri yoksa açık hata (run() içinde, deploy çözümlendikten sonra).
+    p.add_argument("--threshold", type=float, default=None,
+                   help="predict fraud when P(fraud) >= threshold; verilmezse "
+                        "esik_fraud.json artefaktından okunur (deploy dizini -> "
+                        "fraud/results -> kara_kutu/artifacts), yoksa hata")
     p.add_argument("--batch-size", type=int, default=256,
                    help="transactions per inference/explanation batch")
     p.add_argument("--limit", type=int, default=None,
@@ -108,9 +113,27 @@ def _predict_chunk(np, session, tokens):
     return probs, contributions
 
 
+def _esik_threshold(deploy: Path):
+    """esik_fraud.json artefaktından 'esik' alanını oku; yoksa None dön.
+
+    FIXED (denetim O10): aday sırası deploy dizini -> fraud/results ->
+    deponun kara_kutu/artifacts dizini. Hiçbiri yoksa çağrı yeri açık hata verir.
+    """
+    candidates = [
+        deploy / "esik_fraud.json",
+        FRAUD_DIR / "results" / "esik_fraud.json",
+        ROOT / "kara_kutu" / "artifacts" / "esik_fraud.json",
+    ]
+    for p in candidates:
+        if p.is_file():
+            with p.open(encoding="utf-8") as f:
+                d = json.load(f)
+            if "esik" in d:
+                return float(d["esik"])
+    return None
+
+
 def run(args) -> int:
-    if not 0.0 <= args.threshold <= 1.0:
-        raise ValueError("--threshold değeri 0 ile 1 arasında olmalı")
     if args.batch_size < 1 or args.top_k < 1 or (args.limit is not None and args.limit < 1):
         raise ValueError("--batch-size, --top-k ve verilmişse --limit pozitif tam sayı olmalı")
     if not args.csv.is_file():
@@ -119,6 +142,20 @@ def run(args) -> int:
     deploy = args.deploy
     if not deploy.is_absolute() and not deploy.exists() and (ROOT / deploy).exists():
         deploy = ROOT / deploy
+
+    # FIXED (denetim O10): --threshold artık sessizce 0.9969 değil;
+    # verilmezse esik_fraud.json artefaktından okunur, yoksa açık hata.
+    if args.threshold is None:
+        args.threshold = _esik_threshold(deploy)
+        if args.threshold is None:
+            raise RuntimeError(
+                "--threshold verilmedi ve esik_fraud.json artefaktı bulunamadı "
+                f"(aranan: {deploy / 'esik_fraud.json'}, "
+                f"{FRAUD_DIR / 'results' / 'esik_fraud.json'}, "
+                f"{ROOT / 'kara_kutu' / 'artifacts' / 'esik_fraud.json'}). "
+                "Sessiz varsayılan yok — eşik açıkça verilmeli.")
+    if not 0.0 <= args.threshold <= 1.0:
+        raise ValueError("--threshold değeri 0 ile 1 arasında olmalı")
     np, pd, quantizer, decoder, session = _load_package(deploy)
     frame = pd.read_csv(args.csv, nrows=args.limit)
     missing = sorted(REQUIRED_COLUMNS - set(frame.columns))

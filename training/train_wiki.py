@@ -315,8 +315,11 @@ def step_train(args, tok):
                 continue
             
             loss = word_loss + args.point_loss_weight * point_loss
-            torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
             loss.backward()
+            # FIXED (denetim O1): clip backward'tan ÖNCE çağrılıyordu → gradlar
+            # henüz None/sıfır olduğundan sessiz no-op idi. Sıra artık
+            # train_baseline.py:248-250 ile aynı: backward → clip → step.
+            torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
             gate_value = 0.0
             if ego_signal is not None:
                 # R10 EGO: ε SADECE word-CE bileşeninden hesaplanır.
@@ -433,20 +436,25 @@ def evaluate_model(model, tok, texts, all_tokens, args, device, eos_id, split_na
     """Evaluate model on a dataset, return PPL."""
     model.eval()
     total_loss = 0.0
-    n_batches = 0
-    
+    n_tokens = 0
+
     with torch.no_grad():
         for batch in iter_shuffled_batches(all_tokens, args.seq_len, args.batch):
             inputs = torch.tensor([e[0] for e in batch], device=device)
             targets = torch.tensor([e[1] for e in batch], device=device)
             mask = (inputs != 0) & (inputs != eos_id)
-            
+
             logits, _, _ = model(inputs, mask)
-            loss = F.cross_entropy(logits, targets)
+            # O14: token-ağırlıklı ortalama — eskiden batch-başına "mean" loss
+            # ağırlıksız toplanıyordu (son eksik batch tam batch ile eşit
+            # sayılıyordu). Şimdi Σ loss_sum / Σ hedef token; her örnek 1
+            # hedef token. Bu ortalama best seçimini sürükleyen val-PPL'i de
+            # içerir.
+            loss = F.cross_entropy(logits, targets, reduction="sum")
             total_loss += loss.item()
-            n_batches += 1
-    
-    avg_loss = total_loss / max(n_batches, 1)
+            n_tokens += len(batch)
+
+    avg_loss = total_loss / max(n_tokens, 1)
     ppl = math.exp(min(avg_loss, 20))
     # FIXED: Keep model in eval mode (don't call model.train() here)
     return ppl

@@ -44,9 +44,12 @@ def build_decoder(fq: FeatureQuantizer) -> dict:
     return dec
 
 
-def export_onnx(model: QCloudFraudClassifier, path: str) -> dict:
+def export_onnx(model: QCloudFraudClassifier, path: str, k_features: int) -> dict:
+    # FIXED (denetim O7): K (özellik sayısı) 13 olarak sabitti; artık
+    # quantizer'dan (fq.n_features) geliyor — dummy girdi deploy paketinin
+    # özellik sayısıyla birebir uyumlu, başka K ile de doğru export edilir.
     dp = DeployPath(model)
-    t = torch.randint(2, model.vocab_size, (2, 13))
+    t = torch.randint(2, model.vocab_size, (2, k_features))
     msk = (t != 0) & (t != 1)
     torch.onnx.export(dp, (t, msk), path, input_names=["ids", "mask"],
                       output_names=["p"],
@@ -115,23 +118,32 @@ def main(argv=None):
                     help="cap self-test rows (default: all rows of the small CSV)")
     ap.add_argument("--n-cases", type=int, default=3)
     ap.add_argument("--out-dir", default=os.path.join(config.RESULTS_DIR, "deploy"))
-    ap.add_argument("--keep-onnx", action="store_true", default=True,
-                    help="write model.onnx into --out-dir (default: on)")
+    # FIXED (denetim): store_true + default=True bayrağı her zaman açık
+    # bırakıyordu (kapatmak imkânsızdı); BooleanOptionalAction ile hem
+    # --keep-onnx hem --no-keep-onnx gerçekten çalışır.
+    ap.add_argument("--keep-onnx", action=argparse.BooleanOptionalAction, default=True,
+                    help="write model.onnx into --out-dir (default: on; "
+                         "--no-keep-onnx ile kapatılır)")
     args = ap.parse_args(argv)
 
     os.makedirs(args.out_dir, exist_ok=True)
     os.makedirs(config.LOGS_DIR, exist_ok=True)
     log_path = os.path.join(config.LOGS_DIR, "run_export_deploy.log")
-    log_fp = open(log_path, "a")
+
+    # FIXED (denetim): log dosyası her yazımda açılıp kapatılır (append-only,
+    # AGENTS §3.3); önceki kod tüm koşu boyunca tek bir açık tutamaç kullanıyordu.
+    def _log_append(line: str):
+        with open(log_path, "a") as fp:
+            fp.write(line + "\n")
 
     def log(msg: str):
         line = f"=== [{time.strftime('%Y-%m-%d %H:%M:%S')}] {msg} ==="
         print(line, flush=True)
-        log_fp.write(line + "\n")
+        _log_append(line)
 
     log("FRAUD DEPLOY EXPORT — ONNX + bundled quantizer + token decoder package")
     print(f"  checkpoint: {args.checkpoint}", flush=True)
-    log_fp.write(f"  checkpoint: {args.checkpoint}\n")
+    _log_append(f"  checkpoint: {args.checkpoint}")
 
     raw = torch.load(args.checkpoint, map_location="cpu")
     if not raw.get("quantizer"):
@@ -139,13 +151,13 @@ def main(argv=None):
     model = QCloudFraudClassifier.load_quann(args.checkpoint, torch.device("cpu"))
     fq = FeatureQuantizer.from_dict(raw["quantizer"])
     print(f"  {model} | vocab={fq.vocab_size} K={fq.n_features}", flush=True)
-    log_fp.write(f"  {model} | vocab={fq.vocab_size} K={fq.n_features}\n")
+    _log_append(f"  {model} | vocab={fq.vocab_size} K={fq.n_features}")
 
     onnx_path = os.path.join(args.out_dir, "model.onnx")
     log("1/4 ONNX export (dynamic batch)")
-    exp = export_onnx(model, onnx_path)
+    exp = export_onnx(model, onnx_path, fq.n_features)
     print(f"  {exp['onnx_kb']}KB | export parity max={exp['export_max_abs_diff']:.2e}", flush=True)
-    log_fp.write(f"  {exp['onnx_kb']}KB | export parity max={exp['export_max_abs_diff']:.2e}\n")
+    _log_append(f"  {exp['onnx_kb']}KB | export parity max={exp['export_max_abs_diff']:.2e}")
 
     log("2/4 quantizer + token decoder artifacts")
     q_path = os.path.join(args.out_dir, "quantizer.json")
@@ -157,8 +169,8 @@ def main(argv=None):
         json.dump(decoder, f, indent=2)
     print(f"  quantizer {os.path.getsize(q_path) / 1024:.1f}KB | "
           f"decoder {os.path.getsize(d_path) / 1024:.1f}KB ({len(decoder)} entries)", flush=True)
-    log_fp.write(f"  quantizer {os.path.getsize(q_path) / 1024:.1f}KB | "
-                 f"decoder {os.path.getsize(d_path) / 1024:.1f}KB ({len(decoder)} entries)\n")
+    _log_append(f"  quantizer {os.path.getsize(q_path) / 1024:.1f}KB | "
+                f"decoder {os.path.getsize(d_path) / 1024:.1f}KB ({len(decoder)} entries)")
 
     log("3/4 real-row self-test (bundled User0 CSV)")
     frame = datasets.load_small()
@@ -167,8 +179,14 @@ def main(argv=None):
     st = deploy_self_test(model, fq, frame, exp["ort"], n_cases=args.n_cases)
     print(f"  n={st['n_rows']:,} max|diff|={st['max_abs_diff']:.2e} "
           f"p99={st['p99_abs_diff']:.2e} {st['tx_per_s']:.0f} tx/s", flush=True)
-    log_fp.write(f"  n={st['n_rows']:,} max|diff|={st['max_abs_diff']:.2e} "
-                 f"p99={st['p99_abs_diff']:.2e} {st['tx_per_s']:.0f} tx/s\n")
+    _log_append(f"  n={st['n_rows']:,} max|diff|={st['max_abs_diff']:.2e} "
+                f"p99={st['p99_abs_diff']:.2e} {st['tx_per_s']:.0f} tx/s")
+
+    if not args.keep_onnx:
+        # FIXED (denetim, --keep-onnx wiring): self-test (torch↔ORT parity)
+        # ORT dosyasını kullandığı için dosya şimdi silinebilir; paket hafif kalır.
+        os.remove(onnx_path)
+        log("--no-keep-onnx: model.onnx self-test sonrası silindi")
 
     manifest = {
         "generated": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -183,9 +201,11 @@ def main(argv=None):
             "K": fq.n_features,
         },
         "artifacts": {
-            "model_onnx": "model.onnx",
-            "model_onnx_kb": exp["onnx_kb"],
-            "model_onnx_sha256": sha256_of(onnx_path),
+            # FIXED (denetim): --no-keep-onnx iken ONNX dosyası silindiği için
+            # manifest girdileri None (sha256 silinmiş dosyaya hesaplanamaz).
+            "model_onnx": "model.onnx" if args.keep_onnx else None,
+            "model_onnx_kb": exp["onnx_kb"] if args.keep_onnx else None,
+            "model_onnx_sha256": sha256_of(onnx_path) if args.keep_onnx else None,
             "quantizer": "quantizer.json",
             "quantizer_kb": round(os.path.getsize(q_path) / 1024, 1),
             "token_decoder": "token_decoder.json",
@@ -209,7 +229,8 @@ def main(argv=None):
     with open(m_path, "w") as f:
         json.dump(manifest, f, indent=2, default=float)
     log(f"4/4 done -> {args.out_dir} (manifest {os.path.getsize(m_path) / 1024:.1f}KB)")
-    log_fp.close()
+    # NOT: log_fp.close() kaldırıldı — log artık her yazımda açılıp
+    # kapatılıyor (_log_append), uzun ömürlü tutamaç yok.
     for c in st["cases"]:
         print(f"  [{c['true_class']}] p={c['p_fraud']:.3f} | "
               + "; ".join(c["decoded"][:5]))

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare CloudLM vs PureCloudLM vs ContextCloudLM on same corpus."""
 
+import argparse
 import logging
 import os
 import sys
@@ -15,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from cloudlm.model import CloudLM
 from purecloudlm.model import PureCloudLM
 from contextcloud import ContextCloudLM
+from contextcloud.task_utils import shift_target_2d
 
 logging.basicConfig(
     level=logging.INFO,
@@ -80,6 +82,14 @@ def evaluate(model, dataloader, criterion, device, model_name):
             tokens = tokens.to(device)
             mask = mask.to(device)
 
+            # Denetim O4 düzeltmesi: hedef sızıntısı. Eğitimdeki desen aynı
+            # (train_stable.py:33 → task_utils.shift_target_2d): son geçerli
+            # token hedefe çevrilir ve GİRDİDEN SİLİNİR. Eski kod hedefi
+            # girdi içinde bırakıp aynı diziden okuyordu → kopya yolu.
+            # targets zaten tokens.device'ta kurulur (task_utils.py:52),
+            # ayrıca CPU'da torch.tensor(0) stack riski yok.
+            tokens, mask, targets = shift_target_2d(tokens, mask)
+
             if model_name == "CloudLM":
                 # CloudLM: (B, T) -> (logits, next_point, points)
                 logits, _, _ = model(tokens, mask)
@@ -92,17 +102,7 @@ def evaluate(model, dataloader, criterion, device, model_name):
             else:
                 raise ValueError(f"Unknown model: {model_name}")
 
-            # Target: last valid token
-            targets = []
-            for i in range(tokens.size(0)):
-                valid_count = mask[i].sum().item()
-                if valid_count > 0:
-                    targets.append(tokens[i, valid_count - 1])
-                else:
-                    targets.append(torch.tensor(0))
-            target = torch.stack(targets).to(device)
-
-            loss = criterion(logits, target)
+            loss = criterion(logits, targets)
             total_loss += loss.item()
             num_batches += 1
 
@@ -110,6 +110,15 @@ def evaluate(model, dataloader, criterion, device, model_name):
 
 
 def main():
+    ap = argparse.ArgumentParser(
+        description="CloudLM vs PureCloudLM vs ContextCloudLM karşılaştırması")
+    ap.add_argument(
+        "--checkpoint", type=str, default=None,
+        help="Eğitilmiş ağırlıklar: {model_adı: state_dict} sözlüğü içeren "
+             ".pt (anahtarlar: CloudLM / PureCloudLM / ContextCloudLM). "
+             "Verilmezse RASTGELE ağırlıklarla çalışır — sonuç karşılaştırma değildir.")
+    args = ap.parse_args()
+
     DATA_FILE = "data/turkish_sentences.txt"
     BATCH_SIZE = 16
 
@@ -119,6 +128,20 @@ def main():
     if not os.path.exists(DATA_FILE):
         logger.error("Data file not found: %s", DATA_FILE)
         return
+
+    # Denetim O4 düzeltmesi: main() hiç checkpoint yüklemiyordu → model'ler
+    # rastgele ağırlıklarla karşılaştırılıyordu (anlamsız). Artık --checkpoint
+    # ile yüklenir; dosya yoksa açıkça uyarılır.
+    ckpt_payload = None
+    if args.checkpoint:
+        if not os.path.exists(args.checkpoint):
+            logger.error("Checkpoint not found: %s", args.checkpoint)
+            return
+        ckpt_payload = torch.load(args.checkpoint, map_location="cpu")
+        logger.info("Checkpoint yüklendi: %s", args.checkpoint)
+    else:
+        logger.warning(
+            "--checkpoint verilmedi: RASTGELE AĞIRLIKLAR — sonuç karşılaştırma değildir")
 
     # Dataset
     dataset = SimpleDataset(DATA_FILE, max_tokens=32)
@@ -180,6 +203,15 @@ def main():
     # Evaluate each model
     results = {}
     for name, model in models.items():
+        # Denetim O4: modelin kendi ağırlıkları varsa yükle; yoksa bu model
+        # için karşılaştırma anlamına gelen bir loss üretilemez → uyarı.
+        if ckpt_payload is not None and name in ckpt_payload:
+            model.load_state_dict(ckpt_payload[name])
+            logger.info("  %s ağırlıkları checkpoint'ten yüklendi", name)
+        else:
+            logger.warning(
+                "  %s için checkpoint'te ağırlık yok → rastgele ağırlıklar "
+                "(bu modelin sonucu karşılaştırma değildir)", name)
         model = model.to(device)
         logger.info("Evaluating %s...", name)
         logger.info("  Parameters: %d", sum(p.numel() for p in model.parameters()))

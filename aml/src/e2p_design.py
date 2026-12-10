@@ -266,7 +266,11 @@ def _metrics(y_val: np.ndarray, p_val: np.ndarray, y_test: np.ndarray, p_test: n
     fpr_prediction = score >= fpr_cut
     base_rate = float(y_test.mean())
     return {
-        "val": {"threshold_f2": threshold, "threshold_at_1pct_fpr": fpr_cut},
+        # val AUC'ler tasarım/model SEÇİMİNDE kullanılır; "test" bloğu yalnız
+        # referans raporu içindir (seçimde test metrikine dokunulmaz — sızıntı yok).
+        "val": {"threshold_f2": threshold, "threshold_at_1pct_fpr": fpr_cut,
+                "auc_roc": float(roc_auc_score(y_val, val_score)),
+                "auc_pr": float(average_precision_score(y_val, val_score))},
         "test": {
             "n": int(len(y_test)), "n_fraud": int(y_test.sum()),
             "auc_roc": float(roc_auc_score(y_test, score)),
@@ -495,13 +499,18 @@ def run(data_dir: str | Path | None = None, out_path: str | Path | None = None,
         }
         rows.append(row)
         _log(log_path, " | ".join(
-            f"{regime}: ROC={metrics[regime]['test']['auc_roc']:.4f} PR={metrics[regime]['test']['auc_pr']:.4f} "
-            f"F2={metrics[regime]['test']['f2']:.4f} fraud@1%FPR={metrics[regime]['test']['fraud_recall_at_1pct_fpr']:.3f}"
+            f"{regime}: VAL ROC={metrics[regime]['val']['auc_roc']:.4f} PR={metrics[regime]['val']['auc_pr']:.4f} (seçim) | "
+            f"test (referans, seçimde kullanılmaz): ROC={metrics[regime]['test']['auc_roc']:.4f} "
+            f"PR={metrics[regime]['test']['auc_pr']:.4f} F2={metrics[regime]['test']['f2']:.4f}"
             for regime in ("gbt", "backprop", "hybrid")))
-        candidate = (hybrid["test"]["auc_pr"], hybrid["test"]["auc_roc"])
+        # Tasarım/model seçimi YALNIZ VAL metrikleriyle — test auc_pr/auc_roc'süne
+        # göre seçim tasarım sızıntısıdır (denetim bulgusu O9).
+        candidate = (hybrid["val"]["auc_pr"], hybrid["val"]["auc_roc"])
         if best is None or candidate > best["rank"]:
             best = {"rank": candidate, "row": row, "model": hybrid_model, "tokens": test_tokens}
 
+    # Referans raporlama: gözlenen en iyi baseline (test üzerinden) — model
+    # seçimi bundan ETKİLENMEZ; seçim yukarıda val metrikleriyle yapıldı.
     baseline_metrics = {
         regime: {"auc_roc": max(row["metrics"][regime]["test"]["auc_roc"] for row in rows),
                  "auc_pr": max(row["metrics"][regime]["test"]["auc_pr"] for row in rows)}
@@ -535,6 +544,7 @@ def run(data_dir: str | Path | None = None, out_path: str | Path | None = None,
             "quantization": "per-axis train-only quantile buckets; bucket IDs mapped to [-1,1]",
             "anonymous_feature_selection": "mutual information on training target nodes only; selected axis is not named amount",
             "hybrid_training": "same CloudEncoderND/QCloudWeight regime as E2; balanced 120/class, 8-epoch backprop ceiling",
+            "model_selection": "best design+model chosen by VAL metrics only (hybrid val auc_pr, then auc_roc); test metrics are reference only",
             "success_criterion": "within one configuration, hybrid is within 0.05 ROC or PR of GBT or backprop",
         },
         "grid": rows,

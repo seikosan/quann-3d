@@ -6,7 +6,22 @@ select_index_source tam N cümle döner (tavan: len(train)); encode_split'in
 """
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import numpy as np
+
+# Modül adı çakışması kilidi: run_scale → `from metrics import ...`; üst-düzey
+# `metrics` adı fraud/src ile genmetrics arasında çakışıyor. Takım-koşusunda
+# fraud testleri fraud/src'i sys.path başına koymuş olabilir; genmetrics'i
+# path başına sabitle + önbelleği düşür, taze çözümlə (conftest başlangıçta
+# yüklenir, fraud koleksiyonundan ÖNCE — kilit test modülünün import anında
+# çalışmalı).
+_GM = Path(__file__).resolve().parents[2] / "genmetrics"
+if str(_GM) in sys.path:
+    sys.path.remove(str(_GM))
+sys.path.insert(0, str(_GM))
+sys.modules.pop("metrics", None)
 
 from indexscale.common import SEED, build_vocab, split_80_10_10, tokenize
 from indexscale.jump import (

@@ -107,7 +107,11 @@ def log_line(path: Path, msg: str) -> None:
         f.write(f"[{stamp}] {msg}\n")
 
 
-def step_header(path: Path, step: int, total: int, msg: str) -> None:
-    """Adım başlığı: `=== [YYYY-MM-DD HH:MM] N/M: mesaj ===` (AGENTS §3.4)."""
+def step_header(path: Path, step: int | str, total: int, msg: str) -> None:
+    """Adım başlığı: `=== [YYYY-MM-DD HH:MM] N/M: mesaj ===` (AGENTS §3.4).
+
+    `step` alt-adım etiketi de alabilir (ör. "5b"): aynı ana adımın ikinci
+    alt geçişi için — logda iki ayrı adımın aynı numarayı taşımaması için.
+    """
     stamp = time.strftime("%Y-%m-%d %H:%M")
     log_line(path, f"=== [{stamp}] {step}/{total}: {msg} ===")

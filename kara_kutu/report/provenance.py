@@ -25,12 +25,23 @@ def sha256_dosya(yol: Path) -> str:
 
 
 def git_head(depo: Path) -> str:
-    """Deponun tam HEAD hash'i; git yoksa/ağaç kirliyse dürüst etiket döner."""
+    """Deponun tam HEAD hash'i; git yoksa/ağaç kirliyse dürüst etiket döner.
+
+    Kirillik denetimi UYGULANIR (docstring vaadi): `git status --porcelain` boş
+    değilse HEAD'e git'in kendi kuralıyla `-dirty` eki eklenir; kirli ağaç temiz
+    hash etiketi almaz. Git yok/erişilemez: "GIT-YOK".
+    """
     try:
         r = subprocess.run(["git", "-C", str(depo), "rev-parse", "HEAD"],
                            capture_output=True, text=True, timeout=10)
-        if r.returncode == 0:
-            return r.stdout.strip()
+        if r.returncode != 0:
+            return "GIT-YOK"
+        head = r.stdout.strip()
+        durum = subprocess.run(["git", "-C", str(depo), "status", "--porcelain"],
+                               capture_output=True, text=True, timeout=10)
+        if durum.returncode == 0 and durum.stdout.strip():
+            return f"{head}-dirty"
+        return head
     except (OSError, subprocess.SubprocessError):
         pass
     return "GIT-YOK"

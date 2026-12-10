@@ -110,6 +110,52 @@ def step_train_tokenizer(args):
 # ADIM 2: MODEL EĞİTİM
 # ─────────────────────────────────────────────
 
+def split_corpus(texts: list, seed: int = 42) -> tuple:
+    """AGENTS §4.1: %80 train / %10 validation / %10 test.
+
+    Desen `training/train_wiki.py:split_corpus` ile aynı (train_bpe bağımsız
+    tutulur: cloudlm'i import eder, train_wiki'nin ağır bağımlılıklarını
+    çekmez). İndeks kopyası `random.Random(seed)` ile karıştırılır, ardından
+    `int(n*0.8)` / `int(n*0.1)` kesilir. Deterministiktir.
+    """
+    idx = list(range(len(texts)))
+    random.Random(seed).shuffle(idx)
+    n = len(idx)
+    tr, va = int(n * 0.8), int(n * 0.1)
+    return (
+        [texts[i] for i in idx[:tr]],
+        [texts[i] for i in idx[tr:tr + va]],
+        [texts[i] for i in idx[tr + va:]],
+    )
+
+
+def evaluate_split_ppl(model, tokens: list, args, device, eos_id) -> float | None:
+    """Bölüm üzerinde kayan-pencere PPL (eğitimle aynı pencereler).
+
+    Token-ağırlıklı ortalama: Σ loss_sum / Σ hedef token (O14 deseni).
+    Örnek yoksa None.
+    """
+    examples = [(t[i:i + args.seq_len], t[i + args.seq_len])
+                for t in tokens for i in range(len(t) - args.seq_len)]
+    if not examples:
+        return None
+    model.eval()
+    total_loss, n_tokens = 0.0, 0
+    with torch.no_grad():
+        for b in range(0, len(examples), args.batch):
+            batch = examples[b:b + args.batch]
+            inputs = torch.tensor([e[0] for e in batch], device=device)
+            targets = torch.tensor([e[1] for e in batch], device=device)
+            mask = (inputs != 0) & (inputs != eos_id)
+            logits, _, _ = model(inputs, mask)
+            total_loss += F.cross_entropy(logits, targets, reduction="sum").item()
+            n_tokens += len(batch)
+    model.train()  # evaluate sonrası eğitim moduna dön
+    if n_tokens == 0:
+        return None
+    return math.exp(min(total_loss / n_tokens, 20))
+
+
 def step_train_model(args, tok: BPETokenizer):
     print(f"\n{'='*60}")
     print("  ADIM 2: MODEL EĞİTİM (BPE)")
@@ -118,14 +164,23 @@ def step_train_model(args, tok: BPETokenizer):
     device = "mps" if torch.backends.mps.is_available() else \
              "cuda" if torch.cuda.is_available() else "cpu"
     
-    # Corpus + tokenize
+    # Corpus + tokenize — O2/AGENTS §4.1: %80/%10/%10 split (seed=args.seed);
+    # eğitim yalnız train bölümünde, best seçimi val-PPL ile, test bölümü
+    # yalnız step_test'te okunur.
     texts = load_corpus(args.corpus, args.max_texts)
     print(f"  {len(texts)} cümle")
-    
-    all_tokens = [tok.encode(t) for t in texts]
-    all_tokens = [t for t in all_tokens if len(t) >= args.seq_len + 1]
-    print(f"  {len(all_tokens)} cümle (≥{args.seq_len+1} token)")
-    print(f"  Ort. uzunluk: {np.mean([len(t) for t in all_tokens]):.1f} token")
+    train_texts, val_texts, _test_texts = split_corpus(texts, args.seed)
+
+    def _encode_valid(rows):
+        encoded = [tok.encode(t) for t in rows]
+        return [t for t in encoded if len(t) >= args.seq_len + 1]
+
+    all_tokens = _encode_valid(train_texts)
+    val_tokens = _encode_valid(val_texts)
+    print(f"  ≥{args.seq_len+1} token: train {len(all_tokens)} | val {len(val_tokens)} "
+          f"| test {len(_test_texts)} (split seed={args.seed})")
+    if all_tokens:
+        print(f"  Ort. uzunluk (train): {np.mean([len(t) for t in all_tokens]):.1f} token")
     
     # EOS ID (BPE special tokens: <pad>=0, <eos>=1, <unk>=2)
     eos_id = tok._tokenizer.token_to_id("<eos>") or 1
@@ -163,7 +218,9 @@ def step_train_model(args, tok: BPETokenizer):
             for i in range(len(tokens) - args.seq_len):
                 examples.append((tokens[i:i+args.seq_len], tokens[i+args.seq_len]))
         
-        random.shuffle(examples)
+        # O2: epoch-başı tohumlu shuffle (eskiden tohumsuz global RNG).
+        rng = random.Random(args.seed + epoch)
+        rng.shuffle(examples)
         epoch_loss, n_batches = 0, 0
         
         for b in range(0, len(examples), args.batch):
@@ -185,34 +242,43 @@ def step_train_model(args, tok: BPETokenizer):
         scheduler.step()
         avg_loss = epoch_loss / max(n_batches, 1)
         ppl = math.exp(min(avg_loss, 20))
+        # O2 (AGENTS §4.1): best seçimi val-PPL ile; val boşsa train-PPL'e
+        # düşülür ve satırda işaretlenir.
+        val_ppl = (evaluate_split_ppl(model, val_tokens, args, device, eos_id)
+                   if val_tokens else None)
+        sel_ppl = val_ppl if val_ppl is not None else ppl
         elapsed = time.time() - t0
-        history.append({"epoch": epoch+1, "loss": avg_loss, "ppl": ppl})
+        history.append({"epoch": epoch+1, "loss": avg_loss, "ppl": ppl,
+                        "val_ppl": val_ppl})
         
-        print(f"  Epoch {epoch+1:3d}/{args.epochs} | loss={avg_loss:.4f} | ppl={ppl:.2f} | {elapsed:.0f}s")
+        if val_ppl is not None:
+            print(f"  Epoch {epoch+1:3d}/{args.epochs} | loss={avg_loss:.4f} | train_ppl={ppl:.2f} "
+                  f"| val_ppl={val_ppl:.2f} | {elapsed:.0f}s")
+        else:
+            print(f"  Epoch {epoch+1:3d}/{args.epochs} | loss={avg_loss:.4f} | ppl={ppl:.2f} | {elapsed:.0f}s")
         
-        # Checkpoint
+        # Checkpoint — O2: "ppl" artık seçim metriği (val-PPL; val yoksa train-PPL)
+        ckpt_payload = {
+            "epoch": epoch+1, "model_state": model.state_dict(),
+            "vocab_size": tok.num_tokens,
+            "config": {"d_model": args.d_model, "d_cloud": args.d_cloud,
+                       "d_cloud_dim": args.d_dim, "n_layers": args.layers},
+            "ppl": sel_ppl,
+            "train_ppl": ppl,
+            **({"val_ppl": val_ppl} if val_ppl is not None else {}),
+            "split_seed": args.seed,
+        }
         if (epoch + 1) % 5 == 0:
             ckpt = os.path.join(args.save_dir, f"bpe_cloud_epoch{epoch+1}.pt")
-            torch.save({
-                "epoch": epoch+1, "model_state": model.state_dict(),
-                "vocab_size": tok.num_tokens,
-                "config": {"d_model": args.d_model, "d_cloud": args.d_cloud,
-                           "d_cloud_dim": args.d_dim, "n_layers": args.layers},
-                "ppl": ppl,
-            }, ckpt)
+            torch.save(ckpt_payload, ckpt)
         
-        if ppl < best_ppl:
-            best_ppl = ppl
-            torch.save({
-                "epoch": epoch+1, "model_state": model.state_dict(),
-                "vocab_size": tok.num_tokens,
-                "config": {"d_model": args.d_model, "d_cloud": args.d_cloud,
-                           "d_cloud_dim": args.d_dim, "n_layers": args.layers},
-                "ppl": ppl,
-            }, os.path.join(args.save_dir, "bpe_cloud_best.pt"))
+        if sel_ppl < best_ppl:
+            best_ppl = sel_ppl
+            torch.save(ckpt_payload, os.path.join(args.save_dir, "bpe_cloud_best.pt"))
     
     total_time = time.time() - t0
-    print(f"\n  ✅ Eğitim: {total_time:.0f}s ({total_time/60:.1f}dk) | Best PPL: {best_ppl:.2f}")
+    metric = "val" if val_tokens else "train"
+    print(f"\n  ✅ Eğitim: {total_time:.0f}s ({total_time/60:.1f}dk) | Best PPL ({metric}): {best_ppl:.2f}")
     
     # Tokenizer + model kaydet
     tok.save(os.path.join(args.save_dir, "bpe_tokenizer.json"))
@@ -247,6 +313,17 @@ def step_test(args, model=None, tok=None):
     
     model.to(device)
     eos_id = tok._tokenizer.token_to_id("<eos>") or 1
+    
+    # O2/AGENTS §4.1: final PPL yalnız %10 test bölümünde raporlanır
+    # (bölüm eğitimde görülmedi; aynı split tohumu ile türetilir).
+    if os.path.exists(args.corpus):
+        texts = load_corpus(args.corpus, args.max_texts)
+        _, _, test_texts = split_corpus(texts, args.seed)
+        test_tokens = [tok.encode(t) for t in test_texts
+                       if len(t) >= args.seq_len + 1]
+        test_ppl = evaluate_split_ppl(model, test_tokens, args, device, eos_id)
+        if test_ppl is not None:
+            print(f"\n  📊 Test PPL (held-out, split seed={args.seed}): {test_ppl:.2f}")
     
     # 1. Tokenizasyon testi
     print("\n  🔤 Tokenizasyon:")
@@ -357,6 +434,8 @@ def main():
     parser.add_argument("--layers", type=int, default=2)
     parser.add_argument("--save-dir", type=str,
                         default=os.path.join(ROOT, "checkpoints", "bpe_checkpoints"))
+    parser.add_argument("--seed", type=int, default=42,
+                        help="Split/shuffle tohumu (AGENTS §4.1, varsayılan: 42)")
     args = parser.parse_args()
     
     # Corpus path (eski workspace fallback'i kaldırıldı)

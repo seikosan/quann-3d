@@ -141,11 +141,16 @@ class ComplaintsAdapter:
         for baslangic in range(0, n, SABIT_BATCH):
             tk = tokens[baslangic:baslangic + SABIT_BATCH]
             mk = mask[baslangic:baslangic + SABIT_BATCH]
-            fazla = SABIT_BATCH - len(tk)
+            gercek = len(tk)  # pad öncesi gerçek satır sayısı
+            fazla = SABIT_BATCH - gercek
             if fazla > 0:
                 tk = np.concatenate([tk, np.repeat(tk[-1:], fazla, axis=0)], axis=0)
                 mk = np.concatenate([mk, np.repeat(mk[-1:], fazla, axis=0)], axis=0)
-            bloklar.append(session.run(["z"], {"tokens": tk, "mask": mk})[0][:len(tk)])
+            cikti = session.run(["z"], {"tokens": tk, "mask": mk})[0]
+            # :135 sözleşmesi: pad satırları çıktıda ATILIR. Eski `[:len(tk)]`
+            # pad sonrası no-op'tu (len(tk) artık SABIT_BATCH) — pad satırları
+            # sızıyordu; gerçek satır sayısına göre dilimlenir.
+            bloklar.append(cikti[:gercek])
         return np.concatenate(bloklar, axis=0)
 
     # -------------------------------------------------------------- sözleşme

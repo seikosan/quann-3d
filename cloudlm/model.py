@@ -137,7 +137,12 @@ class CloudEncoderND(nn.Module):
             # key_padding_mask: True = padding (ignore), False = keep
             # Our mask: True = keep, False = padding
             # So we need to invert it
-            pf, _ = self.cloud_self_attn(pf, pf, pf, key_padding_mask=~mask)
+            # K10: mask=None çağrıda (ör. get_cloud(tokens)) `~mask` TypeError
+            # ile çöküyordu. Tüm-True mask = padding yok → mevcut maskeli
+            # çağrılarda davranış bit-identical kalır.
+            attn_mask = mask if mask is not None else torch.ones(
+                B, N, dtype=torch.bool, device=points.device)
+            pf, _ = self.cloud_self_attn(pf, pf, pf, key_padding_mask=~attn_mask)
             # Scale attention output for stability
             pf = pf * self.attn_scale
         

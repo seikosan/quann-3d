@@ -178,7 +178,20 @@ class QCloudFraudClassifier(nn.Module):
         (pass 1); failures get their opposite in a second forward (pass 2).
         `pos_weight` (scalar tensor) re-weights the positive class in the reward
         BCE so the search stays balanced on an imbalanced pool.
+
+        FIXED (denetim O8): arama yalnız satır 0'ı okur (`tokens[0,i]`,
+        `mask[0,i]`) ve `target` tek bir etiket — bu yüzden tek satır (batch=1)
+        çağrıları desteklenir; batch>1'da 1. satırdan sonraki güncellemeler
+        sessizce kayboluyordu. Artık batch>1 açık hata fırlatır. Tüm mevcut
+        çağrı noktaları (train_quann, train_rich_points, testler) zaten satır
+        satır (batch=1) çağırıyor.
         """
+        if tokens.size(0) != 1:
+            raise ValueError(
+                f"update_token_weights yalnız tek satır (batch=1) destekler; "
+                f"batch={tokens.size(0)} verildi. Hedef etiket tek ve arama "
+                f"satır 0'ı okuyor — toplu kullanım için satırlar dışında "
+                f"döngüyle çağırın.")
         stats = {"rewarded": 0, "censured": 0, "unchanged": 0}
         with torch.no_grad():
             K = tokens.size(1)

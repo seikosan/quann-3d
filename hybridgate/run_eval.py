@@ -191,7 +191,14 @@ def _generate_samples(model, retriever: Optional[BpeIndexRetriever],
                     else:
                         probs = (p / p.sum()).clamp(min=1e-12)
                         probs = probs / probs.sum()
-                        nxt = int(torch.multinomial(probs.unsqueeze(0), 1)[0].item())
+                        # FIXED (denetim O11): torch.multinomial tohumsuz
+                        # global RNG kullanıyordu → SAMPLE çıktıları
+                        # yeniden üretilemezdi (docstring'deki "seed=42
+                        # deterministik" vaadi yalandı). Artık :163'teki
+                        # tohumlu numpy rng örnekliyor → deterministik.
+                        p_np = probs.detach().cpu().numpy().astype(np.float64)
+                        p_np = p_np / p_np.sum()  # float64 tol. için yeniden normalize
+                        nxt = int(rng.choice(p_np.size, p=p_np))
                     if nxt == eos_id:
                         break
                     gen.append(nxt)
@@ -453,7 +460,10 @@ def run_pipeline(mode: str, tag: str, index_size: Optional[int],
     metrics_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
                             encoding="utf-8")
     log_line(log_path, f"done in {total}s; pure_test={pure_test_ppl:.2f} "
-                       + (f"gated_test={gated_test_ppl:.2f}" if gated_test_ppl else "")
+                       # Denetim düzeltmesi (KÜÇÜK): `if gated_test_ppl`
+                       # 0.0 PPL'i de falsy sayıyordu → "is not None".
+                       + (f"gated_test={gated_test_ppl:.2f}"
+                          if gated_test_ppl is not None else "")
                        + f" (tag={tag})")
     print(f"[hybridgate:{tag}] metrics -> {metrics_path} (toplam {total}s)")
     return payload

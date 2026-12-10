@@ -70,6 +70,16 @@ def test_run_pipeline_split_seed_param_wired():
     saparsa bu test kırılır.
     """
     import inspect
+    import sys
+    from pathlib import Path
+    # Modül adı çakışması kilidi: run_eval genmetrics.metrics'i ister; takım-
+    # koşusunda sys.modules önbelleğinde fraud/src/metrics.py olabilir (önbellek
+    # sys.path'ten önce geçer). genmetrics'i path başına sabitle, taze çözümlə.
+    _GM = Path(__file__).resolve().parents[2] / "genmetrics"
+    if str(_GM) in sys.path:
+        sys.path.remove(str(_GM))
+    sys.path.insert(0, str(_GM))
+    sys.modules.pop("metrics", None)
     from hybridgate.run_eval import run_pipeline
     sig = inspect.signature(run_pipeline)
     assert "split_seed" in sig.parameters

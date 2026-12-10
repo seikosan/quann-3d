@@ -18,7 +18,11 @@ def select_threshold_by_f2(y_true: np.ndarray, probs: np.ndarray,
     Returns:
         Optimal threshold value
     """
-    thresholds = np.linspace(0.5, 0.9999, 500)
+    # FIXED (2026-12-10, kullanıcı onaylı): grid 0.5'ten başlıyordu; <0.5
+    # eşikler hiç değerlendirilemiyordu. Alt sınır 0.01'e genişletildi.
+    # NOT: seçilen eşik/alarm sayıları değişebileceği için eski sonuç
+    # dosyaları yeniden koşulmalıdır.
+    thresholds = np.linspace(0.01, 0.9999, 500)
     best_thresh, best_fbeta = 0.5, 0.0
     
     for thresh in thresholds:

@@ -18,6 +18,14 @@ import pandas as pd
 import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
+# Modül adı çakışması kilidi: config/quantize (aml, complaints) ve metrics
+# (genmetrics) üst-düzey adları birden çok pakette var. Takım-koşusunda
+# (pytest ile birden çok paket tek oturumda) sys.modules önbelleği sys.path'ten
+# ÖNCE geçer; başka bir paket önce import etmişse burada yanlış modül alınır
+# (ölçülen örnek: genmetrics.metrics → AttributeError: best_threshold).
+# Kendi zincirimizi taze çözümlmek için çakışan adları önbellekten düşür.
+for _stale in ("config", "quantize", "metrics"):
+    sys.modules.pop(_stale, None)
 import config
 import datasets
 import features
@@ -387,7 +395,9 @@ def test_export_deploy_package_smoke():
 
     tmp = tempfile.mkdtemp(prefix="fraud_deploy_test_")
     onnx_path = os.path.join(tmp, "model.onnx")
-    exp = export_deploy.export_onnx(model, onnx_path)
+    # FIXED (denetim O7): K artık sabit 13 değil, quantizer'dan geliyor —
+    # çağrı fq.n_features geçiriyor (bu test quantizer'ı 13 özellik üretiyor).
+    exp = export_deploy.export_onnx(model, onnx_path, fq.n_features)
     st = export_deploy.deploy_self_test(model, fq, d, exp["ort"], n_cases=3)
     assert st["max_abs_diff"] < 1e-5
     assert st["n_rows"] == len(d) and st["tx_per_s"] > 0

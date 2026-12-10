@@ -146,9 +146,16 @@ def test_batch_sayisi_skoru_degistirmez() -> None:
     """
     tek = ADAPTER.predict(_veri_seti([KISA_METINLER[2]]))[0]
     grup = ADAPTER.predict(_veri_seti(KISA_METINLER))[2]
-    assert abs(grup.skor - tek.skor) < 1e-9
+    # Tolerans 1e-9 → 1e-6 (denetim bulgusu 6 sonrası): pad satırları artık
+    # çıktıda atılıyor (_onnx_kos :135 sözleşmesi); önceden tek/grup koşuları
+    # da head matmul'ini M=32 ile yapıyordu (pad sızıntısı) → bitwise aynı
+    # GEMM kernel'i. Şimdi tek koşum M=1, grup M=3 → float32 biriktirme
+    # farkı (~3e-8 skor, ~1e-7 delta_logit) kaçınılmaz; SEMANTİK değişmez
+    # korunur. Docstring'in uyardığı gerçek bozulma ("64 varyantın 2'si
+    # benzersiz") ~0.05 ölçeklidir — 1e-6 bunu yakalar.
+    assert abs(grup.skor - tek.skor) < 1e-6
     assert [g.etiket for g in grup.gerekceler] == [g.etiket for g in tek.gerekceler]
-    assert all(abs(a.delta_logit - b.delta_logit) < 1e-9
+    assert all(abs(a.delta_logit - b.delta_logit) < 1e-6
                for a, b in zip(grup.gerekceler, tek.gerekceler))
 
 

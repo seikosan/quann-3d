@@ -145,24 +145,45 @@ class MemoryBank(nn.Module):
         self.pending_activation: Optional[torch.Tensor] = None
         self._activation_chunks: int = 0
 
-    def read(self, query: torch.Tensor) -> torch.Tensor:
-        """Read from memory using query vector."""
-        # EGO enjeksiyonu: okuma, M_eff = M + alpha*T üzerinden yapılır.
-        # ego kapalıyken effective_memory() parametrenin Kendisini döndürür
-        # (aynı nesne) → baseline bit-identical.
-        memory_eff = self.effective_memory()
+    def read(self, query: torch.Tensor, memory: Optional[torch.Tensor] = None) -> torch.Tensor:
+        """Read from memory using query vector.
+
+        EGO enjeksiyonu: okuma, M_eff = M + alpha*T üzerinden yapılır.
+        ego kapalıyken effective_memory() parametrenin Kendisini döndürür
+        (aynı nesne) → baseline bit-identical.
+
+        ``memory`` (çalışan bellek, (B, NumMemory, Dim)) eğitim döngüsünden
+        geçirilir: write() çalışan belleği chunk chunk günceller; read bu
+        güncellemeyi GÖRMELİ ki write_gate/write_update gradyan alsın.
+        Düzeltme (denetim K6): önceden read her zaman statik slot matrisini
+        okuyor, write()'ın döndürdüğü çalışan bellek hiçbir okumaya girmiyordu
+        → yazma yolu gradyansız (ölü mekanizma). ``None`` verilirse (eski
+        çağrı deseni / testler) statik M_eff okunur → davranış değişmez.
+        """
+        memory_eff = self.effective_memory() if memory is None else memory
         # Compute attention over memory slots
         q = self.read_q(query)  # (B, Dim)
-        k = self.read_k(memory_eff)  # (NumMemory, Dim)
-        v = self.read_v(memory_eff)  # (NumMemory, Dim)
+        if memory_eff.dim() == 2:
+            # Statik slot matrisi (NumMemory, Dim) — orijinal yol
+            k = self.read_k(memory_eff)  # (NumMemory, Dim)
+            v = self.read_v(memory_eff)  # (NumMemory, Dim)
 
-        # Attention scores
-        scores = q @ k.T  # (B, NumMemory)
-        attn = torch.softmax(scores, dim=-1)
+            # Attention scores
+            scores = q @ k.T  # (B, NumMemory)
+            attn = torch.softmax(scores, dim=-1)
+
+            # Read weighted memory
+            return attn @ v  # (B, Dim)
+
+        # Çalışan bellek (B, NumMemory, Dim) — örnek-başı batched attention
+        k = self.read_k(memory_eff).transpose(-1, -2)  # (B, Dim, NumMemory)
+        v = self.read_v(memory_eff)  # (B, NumMemory, Dim)
+
+        scores = (q.unsqueeze(1) @ k).squeeze(1)  # (B, NumMemory)
+        attn = torch.softmax(scores, dim=-1)  # (B, NumMemory)
 
         # Read weighted memory
-        memory_read = attn @ v  # (B, Dim)
-        return memory_read
+        return (attn.unsqueeze(1) @ v).squeeze(1)  # (B, Dim)
 
     def write(self, chunk_state, memory):
         """Write chunk state to memory."""

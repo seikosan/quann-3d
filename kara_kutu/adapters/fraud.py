@@ -109,11 +109,29 @@ class FraudAdapter:
     negatif_etiket = "NORMAL"
     skor_etiket = "P(fraud)"
     etiket_kolon = "Is Fraud?"
-    etiket_parse = staticmethod(lambda v: 1 if str(v).strip().lower() == "yes" else 0)
+
+    @staticmethod
+    def etiket_parse(v: Any) -> int:
+        """IBM "Is Fraud?" (Yes/No) → 1/0; bilinmeyen değer → -1 ("bilinmiyor").
+
+        NaN/eksik/yazım hatası gibi değerler eskiden sessizce 0=NORMAL'a düşüp
+        AUC ölçümünü kirletiyordu. -1 bucket'ı `ek_metrikler`'de ölçümden
+        düşülür; hiçbir satır sahte NORMAL sayılmaz.
+        """
+        s = str(v).strip().lower()
+        if s == "yes":
+            return 1
+        if s == "no":
+            return 0
+        return -1
 
     def __init__(self, deploy_dir: Path | None = None, top_k: int = _TOPK_VARSAYILAN,
                  esik: float | None = None) -> None:
         self.deploy = Path(deploy_dir) if deploy_dir else REPO_KOK / "fraud" / "results" / "deploy"
+        # top_k=0'da `len(gerekceler) == top_k` koşulu hiç tutmaz ve TÜM token'lar
+        # gerekçe basılır — kurulumda açıkça reddet.
+        if top_k <= 0:
+            raise ValueError(f"top_k > 0 olmalı; gelen: {top_k}")
         self.top_k = top_k
         # Eşik tembel okunur: ADAPTER import'u artefakt yokken de kurulabilsin;
         # ilk erişimde artefakt yoksa RuntimeError (sessiz Ekim eşiğine düşülmez).
@@ -282,13 +300,21 @@ class FraudAdapter:
     def ek_metrikler(self, ds: VeriSeti, verdictler: list[Verdict]) -> dict[str, str]:
         """Etiket varsa girdi CSV etiketleri üzerinde AUC-ROC ölçer. Girdinin
         held-out olduğu doğrulanmaz (kanıt: User0 paketi eğitim bölmesinde —
-        tools/auc_farki ölçümü user0_fold=5, fraud/src/train_quann.py:58)."""
+        tools/auc_farki ölçümü user0_fold=5, fraud/src/train_quann.py:58).
+
+        `etiket_parse`'ın -1'i (NaN/eksik/yazım hatası = "bilinmiyor") ölçümden
+        düşer — sahte NORMAL'e dönüşmez, metrik kirletilmez.
+        """
         if ds.etiketler is None or len(verdictler) < 2:
             return {}
-        y = list(ds.etiketler)
+        y, p = [], []
+        for etiket, v in zip(ds.etiketler, verdictler):
+            if int(etiket) < 0:  # -1 = bilinmeyen etiket — ölçüm dışı
+                continue
+            y.append(int(etiket))
+            p.append(v.skor)
         if len(set(y)) < 2:
             return {}
-        p = [v.skor for v in verdictler]
         try:
             from sklearn.metrics import roc_auc_score
             auc = float(roc_auc_score(y, p))

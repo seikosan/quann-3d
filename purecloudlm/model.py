@@ -142,6 +142,12 @@ class GlobalGeometryEncoder(nn.Module):
             # Min (only over valid points)
             min_val = points.masked_fill(~mask.unsqueeze(-1), float('inf'))
             min_pool = min_val.min(dim=1).values
+
+            # K6: Tam-padding satırda max/min pool ±inf üretir → fusion'a
+            # sızmaması için sıfırla (desen: cloudlm/model.py:152-155).
+            empty_rows = ~mask.any(dim=1)  # (B,)
+            max_pool = max_pool.masked_fill(empty_rows.unsqueeze(-1), 0.0)
+            min_pool = min_pool.masked_fill(empty_rows.unsqueeze(-1), 0.0)
             
             # Std (only over valid points)
             mean_expanded = mean.unsqueeze(1).expand(-1, N, -1)
@@ -216,6 +222,13 @@ class PairSampler(nn.Module):
             pair_features = []
             for b in range(B):
                 valid_indices = torch.where(valid_mask[b])[0]
+                if len(valid_indices) == 0:
+                    # K7: Tam-padding satırda çift kurulamaz; valid_indices[-1]
+                    # IndexError ile çöküyordu. Sözleşme (B, K*(D+2)) olduğundan
+                    # sıfır vektör döndür.
+                    pair_features.append(torch.zeros(
+                        K, D + 2, device=points.device, dtype=points.dtype))
+                    continue
                 if len(valid_indices) < 2:
                     # Not enough points, repeat last point
                     idx_i = torch.full((K,), valid_indices[-1].item(), device=points.device)
@@ -244,39 +257,15 @@ class PairSampler(nn.Module):
             return result.view(B, -1)  # (B, K × (D + 2))
         
         elif self.sampling_method == "centroid":
-            # Sample pairs near centroid: O(N + K)
-            centroid = points.mean(dim=1)  # (B, D)
-            
-            pair_features = []
-            for b in range(B):
-                # Compute distances to centroid
-                dist_to_centroid = (points[b] - centroid[b]).norm(dim=-1)  # (N,)
-                
-                # Select K closest points to centroid
-                _, closest_indices = torch.topk(dist_to_centroid, min(K, N), largest=False)
-                
-                # Form pairs from closest points
-                if len(closest_indices) >= 2:
-                    idx_i = closest_indices[:K]
-                    idx_j = closest_indices[:K]
-                else:
-                    idx_i = closest_indices
-                    idx_j = closest_indices
-                
-                p_i = points[b, idx_i]
-                p_j = points[b, idx_j]
-                
-                diff = p_i - p_j
-                dist = diff.norm(dim=-1)
-                norm_i = p_i.norm(dim=-1, keepdim=True).clamp(min=1e-8)  # (K, 1)
-                norm_j = p_j.norm(dim=-1, keepdim=True).clamp(min=1e-8)  # (K, 1)
-                cos_ang = (p_i * p_j).sum(dim=-1) / (norm_i.squeeze(-1) * norm_j.squeeze(-1))  # (K,)
-                
-                pair_feat = torch.cat([diff, dist.unsqueeze(-1), cos_ang.unsqueeze(-1)], dim=-1)
-                pair_features.append(pair_feat)
-            
-            result = torch.stack(pair_features, dim=0)  # (B, K, D+2)
-            return result.view(B, -1)  # (B, K × (D + 2))
+            # K8 (denetim): bu dal dejenere idi — idx_i = idx_j = closest_indices[:K]
+            # tüm çiftleri (p, p) yapıyordu (diff=0, dist=0, cos=1) ve centroid
+            # maskesiz hesaplanıyordu. "İki farklı noktadan çift" alternatifi
+            # özellik semantiğini değiştirirdi; PureCloudLM ctor'ı sampling_method
+            # iletmediğinden mod varsayılanda kapalı (use_pair_approx=False).
+            # state_dict anahtarları her iki yolda da değişmez (§3.1).
+            raise NotImplementedError(
+                "centroid sampling devre dışı: en-yakın-nokta çiftleri (p, p)'ye "
+                "dejenere olur; sampling_method='random' kullanın.")
         
         else:
             raise ValueError(f"Unknown sampling method: {self.sampling_method}")
@@ -306,6 +295,10 @@ class PureCloudLM(nn.Module):
         super().__init__()
         self.d_cloud_dim = d_cloud_dim
         self.vocab_size = vocab_size
+        # K9: pos_len eskiden hiç kullanılmıyordu; artık generate() için
+        # sınır. PositionalEncoding buffer şekli DEĞİŞTİRİLMEZ (§3.1) →
+        # max_len=2048 sabit kalır; etkin sınır min(pos_len, buffer) olur.
+        self.max_pos_len = pos_len
         
         # Embedding + Dynamic Positional Encoding (NO Transformer!)
         self.embedding = nn.Embedding(vocab_size, d_model)
@@ -368,6 +361,13 @@ class PureCloudLM(nn.Module):
                  eos_id: int = 1, top_k: int = 50) -> torch.Tensor:
         """Autoregressive generation"""
         self.eval()
+        # K9: pos_len artık etkin sınır — prompt + üretim buffer'dan
+        # (2048) taşarsa sessiz slice hatası yerine net hata ver.
+        cap = min(self.max_pos_len, self.pos_enc.pe.shape[-2])
+        if tokens.size(1) + max_new > cap:
+            raise ValueError(
+                f"generate: prompt ({tokens.size(1)}) + max_new ({max_new}) "
+                f"pozisyon sınırını aşıyor ({cap})")
         generated = tokens.clone()
         with torch.no_grad():
             for _ in range(max_new):

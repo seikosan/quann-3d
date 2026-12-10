@@ -11,6 +11,8 @@ fraud and normal transactions land on opposite sides of a random split).
 """
 from __future__ import annotations
 
+import sys
+
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import GroupKFold
@@ -49,6 +51,12 @@ def split_by_user(df: pd.DataFrame, n_splits: int = 5, seed: int = config.SEED):
     # Fallback: not enough distinct groups for a group split (e.g. the bundled
     # single-user User0 file) -> stratified random split instead.
     if n_groups < max(3, n_splits):
+        # WARNING (denetim): davranış değişmedi ama bu yolda grup ayrımı yok —
+        # aynı kullanıcının satırları train ve test'e düşebilir (sızıntı riski).
+        print(f"WARNING: split_by_user: {n_groups} benzersiz kullanıcı < "
+              f"{max(3, n_splits)}; grup ayrımı atlandı, stratified RANDOM split "
+              f"kullanılıyor — aynı kullanıcı train+test'e denk olabilir (sızıntı riski).",
+              file=sys.stderr)
         from sklearn.model_selection import train_test_split
         y = get_label(df)
         idx = np.arange(len(df))

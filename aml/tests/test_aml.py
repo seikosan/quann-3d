@@ -8,6 +8,11 @@ import torch
 
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 sys.path.insert(0, SRC)
+# Modül adı çakışması kilidi: config/quantize fraud ve complaints'le ortak
+# üst-düzey ad; takım-koşusunda sys.modules önbelleği sys.path'ten önce
+# geçtiği için yanlış paketin modülü alınabilir. Kendi zincirimizi tazele.
+for _stale in ("config", "quantize"):
+    sys.modules.pop(_stale, None)
 
 import config
 from generator import generate_transactions

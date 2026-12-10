@@ -4,9 +4,10 @@ import math
 import random
 
 import torch
+import torch.nn.functional as F
 
 from purecloudlm import PureCloudLM
-from purecloudlm.train import TrainConfig, make_batch, train_epoch
+from purecloudlm.train import TrainConfig, make_batch, split_corpus, train_epoch
 
 
 def _tiny_model() -> PureCloudLM:
@@ -30,8 +31,35 @@ def test_make_batch_pads_inputs_and_picks_next_token_target() -> None:
     inputs, targets, mask = make_batch(
         tokens, seq_len=4, eos_id=9, device=torch.device("cpu"))
     assert inputs.shape == (2, 4)
-    assert targets.tolist() == [6, 0], "hedef seq_len sonraki token; yoksa 0"
+    # O3: kısa dizide hedef 0 (`<pad>`, BPE special token) atanır — bu artık
+    # "buggy" değil: train_epoch bu hedefi ignore_index=0 ile loss'a sokmaz
+    # (aşağıdaki test_cross_entropy_ignores_pad_target bunu doğrular).
+    assert targets.tolist() == [6, 0]
     assert mask.tolist() == [[True, True, True, True], [True, True, False, False]]
+
+
+def test_cross_entropy_ignores_pad_target() -> None:
+    """O3: token 0 (`<pad>`) gerçek hedef olamaz → ignore_index=0.
+
+    `<pad>` hedefli örnek loss'a katkı vermemeli: ignore_index ile hesaplanan
+    loss, yalnız gerçek hedefli satırların loss'una eşit olmalı.
+    """
+    torch.manual_seed(0)
+    logits = torch.randn(3, 16)
+    targets = torch.tensor([5, 0, 7])
+    loss_with_pad = F.cross_entropy(logits, targets, ignore_index=0)
+    loss_real_only = F.cross_entropy(logits[[0, 2]], targets[[0, 2]])
+    assert torch.allclose(loss_with_pad, loss_real_only)
+
+
+def test_split_corpus_follows_agents_4_1() -> None:
+    """K1: %80/%10/%10 split, deterministik (AGENTS §4.1, train_wiki deseni)."""
+    texts = [str(i) for i in range(100)]
+    tr, va, te = split_corpus(texts, seed=42)
+    assert (len(tr), len(va), len(te)) == (80, 10, 10)
+    assert set(tr) | set(va) | set(te) == set(texts)
+    assert not set(tr) & set(va) and not set(tr) & set(te) and not set(va) & set(te)
+    assert split_corpus(texts, seed=42) == (tr, va, te)  # aynı tohum → aynı bölünme
 
 
 def test_make_batch_masks_eos() -> None:

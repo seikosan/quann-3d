@@ -40,7 +40,7 @@ import random
 import argparse
 import numpy as np
 
-from train_wiki import BPETokenizer, load_txt, CloudLM
+from train_wiki import BPETokenizer, load_txt, CloudLM, split_corpus
 
 
 # ─────────────────────────────────────────────
@@ -180,13 +180,28 @@ def step_train(args, tok):
     device = "mps" if torch.backends.mps.is_available() else \
              "cuda" if torch.cuda.is_available() else "cpu"
 
+    # K2: örnek shuffle'ı global random modülünü kullanır → tohumla.
+    random.seed(args.seed)
+    torch.manual_seed(args.seed)
+
     texts = load_txt(args.corpus, args.max_texts)
     print(f"  {len(texts)} cümle")
 
-    all_tokens = [tok.encode(t) for t in texts]
-    all_tokens = [t for t in all_tokens if len(t) >= args.seq_len + 1]
-    print(f"  {len(all_tokens)} cümle (≥{args.seq_len+1} token)")
-    print(f"  Ort. uzunluk: {np.mean([len(t) for t in all_tokens]):.1f}")
+    # K2 (AGENTS §4.1): %80 train / %10 validation / %10 test (seed=args.seed).
+    # Eğitim yalnız train bölümünde; best seçimi val-PPL ile; test bölümü
+    # step_compare'da okunur (eğitimde görülmez).
+    train_texts, val_texts, _test_texts = split_corpus(texts, args.seed)
+
+    def _encode_valid(rows):
+        encoded = [tok.encode(t) for t in rows]
+        return [t for t in encoded if len(t) >= args.seq_len + 1]
+
+    all_tokens = _encode_valid(train_texts)
+    val_tokens = _encode_valid(val_texts)
+    print(f"  ≥{args.seq_len+1} token: train {len(all_tokens)} | val {len(val_tokens)} "
+          f"| test {len(_test_texts)} (split seed={args.seed})")
+    if all_tokens:
+        print(f"  Ort. uzunluk (train): {np.mean([len(t) for t in all_tokens]):.1f}")
 
     eos_id = tok._tokenizer.token_to_id("<eos>") or 1
 
@@ -255,8 +270,21 @@ def step_train(args, tok):
         scheduler.step()
         avg = epoch_loss / max(n_batches, 1)
         ppl = math.exp(min(avg, 20))
+        # K2 (AGENTS §4.1): best seçimi val-PPL ile; val boşsa (çok küçük
+        # corpus) train-PPL'e düşülür ve satırda işaretlenir.
+        val_ppl = None
+        if val_tokens:
+            val_ppl = evaluate_ppl(model, tok, val_texts, device, args.seq_len,
+                                   args.arch, n=len(val_texts))
+            model.train()  # evaluate_ppl eval modunda bırakır
+        sel_ppl = val_ppl if val_ppl is not None else ppl
         elapsed = time.time() - t0
-        print(f"  Epoch {epoch+1:3d}/{args.epochs} | loss={avg:.4f} | ppl={ppl:.2f} | {elapsed:.0f}s (cum)", flush=True)
+        if val_ppl is not None:
+            print(f"  Epoch {epoch+1:3d}/{args.epochs} | loss={avg:.4f} | train_ppl={ppl:.2f} "
+                  f"| val_ppl={val_ppl:.2f} | {elapsed:.0f}s (cum)", flush=True)
+        else:
+            print(f"  Epoch {epoch+1:3d}/{args.epochs} | loss={avg:.4f} | ppl={ppl:.2f} "
+                  f"| {elapsed:.0f}s (cum)", flush=True)
 
         ckpt = {
             "epoch": epoch + 1, "model_state": model.state_dict(),
@@ -264,18 +292,24 @@ def step_train(args, tok):
             "scheduler_state": scheduler.state_dict(),
             "vocab_size": tok.num_tokens,
             "config": {"arch": args.arch, "d_model": args.d_model, "n_layers": args.layers},
-            "ppl": ppl,
+            # K2: "ppl" artık SEÇİM metriğidir (val-PPL; val yoksa train-PPL).
+            "ppl": sel_ppl,
+            "train_ppl": ppl,
+            **({"val_ppl": val_ppl} if val_ppl is not None else {}),
             "best_ppl": best_ppl,
+            "seed": args.seed,
+            "split_seed": args.seed,
         }
         if (epoch + 1) % 5 == 0:
             torch.save(ckpt, os.path.join(args.save_dir, f"baseline_{epoch+1}.pt"))
-        if ppl < best_ppl:
-            best_ppl = ppl
+        if sel_ppl < best_ppl:
+            best_ppl = sel_ppl
             ckpt["best_ppl"] = best_ppl
             torch.save(ckpt, os.path.join(args.save_dir, "baseline_best.pt"))
 
     total = time.time() - t0
-    print(f"\n  ✅ {total:.0f}s ({total/60:.1f}dk) | Best PPL: {best_ppl:.2f}")
+    metric = "val" if val_tokens else "train"
+    print(f"\n  ✅ {total:.0f}s ({total/60:.1f}dk) | Best PPL ({metric}): {best_ppl:.2f}")
     return model, best_ppl
 
 
@@ -292,8 +326,8 @@ def evaluate_ppl(model, tok, texts, device, seq_len, arch, n=2000, seed=0):
             if len(ids) < seq_len + 1:
                 continue
             for i in range(0, len(ids) - seq_len, seq_len):
-                if i + seq_len >= len(ids):
-                    continue  # next token yok (kısa cümle kuyruğu)
+                # K11: `range(0, len(ids)-seq_len, seq_len)` zaten
+                # i + seq_len < len(ids) garantiler → ölü guard kaldırıldı.
                 inp = torch.tensor([ids[i:i+seq_len]], device=device)
                 mask = (inp != 0) & (inp != eos_id)
                 tgt1 = torch.tensor([ids[i+seq_len]], device=device)
@@ -332,19 +366,26 @@ def step_compare(args, tok):
     base.load_state_dict(bckpt["model_state"])
     base.to(device)
 
-    print(f"\n  CloudLM   : {count_params(cloud):,} params (epoch {cckpt['epoch']}, train PPL {cckpt['ppl']:.2f})")
-    print(f"  {bcfg['arch']:8s}: {count_params(base):,} params (epoch {bckpt['epoch']}, train PPL {bckpt['ppl']:.2f})")
+    # K2: checkpoint "ppl" = seçim metriği; yeni checkpoint'lerde val-PPL
+    # ("val_ppl" anahtarı var), eskilerde train-PPL → etiket kaynağı söyleir.
+    c_metric = "val PPL" if "val_ppl" in cckpt else "train PPL"
+    b_metric = "val PPL" if "val_ppl" in bckpt else "train PPL"
+    print(f"\n  CloudLM   : {count_params(cloud):,} params (epoch {cckpt['epoch']}, {c_metric} {cckpt['ppl']:.2f})")
+    print(f"  {bcfg['arch']:8s}: {count_params(base):,} params (epoch {bckpt['epoch']}, {b_metric} {bckpt['ppl']:.2f})")
 
     cloud_tok = BPETokenizer.load(args.cloud_bpe) if args.cloud_bpe else tok
     base_tok = BPETokenizer.load(args.base_bpe) if args.base_bpe else tok
     if cloud_tok is None or base_tok is None:
         raise SystemExit("--cloud-bpe/--base-bpe eksik tokenizer için --bpe gerekli")
 
+    # K2 (AGENTS §4.1): karşılaştırma %10 test bölümünde — eskiden tüm
+    # corpus (eğitim bölümü dahil) üzerinden "held-out" deniyordu.
     texts = load_txt(args.corpus, args.max_texts)
-    print(f"\n  Ortak held-out PPL ({min(args.eval_n, len(texts))} cümle):")
+    _, _, test_texts = split_corpus(texts, args.seed)
+    print(f"\n  Ortak test PPL ({min(args.eval_n, len(test_texts))} cümle, split seed={args.seed}):")
     print(f"    Tokenizer: CloudLM={args.cloud_bpe or args.bpe or 'varsayılan'} | Baseline={args.base_bpe or args.bpe or 'varsayılan'}")
-    c_ppl = evaluate_ppl(cloud, cloud_tok, texts, device, args.seq_len, "cloud", args.eval_n)
-    b_ppl = evaluate_ppl(base, base_tok, texts, device, args.seq_len, bcfg["arch"], args.eval_n)
+    c_ppl = evaluate_ppl(cloud, cloud_tok, test_texts, device, args.seq_len, "cloud", args.eval_n)
+    b_ppl = evaluate_ppl(base, base_tok, test_texts, device, args.seq_len, bcfg["arch"], args.eval_n)
     print(f"    CloudLM  : {c_ppl:.2f}")
     print(f"    Baseline : {b_ppl:.2f}")
 
@@ -371,7 +412,7 @@ def step_compare(args, tok):
     print(f"\n{'='*60}")
     print("  ÖZET")
     print(f"{'='*60}")
-    print(f"  {'Model':12s} {'Params':>12s} {'Held-out PPL':>14s}")
+    print(f"  {'Model':12s} {'Params':>12s} {'Test PPL':>14s}")
     print(f"  {'CloudLM':12s} {count_params(cloud):>12,} {c_ppl:>14.2f}")
     print(f"  {bcfg['arch']:12s} {count_params(base):>12,} {b_ppl:>14.2f}")
     print()
@@ -394,8 +435,8 @@ def main():
     ap.add_argument("--layers", type=int, default=4)
     ap.add_argument("--grad-clip", type=float, default=0.5,
                     help="Grad norm clipping (default: 0.5, matching CloudLM)")
-    ap.add_argument("--save-dir", type=str,
-                    default=os.path.join(ROOT, "checkpoints", "baseline_200k"))
+    ap.add_argument("--seed", type=int, default=42,
+                    help="Split/shuffle tohumu (AGENTS §4.1, varsayılan: 42)")
     ap.add_argument("--cloud-ckpt", type=str, default=None)
     ap.add_argument("--base-ckpt", type=str, default=None)
     ap.add_argument("--eval-n", type=int, default=2000)

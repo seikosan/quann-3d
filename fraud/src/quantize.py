@@ -88,6 +88,12 @@ class FeatureQuantizer:
         self.bins: dict[str, np.ndarray] = {}      # quantile edges
         self.cat_map: dict[str, dict] = {}         # cat value -> bucket
         self.vocab_size = 0
+        # Ay token eşlemesi sürümü. False = legacy (month doğrudan bucket;
+        # ay 12 → 11'e çöker, bucket 0 kullanılmaz). True = düzeltmeli
+        # (month-1 → 0-11, tüm bucket'lar kullanılır). fit() yeni eğitimde
+        # True yazar; from_dict eski paketlerde False'a düşer ki eski
+        # checkpoint'lerle üretilmiş skorlar birebir yeniden üretilebilsin.
+        self.month_zero_based = False
         self._fitted = False
 
     # ------------------------------------------------------------------ fit
@@ -123,6 +129,8 @@ class FeatureQuantizer:
             self.n_per_feature[key] = nb
             offset += nb
         self.vocab_size = offset
+        # Yeni eğitimde daima düzeltmeli ay eşlemesi (bkz. __init__ notu).
+        self.month_zero_based = any(k == "month" for k, _, _ in self.specs)
         self._fitted = True
         return self
 
@@ -141,7 +149,16 @@ class FeatureQuantizer:
         if kind == "int":
             # FIXED: Handle NaN before astype("int64")
             s_clean = s.fillna(0)
-            return np.clip(s_clean.astype("int64"), 0, n - 1).values
+            v = s_clean.astype("int64")
+            if key == "month" and self.month_zero_based:
+                # FIXED (denetim): ay veride 1-12; legacy clip(0, 11) ay 12'yi
+                # 11 ile çakıştırıyor ve bucket 0'ı kullanılmıyor bırakıyordu.
+                # month_zero_based=True iken month-1 -> 0-11 (tüm bucket'lar).
+                # Eşleme sürümü quantizer.json/checkpoint içinde taşınır:
+                # eski paketler (bayrak yok) legacy davranışta kalır, yeni
+                # eğitimler düzeltmeli eşlemeyi kaydeder.
+                v = v - 1
+            return np.clip(v, 0, n - 1).values
         # cat / cat_topn
         v = s.astype(str).values
         cmap = self.cat_map[key]
@@ -187,6 +204,7 @@ class FeatureQuantizer:
                      for k, v in self.bins.items()},
             "cat_map": {k: dict(v) for k, v in self.cat_map.items()},
             "vocab_size": int(self.vocab_size),
+            "month_zero_based": bool(self.month_zero_based),
         }
 
     @classmethod
@@ -200,5 +218,8 @@ class FeatureQuantizer:
                    for k, v in d["bins"].items()}
         fq.cat_map = {k: dict(v) for k, v in d["cat_map"].items()}
         fq.vocab_size = int(d["vocab_size"])
+        # Eski paketlerde bayrak yok -> legacy eşleme (skorlar birebir
+        # yeniden üretilebilir kalır). Yeni paketlerde fit() True yazar.
+        fq.month_zero_based = bool(d.get("month_zero_based", False))
         fq._fitted = True
         return fq

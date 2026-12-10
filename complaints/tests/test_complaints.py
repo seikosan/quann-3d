@@ -8,6 +8,10 @@ import torch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
+# Modül adı çakışması kilidi (src modülleri → config; fraud/aml'le ortak ad):
+# takım-koşusunda sys.modules önbelleği sys.path'ten önce geçer.
+for _stale in ("config",):
+    sys.modules.pop(_stale, None)
 
 from audit_drift import weekly_distribution_drift
 from datasets_cfpb import load_cfpb
@@ -50,8 +54,13 @@ def test_dataset_filters_deterministic_sample_and_chronological_split(tmp_path):
     assert len(first) == 8
     assert first["narrative"].tolist() == second["narrative"].tolist()
     assert first["date"].is_monotonic_increasing
-    assert first["split"].value_counts().to_dict() == {"train": 5, "drift": 3}
-    assert set(first["split"]) == {"train", "drift"}
+    # 80/10/10 kronolojik bölüş (AGENTS.md §4.1): n=8'de tr=int(8*0.8)=6,
+    # va=int(8*0.1)=0 → val dilimi BOŞ (küçük fixture'da beklenen; kod
+    # train_reader.py:56-60 boş val'i fit/val örtüşmesi olmadan açıkça
+    # reddeder). drift = en yeni %20. Eski assert (70/30 → 5/3) sızıntılı
+    # bölüşmeyi kodluyordu; yeni davranışa göre güncellendi.
+    assert first["split"].value_counts().to_dict() == {"train": 6, "drift": 2}
+    assert set(first["split"]) <= {"train", "val", "drift"}
     assert first["week"].notna().all()
 
 

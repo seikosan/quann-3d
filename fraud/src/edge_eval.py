@@ -228,8 +228,8 @@ def latency(dp: DeployPath, model, n_tx: int, k: int, reps: int, fp) -> dict:
 def _macs(model, k: int, d_cloud: int, hidden: int) -> int:
     """Analytic MACs/forward for the deploy graph at K points (dense pair cost)."""
     D = model.D
-    pt = (D * hidden + hidden) + (hidden * hidden + hidden) + (hidden * d_cloud + d_cloud) * 0 \
-        + (hidden * hidden + hidden) + (hidden * d_cloud + d_cloud)
+    # FIXED (denetim): ölü kod kaldırıldı — önceki satır (`... * 0 + ...`)
+    # hemen sonraki atamada eziliyordu.
     pt = (D * hidden + hidden) + (hidden * hidden + hidden) + (hidden * d_cloud + d_cloud)
     pr = ((D + 4) * hidden + hidden) + (hidden * hidden + hidden) + (hidden * d_cloud + d_cloud)
     geom = 3 * k * k * D
@@ -336,7 +336,8 @@ def int8_auc(base: DeployPath, fp=None, n_test: int = 300000, test_frac: float =
     on the train split (approximate; older checkpoints predate the bundled
     quantizer, so their recorded AUC is not fully reproducible).
     LayerNorm + geometry + QUANN table stay fp32 (mixed precision); only MLP
-    Linears go 8-bit. Scales calibrated on a calib slice, AUC on the full test.
+    Linears go 8-bit. Scales calibrated on the VAL split (never test — FIXED
+    K3), AUC on the full test.
     """
     _log("6/6 INT8 AUC — FP32 vs INT8(tensor/channel) on NATURAL-rate held-out test", fp)
     import copy
@@ -352,17 +353,31 @@ def int8_auc(base: DeployPath, fp=None, n_test: int = 300000, test_frac: float =
 
     data = tq.build_data(df, 50000, 10000, n_test, 0.5, test_frac)
     yte = data["y"][data["te_sel"]]
+    va_sel = data["va_sel"]
+    # FIXED (K3): INT8 kalibrasyonu artık VAL diliminde. Önceki kod
+    # test tokenlarının ilk calib_n satırını kullanıyordu -> INT8
+    # AUC/drift sayıları sızıntılıydı. Val boşsa sessizce testte
+    # kalibre etmek yerine açık hata fırlatılır.
+    if len(va_sel) == 0:
+        raise RuntimeError("INT8 kalibrasyonu için val dilimi boş — "
+                           "build_data val seçimini kontrol edin; "
+                           "testte kalibrasyon kabul edilmez.")
     if fq is not None:
         tok_te = fq.transform(df.iloc[data["te_sel"]])
+        tok_va = fq.transform(df.iloc[va_sel])
     else:
         tok_te = data["tok_te"]
+        tok_va = data["tok_va"]
     del df
     gc.collect()
     print(f"  tokenized with {'bundled' if fq is not None else 're-fit'} quantizer", flush=True)
 
     t = torch.tensor(tok_te, dtype=torch.long)
     msk = (t != 0) & (t != 1)
-    calib, calib_msk = t[:calib_n], msk[:calib_n]
+    n_cal = min(calib_n, len(va_sel))
+    calib = torch.tensor(tok_va[:n_cal], dtype=torch.long)
+    calib_msk = (calib != 0) & (calib != 1)
+    print(f"  INT8 calibration: VAL slice (n={n_cal:,}) — test never used", flush=True)
     base.eval()
 
     pf = _chunked_proba(base, t, msk)
@@ -386,6 +401,7 @@ def int8_auc(base: DeployPath, fp=None, n_test: int = 300000, test_frac: float =
 
     res = {"n_test": int(len(yte)), "n_fraud": int(yte.sum()),
            "base_rate": float(yte.mean()),
+           "calibrated_on": f"val split (n={n_cal})",
            "auc_fp32": a_fp32, "auc_int8_tensor": a_tensor,
            "auc_int8_channel": a_channel,
            "delta_tensor": a_tensor - a_fp32,
@@ -426,8 +442,17 @@ def main():
     os.makedirs(config.LOGS_DIR, exist_ok=True)
 
     log_path = os.path.join(config.LOGS_DIR, "run_edge_eval.log")
+    # FIXED (denetim): log dosyası try/finally ile kapanır — önceki kodda
+    # ara adımda hata olursa tutamaç açık kalıyordu.
     fp = open(log_path, "a")
+    try:
+        _eval_body(args, fp)
+    finally:
+        fp.close()
 
+
+def _eval_body(args, fp):
+    """main()'in gövdesi — log tutamacı finally ile kapanabilsin diye ayrıldı."""
     _log("EDGE EVAL — QUANN hybrid as a small edge model", fp)
     print(f"  checkpoint: {args.checkpoint}")
     if fp:
@@ -471,7 +496,6 @@ def main():
     with open(out, "w") as f:
         json.dump(results, f, indent=2, default=float)
     _log(f"done -> {out}", fp)
-    fp.close()
     print(f"\n  {json.dumps(results['footprint'])}")
     print(f"  {json.dumps(results['latency'])}")
     print(f"  {json.dumps(results['int8_auc'])}")

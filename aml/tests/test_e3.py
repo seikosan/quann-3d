@@ -9,9 +9,13 @@ from sklearn.model_selection import train_test_split
 
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 sys.path.insert(0, SRC)
+# Modül adı çakışması kilidi (config fraud/complaints'le ortak): takım-
+# koşusunda sys.modules önbelleği sys.path'ten önce geçer. Kendi zincirimizi tazele.
+for _stale in ("config", "quantize"):
+    sys.modules.pop(_stale, None)
 
 import config
-from e3_chain import BASE_SPECS, CHAIN_SPECS, E3Quantizer
+from e3_chain import BASE_SPECS, CHAIN_SPECS, E3Quantizer, add_chain_features
 from e3b_chain import PROBE_COUNTS, _probe_report, _split
 from generator_hard import CLASS_SHARES, generate_hard_transactions
 
@@ -34,8 +38,6 @@ def test_hard_generator_is_deterministic_imbalanced_noisy_and_observed_hops():
 
 def test_idless_quantizer_changes_only_by_the_chain_feature_family():
     tx, windows = generate_hard_transactions(n_transactions=4_000, seed=config.SEED)
-    from e3_chain import add_chain_features
-
     windows = add_chain_features(tx, windows)
     base = E3Quantizer(include_chain=False)
     chain = E3Quantizer(include_chain=True)

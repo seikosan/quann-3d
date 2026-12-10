@@ -147,9 +147,13 @@ def main():
     optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
 
     # Learning rate scheduler with warmup
+    # FIXED (denetim O12, kullanıcı kararı 2026-12-10): max_lr=LR*10 idi →
+    # efektif tepe LR, config'ten 10× yüksekti. Artık tepe = config LR.
+    # Not: bu değişiklik eğitim dinamiğini değiştirir; eski checkpoint'lerle
+    # run karşılaştırması için yeniden koşu gerekir.
     scheduler = torch.optim.lr_scheduler.OneCycleLR(
         optimizer,
-        max_lr=LEARNING_RATE * 10,
+        max_lr=LEARNING_RATE,
         epochs=TOTAL_EPOCHS,
         steps_per_epoch=len(dataloader),
         pct_start=WARMUP_EPOCHS / TOTAL_EPOCHS,

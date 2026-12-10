@@ -2,9 +2,11 @@
 
 Arşivlenen scriptlerin (bkz. `_archive/refactor_2026_11/purecloudlm/`) ortak
 iskeleti: corpus yükleme (dosya başına cap, toplam cap) → BPE encode + uzunluk
-filtresi → shuffle(seed=42) → batch döngüsü (NaN bekçisi, gradyan kırpma,
-cosine plan, nokta-uzayı yardımcı kaybı) → en iyi PPL checkpoint'i + erken
-durdurma. Hyperparameter farkları `TrainConfig` üzerinden CLI ile verilir.
+filtresi → %80/%10/%10 split (AGENTS §4.1, seed=42) → epoch-başı tohumlu
+shuffle → batch döngüsü (NaN bekçisi, gradyan kırpma, cosine plan, nokta-uzayı
+yardımcı kaybı) → en iyi VAL-PPL checkpoint'i (yalnız tam-NaN epoch'ta break
+var; gerçek erken durdurma YOKTUR) → final PPL yalnız %10 test bölümünde
+raporlanır. Hyperparameter farkları `TrainConfig` üzerinden CLI ile verilir.
 
 Checkpoint şeması arşiv scriptleriyle birebirdir (`model_state`, `config` …);
 `eval_test.py` bunu `checkpoint["model_state"]` olarak okur.
@@ -101,6 +103,25 @@ def load_corpus(cfg: TrainConfig) -> list[str]:
     return texts
 
 
+def split_corpus(texts: list[str], seed: int = 42) -> tuple[list[str], list[str], list[str]]:
+    """AGENTS §4.1: %80 train / %10 validation / %10 test.
+
+    Desen `training/train_wiki.py:split_corpus` ile aynı: indeks kopyası
+    `random.Random(seed)` ile karıştırılır, `int(n*0.8)` / `int(n*0.1)` kesilir.
+    Deterministiktir; test bölümü eğitimde görülmez, yalnız `main` sonunda
+    final PPL raporu için okunur.
+    """
+    idx = list(range(len(texts)))
+    random.Random(seed).shuffle(idx)
+    n = len(idx)
+    tr, va = int(n * 0.8), int(n * 0.1)
+    return (
+        [texts[i] for i in idx[:tr]],
+        [texts[i] for i in idx[tr:tr + va]],
+        [texts[i] for i in idx[tr + va:]],
+    )
+
+
 def encode_filter(tok: BPETokenizer, texts: Iterable[str],
                   cfg: TrainConfig) -> list[list[int]]:
     """Encode eder ve `min_len <= len <= max_len` filtreler (tüm script'lerin kuralı)."""
@@ -120,7 +141,12 @@ def encode_filter(tok: BPETokenizer, texts: Iterable[str],
 
 def make_batch(batch_tokens: list[list[int]], seq_len: int, eos_id: int,
                device: torch.device) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-    """(inputs, targets, mask): ilk seq_len token girdi, sonraki token hedef."""
+    """(inputs, targets, mask): ilk seq_len token girdi, sonraki token hedef.
+
+    seq_len'den kısa dizilerde hedef 0 (`<pad>`) atanır; bu hedef
+    `train_epoch`'te `ignore_index=0` ile loss'a girmez (token 0 = `<pad>`,
+    gerçek hedef olamaz — BPE künyesi: `<pad>=0, <eos>=1, <unk>=2`).
+    """
     batch_inputs: list[list[int]] = []
     batch_targets: list[int] = []
     for t in batch_tokens:
@@ -137,8 +163,9 @@ def train_epoch(model: PureCloudLM, all_tokens: list[list[int]],
                 cfg: TrainConfig, eos_id: int) -> tuple[float, int, int]:
     """Tek epoch; (ortalama word loss, NaN atlanan batch, ölçülen batch) döner.
 
-    Adımlama: shuffle YOKTUR (epoch başlangıcında bir kez çağırılır); NaN loss
-    backward YAPILMADAN atlanır (arşiv "stable" reçetelerinin davranışı).
+    Shuffle epoch döngüsünde `main` içinde epoch başına tohumlu yapılır
+    (K5); bu fonksiyon kendi içinde shuffle ETMEZ. NaN loss backward
+    YAPILMADAN atlanır (arşiv "stable" reçetelerinin davranışı).
     """
     model.train()
     epoch_loss, n_batches, nan_count = 0.0, 0, 0
@@ -148,7 +175,8 @@ def train_epoch(model: PureCloudLM, all_tokens: list[list[int]],
 
         optimizer.zero_grad()
         logits, next_point, _ = model(inputs, mask)
-        word_loss = F.cross_entropy(logits, targets)
+        # O3: kısa dizilerin `<pad>`(0) hedefi loss'a girmemeli → ignore_index=0.
+        word_loss = F.cross_entropy(logits, targets, ignore_index=0)
 
         target_embedding = model.embedding(targets) * math.sqrt(
             model.embedding.embedding_dim)
@@ -169,6 +197,30 @@ def train_epoch(model: PureCloudLM, all_tokens: list[list[int]],
             n_batches += 1
     avg = epoch_loss / n_batches if n_batches else float("inf")
     return avg, nan_count, n_batches
+
+
+def evaluate_ppl(model: PureCloudLM, tokens: list[list[int]], cfg: TrainConfig,
+                 eos_id: int, device: torch.device) -> float:
+    """Verilen token bölümü üzerinde PPL (eğitimle aynı make_batch penceresi).
+
+    Loss token-ağırlıklı: `reduction="sum"` + `<pad>`(0) hedeflerin sayılmadığı
+    token sayısı (ignore_index=0 ile aynı küme).
+    """
+    if not tokens:
+        return float("inf")
+    model.eval()
+    total_loss, n_tokens = 0.0, 0
+    with torch.no_grad():
+        for i in range(0, len(tokens), cfg.batch_size):
+            inputs, targets, mask = make_batch(
+                tokens[i : i + cfg.batch_size], cfg.seq_len, eos_id, device)
+            logits, _, _ = model(inputs, mask)
+            total_loss += F.cross_entropy(
+                logits, targets, ignore_index=0, reduction="sum").item()
+            n_tokens += int((targets != 0).sum())
+    if n_tokens == 0:
+        return float("inf")
+    return math.exp(min(total_loss / n_tokens, 20))
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
@@ -213,9 +265,14 @@ def main(argv: list[str] | None = None) -> None:
     tok = BPETokenizer.load(cfg.bpe_path)
     logger.info("BPE: %d token", tok.num_tokens)
 
-    all_tokens = encode_filter(tok, texts, cfg)
-    rng = random.Random(cfg.seed)
-    rng.shuffle(all_tokens)
+    # K1 (AGENTS §4.1): %80 train / %10 val / %10 test — eğitim yalnız train
+    # bölümünde; best seçimi val-PPL ile; test yalnız final raporda okunur.
+    train_texts, val_texts, test_texts = split_corpus(texts, cfg.seed)
+    all_tokens = encode_filter(tok, train_texts, cfg)
+    val_tokens = encode_filter(tok, val_texts, cfg)
+    test_tokens = encode_filter(tok, test_texts, cfg)
+    logger.info("Bölüm (seed=%d): train %d | val %d | test %d geçerli cümle",
+                cfg.seed, len(all_tokens), len(val_tokens), len(test_tokens))
     eos_id = tok._tokenizer.token_to_id("<eos>") or 1
 
     model_cfg = cfg.model_cfg(tok.num_tokens)
@@ -234,6 +291,10 @@ def main(argv: list[str] | None = None) -> None:
     t0 = time.time()
 
     for epoch in range(1, cfg.epochs + 1):
+        # K5: tohumlu shuffle epoch BAŞINA (eskiden döngüden önce bir kez →
+        # tüm epoch'lar aynı sıra).
+        rng = random.Random(cfg.seed + epoch)
+        rng.shuffle(all_tokens)
         avg, nan_count, n_batches = train_epoch(
             model, all_tokens, optimizer, device, cfg, eos_id)
         scheduler.step()
@@ -241,11 +302,17 @@ def main(argv: list[str] | None = None) -> None:
             logger.warning("Epoch %d tamamen NaN — eğitim durduruluyor", epoch)
             break
         ppl = math.exp(min(avg, 20))
-        logger.info("Epoch %d/%d | loss=%.4f | ppl=%.2f | NaN=%d | %.1f dk",
-                    epoch, cfg.epochs, avg, ppl, nan_count, (time.time() - t0) / 60)
+        # K1: best seçimi val-PPL ile (AGENTS §4.1); val boşsa train-PPL'e düşülür.
+        val_ppl = (evaluate_ppl(model, val_tokens, cfg, eos_id, device)
+                   if val_tokens else None)
+        sel_ppl = val_ppl if val_ppl is not None else ppl
+        logger.info("Epoch %d/%d | loss=%.4f | train_ppl=%.2f | val_ppl=%s | NaN=%d | %.1f dk",
+                    epoch, cfg.epochs, avg, ppl,
+                    f"{val_ppl:.2f}" if val_ppl is not None else "-",
+                    nan_count, (time.time() - t0) / 60)
 
-        if ppl < best_ppl:
-            best_ppl = ppl
+        if sel_ppl < best_ppl:
+            best_ppl = sel_ppl
             torch.save({
                 "epoch": epoch,
                 "model_state": model.state_dict(),
@@ -254,12 +321,20 @@ def main(argv: list[str] | None = None) -> None:
                 "best_ppl": best_ppl,
                 "config": model_cfg,
                 "corpus_size": len(all_tokens),
+                "train_ppl": ppl,
+                **({"val_ppl": val_ppl} if val_ppl is not None else {}),
+                "split_seed": cfg.seed,
                 "total_time": time.time() - t0,
             }, out_dir / cfg.ckpt_name)
-            logger.info("✓ En iyi checkpoint (ppl=%.2f)", best_ppl)
+            metric = "val_ppl" if val_ppl is not None else "train_ppl"
+            logger.info("✓ En iyi checkpoint (%s=%.2f)", metric, best_ppl)
 
-    logger.info("BİTTİ — en iyi ppl %.2f, %.1f dk, %d cümle",
-                best_ppl, (time.time() - t0) / 60, len(all_tokens))
+    # K1: final PPL YALNIZ test bölümünde raporlanır (eğitimde görülmedi).
+    test_ppl = (evaluate_ppl(model, test_tokens, cfg, eos_id, device)
+                if test_tokens else float("nan"))
+    logger.info("BİTTİ — en iyi %s %.2f | final test PPL %.2f | %.1f dk | train %d cümle",
+                "val_ppl" if val_tokens else "train_ppl", best_ppl, test_ppl,
+                (time.time() - t0) / 60, len(all_tokens))
 
 
 if __name__ == "__main__":

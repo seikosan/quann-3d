@@ -12,6 +12,7 @@ from torch.utils.data import DataLoader, Dataset
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from contextcloud.model import ContextCloudLM
+from contextcloud.task_utils import shift_target_2d
 
 logging.basicConfig(
     level=logging.INFO,
@@ -91,22 +92,33 @@ def collate_fn(batch):
 
 
 def evaluate_long_text(model, tokens, mask, vocab_size):
-    """Evaluate model on a single long text."""
+    """Evaluate model on a single long text.
+
+    Denetim O5 düzeltmesi: eğitimde hedef `shift_target_2d` ile girdiden
+    çıkarılır (train_stable.py:33); burada hedef girdide bırakılıyordu →
+    dağılım uyuşmazlığı + iyimser PPL (model hedefi kendi girdisinden
+    kopyalıyordu). Artık eğitimle aynı shift deseni uygulanır: girdi
+    temizlenir, hedef girdiden bağımsız okunur.
+    """
     model.eval()
     tokens = tokens.unsqueeze(0)
     mask = mask.unsqueeze(0)
 
-    with torch.no_grad():
-        logits = model(tokens.unsqueeze(1), sentence_mask=mask.unsqueeze(1))
-
     valid_count = mask[0].sum().item()
-    if valid_count > 0:
-        target = min(tokens[0, valid_count - 1].item(), vocab_size - 1)
-        log_probs = torch.log_softmax(logits[0], dim=-1)
-        loss = -log_probs[target]
-        ppl = torch.exp(loss)
-        return loss.item(), ppl.item()
-    return float('nan'), float('nan')
+    if valid_count == 0:
+        return float('nan'), float('nan')
+
+    # Eğitimle aynı desen: son geçerli token hedefe çevrilir, girdiden silinir.
+    clean_tokens, clean_mask, targets = shift_target_2d(tokens, mask, vocab_size)
+
+    with torch.no_grad():
+        logits = model(clean_tokens.unsqueeze(1), sentence_mask=clean_mask.unsqueeze(1))
+
+    target = int(targets[0].item())
+    log_probs = torch.log_softmax(logits[0], dim=-1)
+    loss = -log_probs[target]
+    ppl = torch.exp(loss)
+    return loss.item(), ppl.item()
 
 
 def main():
@@ -148,9 +160,6 @@ def main():
         hidden=128,
         max_tokens=128,  # Must match checkpoint
     )
-
-    # Load trained weights
-    model.load_state_dict(checkpoint["model_state_dict"])
 
     # Load trained weights
     model.load_state_dict(checkpoint["model_state_dict"])

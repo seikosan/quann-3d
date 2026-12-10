@@ -2,45 +2,9 @@
   {
     "rule": "antecedent_basis",
     "severity": "error",
-    "message": "'söz konusu aynı fiziksel veri' için önceki metinde tanıtım yok (önce 'bir …' veya numaralı tanım gerekir)",
-    "line": 1,
-    "snippet": "söz konusu küme durumundan bir görev skoru üretmek; ve söz konusu aynı fiziksel veri bloğu üzerinden sistem iç",
-    "section": "istem",
-    "extra": {}
-  },
-  {
-    "rule": "antecedent_basis",
-    "severity": "error",
-    "message": "'söz konusu çift' için önceki metinde tanıtım yok (önce 'bir …' veya numaralı tanım gerekir)",
+    "message": "'söz konusu adımda çift' için önceki metinde tanıtım yok (önce 'bir …' veya numaralı tanım gerekir)",
     "line": 3,
-    "snippet": "İstem 1'e göre, söz konusu çift-geometri özelliklerini türetme adımının",
-    "section": "istem",
-    "extra": {}
-  },
-  {
-    "rule": "antecedent_basis",
-    "severity": "error",
-    "message": "'söz konusu permütasyon' için önceki metinde tanıtım yok (önce 'bir …' veya numaralı tanım gerekir)",
-    "line": 4,
-    "snippet": "İstem 1'e göre, söz konusu permütasyon-değişmez bir küme durumu oluştur",
-    "section": "istem",
-    "extra": {}
-  },
-  {
-    "rule": "antecedent_basis",
-    "severity": "error",
-    "message": "'söz konusu sistem içi hata' için önceki metinde tanıtım yok (önce 'bir …' veya numaralı tanım gerekir)",
-    "line": 6,
-    "snippet": "İstem 1'e göre, söz konusu sistem içi hata analizi ve drift izleme veri",
-    "section": "istem",
-    "extra": {}
-  },
-  {
-    "rule": "antecedent_basis",
-    "severity": "error",
-    "message": "'söz konusu işlemciye bağlı bir' için önceki metinde tanıtım yok (önce 'bir …' veya numaralı tanım gerekir)",
-    "line": 7,
-    "snippet": "En az bir donanım işlemcisi ve söz konusu işlemciye bağlı bir bellek içeren bilgi işle",
+    "snippet": "İstem 1'e göre, söz konusu adımda çift-geometri özelliklerini türetme a",
     "section": "istem",
     "extra": {}
   },

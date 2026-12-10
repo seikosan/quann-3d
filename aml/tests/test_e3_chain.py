@@ -7,6 +7,10 @@ import numpy as np
 
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 sys.path.insert(0, SRC)
+# Modül adı çakışması kilidi (config fraud/complaints'le ortak): takım-
+# koşusunda sys.modules önbelleği sys.path'ten önce geçer. Kendi zincirimizi tazele.
+for _stale in ("config", "quantize"):
+    sys.modules.pop(_stale, None)
 
 import config
 from e3_chain import BASE_SPECS, CHAIN_SPECS, E3Quantizer, add_chain_features

@@ -159,7 +159,11 @@ class MemoryContextModel(nn.Module):
             chunk_state = self.chunk_encoder(chunk, mask)  # (B, Dim)
             
             # Read from memory
-            memory_read = self.memory.read(chunk_state)  # (B, Dim)
+            # FIXED (denetim K6): çalışan bellek geçiriliyor — write()'ın
+            # güncellediği bellek artık bir sonraki chunk'ın okumasına giriyor
+            # → write_gate/write_update gradyan alıyor. (memory=None eski
+            # statik yolu korur; backward-compatible.)
+            memory_read = self.memory.read(chunk_state, memory)  # (B, Dim)
             
             # Combine chunk state and memory read
             combined = torch.cat([chunk_state, memory_read], dim=-1)  # (B, 2*Dim)

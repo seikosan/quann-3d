@@ -90,14 +90,20 @@ def build_examples(encoded_rows: Sequence[Sequence[int]],
 
     Filtre + pencereleme `training/train_wiki.py:193-197` (_encode_valid +
     iter_shuffled_batches iç halkası :50-55) ile aynı semantik:
-    ≥ seq_len+1 token'lı cümlelerde i ∈ [0, len-seq_len) için
-    (tokens[i:i+seq_len], tokens[i+seq_len]). Not: BPETokenizer.encode
+    ≥ max(MIN_TOKENS, seq_len+1) token'lı cümlelerde i ∈ [0, len-seq_len)
+    için (tokens[i:i+seq_len], tokens[i+seq_len]). Not: BPETokenizer.encode
     sonuna <eos> ekler (RESEARCH.md "Ölçülmüş Bulgular", commit e429df6) —
     hedef eos olabilir; eğitim/protokol bunu içerir, replika da içerir.
     """
     examples: List[Tuple[List[int], int]] = []
+    # Denetim düzeltmesi (KÜÇÜK): MIN_TOKENS sabiti tanımlıydı ama filtre
+    # `seq_len + 1`'i inline yazıyordu. Protokol tabanı artık sabitten;
+    # seq_len büyütülürse taban seq_len+1'e yükselir (cümle başına en az
+    # bir örnek üretilebilsin). Mevcut çağıranlar seq_len=SEQ_LEN geçtiği
+    # için filtre değeri değişmez (test_split.py:92 aynı semantiği korur).
+    min_tokens = max(MIN_TOKENS, seq_len + 1)
     for tokens in encoded_rows:
-        if len(tokens) < seq_len + 1:
+        if len(tokens) < min_tokens:
             continue
         for i in range(len(tokens) - seq_len):
             examples.append((tokens[i:i + seq_len], tokens[i + seq_len]))

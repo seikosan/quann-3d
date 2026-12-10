@@ -84,9 +84,15 @@ def build_data(df, n_train, n_val, n_test, train_frac, test_frac, seed=config.SE
     uniq = np.unique(groups)
     fold = user_folds(len(uniq), n_splits=10)
     fold_of_user = {int(u): int(f) for u, f in zip(uniq, fold)}
-    tr_users = sorted({int(u) for u in uniq if fold_of_user[int(u)] in range(7)})
-    va_users = sorted({int(u) for u in uniq if fold_of_user[int(u)] == 7})
-    te_users = sorted({int(u) for u in uniq if fold_of_user[int(u)] >= 8})
+    # FIXED (2026-12-10): 70/10/20 -> 80/10/10 (AGENTS §4.1). 10 fold yapısı
+    # korunur: tr=fold 0-7 (%80), va=fold 8 (%10), te=fold 9 (%10). Test
+    # bölmesi final değerlendirme için ayrı kalır; val->test disiplini aynı.
+    # NOT: bu değişim kullanıcıların split'e atanmasını değiştirir — önceki
+    # koşuların sonuç dosyaları bu yeni split ile yeniden koşulmalıdır.
+    # (make_figures.py'deki ayna kod da senkron tutuldu.)
+    tr_users = sorted({int(u) for u in uniq if fold_of_user[int(u)] <= 7})
+    va_users = sorted({int(u) for u in uniq if fold_of_user[int(u)] == 8})
+    te_users = sorted({int(u) for u in uniq if fold_of_user[int(u)] == 9})
 
     tr_sel = sample_from_users(df, tr_users, n_train, train_frac, seed)
     va_sel = sample_from_users(df, va_users, n_val, train_frac, seed + 1)

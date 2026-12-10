@@ -8,6 +8,10 @@ import pytest
 
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
 sys.path.insert(0, SRC)
+# Modül adı çakışması kilidi (compliance_report → config; fraud/complaints'le
+# ortak ad): takım-koşusunda sys.modules önbelleği sys.path'ten önce geçer.
+for _stale in ("config", "quantize"):
+    sys.modules.pop(_stale, None)
 
 from compliance_report import (  # noqa: E402
     ALLOWED_LABELS,

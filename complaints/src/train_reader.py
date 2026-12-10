@@ -54,7 +54,10 @@ def run(n_sample=N_SAMPLE, epochs=EPOCHS, max_len=MAX_LEN, batch_size=BATCH_SIZE
     fit_frame = train_frame.iloc[:validation_at].copy()
     val_frame = train_frame.iloc[validation_at:].copy()
     if val_frame.empty:
-        val_frame = fit_frame.tail(1).copy()
+        # Eski fallback (val = fit.tail(1)) fit/val arasında 1 satır ÖRTÜŞMESİ
+        # yaratıyordu — sızıntı. val zaten fit dışında kurulur; len>=2 garantisiyle
+        # bu dalın düşmesi beklenmez, yine de sessiz sızıntı yerine açıkça bildir.
+        raise ValueError("Validation slice is empty — cannot split fit/val without overlap")
 
     from cloudlm.tokenizer import BPETokenizer
     tokenizer = BPETokenizer(vocab_size=BPE_VOCAB_SIZE).train(

@@ -57,9 +57,10 @@ gradyan geri yayılımı olmadan eğitmeyi araştırır.
   `logs/run_r4_contextcloud_memory.log:4` satırında 280151; val —
   `logs/run_r4_contextcloud_memory.log:550` satırında 9.4801; global val —
   `logs/run_r4_contextcloud_global2.log:2296` satırında 7.7961.
-- Contextcloud memory/stable validation değerleri gerçek held-out değildir:
-  “val” aynı train dataloader üzerinden hesaplanıyor
-  (`contextcloud/train_memory_context.py:340`; `contextcloud/train_stable.py:191`).
+- R4 dönemi Contextcloud memory/stable "val" değerleri gerçek held-out değildi
+  (aynı train dataloader'da hesaplanıyordu); R5'te kalktı (`24b131f` leak-free
+  split): güncel kodda ayrı val_loader var (`contextcloud/train_stable.py:117,125`;
+  `contextcloud/train_memory_context.py:326,335`). R4 val sayıları train-val'dir.
 - Kanıtsız katkı adayları: memory encoder'daki padding-pool ve paylaşılan
   `encoder_layer`; etkileri henüz ölçülmedi
   (`contextcloud/train_memory_context.py:93`; `contextcloud/train_memory_context.py:108`).
