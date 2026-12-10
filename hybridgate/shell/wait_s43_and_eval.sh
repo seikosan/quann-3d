@@ -3,9 +3,16 @@
 # bitince ("TEST TAMAM"), hybridgate değerlendirmesini CPU'da koşar.
 # Kullanıcı kararı 2026-12-09: s43 ckpt tekrarı (R11d sinyalinin tekrarı).
 #
+# DÜZELTME 2026-12-10: ilk koşu --split-seed vermedi → split seed=42 sabit
+# kaldı; oysa s43 model seed=43 split'te eğitildi (train_wiki.py:190
+# args.seed). Seed-42 test diliminin %79,7'si s43'ün train verisiydi →
+# pure 38.31 artefaktı (gerçek: R10 test 85.03). Şimdi --split-seed 43 +
+# *_s43split43 etiketleri; kontamine çıktılar *_INVALID-split42 olarak
+# karantinada. PROTOKOL: split tohumu = modelin eğitim tohumu.
+#
 # Protokol `run_hybridgate.sh` ile birebir aynı (pure / gated 50K /
-# gated tam-train); tek fark: --ckpt-dir combined_cap_s43 ve *_s43 etiketleri.
-# CPU-ONLY: MPS'e dokunmaz — R10 kuyruğu (4/6+) paralel koşmaya devam eder.
+# gated tam-train); fark: --ckpt-dir combined_cap_s43 + --split-seed 43.
+# CPU-ONLY: MPS'e dokunmaz — R10 kuyruğu paralel koşmaya devam eder.
 #
 # Çıktı: logs/run_hybridgate_s43_driver.log (append-only)
 set -u
@@ -34,19 +41,19 @@ done
 header "s43 eğitimi+testi TAMAM — çapraz kontrol: R10'un kendi test PPL'i"
 grep "Test PPL" "$S43_LOG" | tail -1 | tee -a "$DRIVER"
 
-header "1/3: PURE taban (s43 ckpt, tüm test, CPU)"
-python3 -u hybridgate/run_eval.py --mode pure --tag pure_r10s43 \
-    --ckpt-dir "$CKPT" 2>&1 | tee -a "$DRIVER"
+header "1/3: PURE taban (s43 ckpt, split-seed 43, tüm test, CPU)"
+python3 -u hybridgate/run_eval.py --mode pure --tag pure_r10s43split43 \
+    --ckpt-dir "$CKPT" --split-seed 43 2>&1 | tee -a "$DRIVER"
 [ "${PIPESTATUS[0]}" -ne 0 ] && { header "PURE fazı başarısız"; exit 1; }
 
-header "2/3: GATED indeks=50K cümle (VAL'da τ/λ seçimi → TEST tek evaluation)"
-python3 -u hybridgate/run_eval.py --mode gated --tag gated_50k_s43 \
-    --index-size 50000 --ckpt-dir "$CKPT" 2>&1 | tee -a "$DRIVER"
+header "2/3: GATED indeks=50K cümle (VAL'de τ/λ seçimi → TEST tek evaluation)"
+python3 -u hybridgate/run_eval.py --mode gated --tag gated_50k_s43split43 \
+    --index-size 50000 --ckpt-dir "$CKPT" --split-seed 43 2>&1 | tee -a "$DRIVER"
 [ "${PIPESTATUS[0]}" -ne 0 ] && { header "GATED-50K fazı başarısız"; exit 1; }
 
-header "3/3: GATED indeks=tam train (159888 cümle; VAL'da τ/λ seçimi)"
-python3 -u hybridgate/run_eval.py --mode gated --tag gated_full_s43 \
-    --index-size 159888 --ckpt-dir "$CKPT" 2>&1 | tee -a "$DRIVER"
+header "3/3: GATED indeks=tam train (159888 cümle; VAL'de τ/λ seçimi)"
+python3 -u hybridgate/run_eval.py --mode gated --tag gated_full_s43split43 \
+    --index-size 159888 --ckpt-dir "$CKPT" --split-seed 43 2>&1 | tee -a "$DRIVER"
 [ "${PIPESTATUS[0]}" -ne 0 ] && { header "GATED-FULL fazı başarısız"; exit 1; }
 
-header "s43 değerlendirmesi TAMAM: logs/metrics_hybridgate_{pure_r10s43,gated_50k_s43,gated_full_s43}.json"
+header "s43 değerlendirmesi TAMAM: logs/metrics_hybridgate_{pure_r10s43split43,gated_50k_s43split43,gated_full_s43split43}.json"

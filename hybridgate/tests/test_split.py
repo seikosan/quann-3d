@@ -59,6 +59,23 @@ def test_split_seed_changes_permutation():
     assert split_corpus(texts, seed=42) != split_corpus(texts, seed=43)
 
 
+def test_run_pipeline_split_seed_param_wired():
+    """--split-seed plumbing regresyon kilidi: run_pipeline split_seed alır.
+
+    PROTOKOL (s43/split42 olayı, 2026-12-10): split tohumu modelin eğitimde
+    kullandığı tohumla eşleşmeli. s43 model seed=43 split'te eğitildi
+    (train_wiki.py:190 args.seed); seed=42 split ile değerlendirilirse test
+    diliminin ~%79,7'si modelin train verisine ait olur → PPL artefaktı
+    (85.03 gerçek ↔ 38.31 kontamine). Parametre yoksa/varsayılan 42'den
+    saparsa bu test kırılır.
+    """
+    import inspect
+    from hybridgate.run_eval import run_pipeline
+    sig = inspect.signature(run_pipeline)
+    assert "split_seed" in sig.parameters
+    assert sig.parameters["split_seed"].default == SPLIT_SEED
+
+
 def test_load_txt_length_filter(tmp_path):
     """20-300 karakter filtresi + max_lines SEMANTİĞİ (ham satır sayacı)."""
     p = tmp_path / "c.txt"

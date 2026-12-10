@@ -231,7 +231,7 @@ def _encode_rows(tok, texts: Sequence[str], limit: Optional[int]) -> List[List[i
 def run_pipeline(mode: str, tag: str, index_size: Optional[int],
                  corpus: Path, ckpt_dir: Path,
                  max_eval_sentences: Optional[int], gen_n: int,
-                 gen_tokens: int) -> Dict[str, object]:
+                 gen_tokens: int, split_seed: int = SPLIT_SEED) -> Dict[str, object]:
     """Tek koşunun uçtan uca pipeline'ı; metrics payload'ını döndürür."""
     if not _TAG_RE.match(tag):
         raise ValueError(f"geçersiz tag: {tag!r}")
@@ -253,10 +253,10 @@ def run_pipeline(mode: str, tag: str, index_size: Optional[int],
 
     # ---- 1/7 corpus + split ----
     t0 = time.time()
-    header(1, f"corpus yükle + 80/10/10 split (seed={SPLIT_SEED}) corpus={corpus.name} "
+    header(1, f"corpus yükle + 80/10/10 split (seed={split_seed}) corpus={corpus.name} "
               f"max_texts={MAX_TEXTS}" + (" [DUMAN]" if smoke else ""))
     texts = load_txt(corpus, MAX_TEXTS)
-    train, val, test = split_corpus(texts, seed=SPLIT_SEED)
+    train, val, test = split_corpus(texts, seed=split_seed)
     step_seconds["split"] = round(time.time() - t0, 2)
     log_line(log_path, f"corpus={len(texts)} split train={len(train)} "
                        f"val={len(val)} test={len(test)}")
@@ -414,7 +414,7 @@ def run_pipeline(mode: str, tag: str, index_size: Optional[int],
         "max_eval_sentences": max_eval_sentences,
         "corpus": str(corpus),
         "corpus_sentences": len(texts),
-        "split_seed": SPLIT_SEED,
+        "split_seed": split_seed,
         "split_sizes": {"train": len(train), "val": len(val), "test": len(test)},
         "val_sentences_filtered": len(val_texts_f),
         "test_sentences_filtered": len(test_texts_f),
@@ -477,12 +477,18 @@ def main() -> None:
                          "N cümleyle kısalt; tam koşuda kullanılmaz")
     ap.add_argument("--gen-n", type=int, default=8)
     ap.add_argument("--gen-tokens", type=int, default=30)
+    ap.add_argument("--split-seed", type=int, default=SPLIT_SEED,
+                    help="Split tohumu. PROTOKOL: modelin EĞİTİMDE kullandığı "
+                         "tohumla eşleşmeli (R10 s42→42, s43→43); farklı tohum "
+                         "test dilimini modelin train verisiyle çakıştırır "
+                         "(s43/split42 olayı: %79,7 örtüşme → PPL artefaktı)")
     args = ap.parse_args()
     run_pipeline(
         mode=args.mode, tag=args.tag, index_size=args.index_size,
         corpus=args.corpus, ckpt_dir=args.ckpt_dir,
         max_eval_sentences=args.max_eval_sentences,
-        gen_n=args.gen_n, gen_tokens=args.gen_tokens)
+        gen_n=args.gen_n, gen_tokens=args.gen_tokens,
+        split_seed=args.split_seed)
 
 
 if __name__ == "__main__":
