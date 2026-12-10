@@ -11,11 +11,11 @@ kunye-kaynak: otomatik (devir_yaz.py)
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-11 00:59)
+## Durum (makine üretti · 2026-12-11 01:27)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: c30be66 DEVIR.md: devir yenileme — R11e s43 tekrari + kontaminasyon dersi islendi
-- Değişen dosya: 78 → RESEARCH.md, aml/src/e2p_design.py, aml/src/train_aml.py, aml/tests/test_aml.py, aml/tests/test_compliance.py
+- HEAD: b76ffe8 Audit-fix turu: 56 denetim bulgusu kapatildi (6 kritik, 12 onemli, 38 kucuk)
+- Değişen dosya: 17 → aml/src/e2_explain.py, genmetrics/results/hybridgate_gated_50k_s43_INVALID-split42.json, genmetrics/results/hybridgate_gated_50k_s43split43.json, genmetrics/results/hybridgate_gated_full_s43_INVALID-split42.json, genmetrics/results/hybridgate_gated_full_s43split43.json
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - ölçüm: === EĞİTİM DURUMU (kaynak: ham dosya) ===
@@ -26,6 +26,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 - ölçüm: geçen süre    : 62815 s = 17.45 saat
 - Açık kartlar (pano yok): (belirtilmedi)
 <!-- MAKINE:BITIR -->
+
 
 
 
