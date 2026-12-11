@@ -1,0 +1,104 @@
+{
+  "generated": "2026-12-11 15:19:08",
+  "checkpoint": {
+    "path": "/Users/serkankose/Documents/quann-3d/fraud/results/quann_hybrid_full.pt",
+    "size_kb": 642.4,
+    "sha256": "c2476b883b977f6f800714b82688c09f01fc9339b9ec2e222d5ed503b64b9ade"
+  },
+  "model": {
+    "D": 8,
+    "d_model": 32,
+    "d_cloud": 128,
+    "vocab": 221,
+    "quann_points": 215,
+    "K": 13
+  },
+  "artifacts": {
+    "model_onnx": "model.onnx",
+    "model_onnx_kb": 548.4,
+    "model_onnx_sha256": "1c58587172fd9f3a707f8645faf99013f5c8fa77fa930059765cc3014032753d",
+    "quantizer": "quantizer.json",
+    "quantizer_kb": 5.5,
+    "token_decoder": "token_decoder.json",
+    "token_decoder_kb": 16.5,
+    "decoder_entries": 221
+  },
+  "self_test": {
+    "n_rows": 19963,
+    "max_abs_diff": 7.450580596923828e-07,
+    "p99_abs_diff": 4.285573993456637e-07,
+    "tx_per_s": 34336.30210130779,
+    "cases": [
+      {
+        "row": 4105,
+        "true_class": "fraud",
+        "p_fraud": 0.9957605004310608,
+        "decoded": [
+          "amount~[31.03,46.53)",
+          "hour=13",
+          "month=10",
+          "dayofweek=0",
+          "is_weekend=0",
+          "year~[2013.00,2016.00)",
+          "zip~[0.00,8401.00)",
+          "Use Chip=Online Transaction",
+          "MCC=5300",
+          "Merchant State=ONLINE",
+          "Merchant City=ONLINE",
+          "Merchant Name=1913477460590765860",
+          "error_type=none"
+        ]
+      },
+      {
+        "row": 9291,
+        "true_class": "normal",
+        "p_fraud": 0.9988621473312378,
+        "decoded": [
+          "amount~[46.53,66.60)",
+          "hour=6",
+          "month=11",
+          "dayofweek=2",
+          "is_weekend=0",
+          "year~[2013.00,2016.00)",
+          "zip~[0.00,8401.00)",
+          "Use Chip=Swipe Transaction",
+          "MCC=5411",
+          "Merchant State=other",
+          "Merchant City=Rome",
+          "Merchant Name=-727612092139916043",
+          "error_type=none"
+        ]
+      },
+      {
+        "row": 13690,
+        "true_class": "fraud",
+        "p_fraud": 0.0011844051769003272,
+        "decoded": [
+          "amount>100.00",
+          "hour=8",
+          "month=9",
+          "dayofweek=0",
+          "is_weekend=0",
+          "year~[2008.00,2013.00)",
+          "zip~[91606.00,94804.00)",
+          "Use Chip=Swipe Transaction",
+          "MCC=5411",
+          "Merchant State=CA",
+          "Merchant City=other",
+          "Merchant Name=97032797689821735",
+          "error_type=none"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "inputs": "ids (B,K) int64 token matrix + mask (B,K) bool (mask = ids not in {0,1})",
+    "output": "p (B) = P(fraud)",
+    "tokenization": "quantizer.json (FeatureQuantizer.to_dict) maps raw rows -> ids",
+    "explanation": "token_decoder.json maps id -> human-readable label"
+  },
+  "method": {
+    "graph": "baked QUANN point table (V,D) + CloudEncoderND + class_head + sigmoid; same graph as edge_deploy.onnx, re-exported into the deploy package",
+    "parity": "real-row torch vs onnxruntime on the bundled User0 CSV"
+  }
+}

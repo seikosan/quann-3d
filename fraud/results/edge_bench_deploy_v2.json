@@ -1,0 +1,43 @@
+{
+  "task": "T1 deploy re-export from fresh checkpoint (quann_hybrid_full.pt)",
+  "date": "2026-12-11",
+  "branch": "int8-edge-bench",
+  "package_dir": "fraud/results/deploy_v2/",
+  "old_package_untouched": "fraud/results/deploy/ (2026-11-18, bayat; patent atiflari korundu)",
+  "checkpoint": {
+    "path": "/Users/serkankose/Documents/quann-3d/fraud/results/quann_hybrid_full.pt",
+    "size_kb": 642.4,
+    "sha256": "c2476b883b977f6f800714b82688c09f01fc9339b9ec2e222d5ed503b64b9ade"
+  },
+  "checkpoint_sha256_matches_disk": true,
+  "model": {
+    "D": 8,
+    "d_model": 32,
+    "d_cloud": 128,
+    "vocab": 221,
+    "quann_points": 215,
+    "K": 13
+  },
+  "artifacts": {
+    "model_onnx": "model.onnx",
+    "model_onnx_kb": 548.4,
+    "model_onnx_sha256": "1c58587172fd9f3a707f8645faf99013f5c8fa77fa930059765cc3014032753d",
+    "quantizer": "quantizer.json",
+    "quantizer_kb": 5.5,
+    "token_decoder": "token_decoder.json",
+    "token_decoder_kb": 16.5,
+    "decoder_entries": 221
+  },
+  "self_test": {
+    "n_rows": 19963,
+    "max_abs_diff": 7.450580596923828e-07,
+    "p99_abs_diff": 4.285573993456637e-07,
+    "tx_per_s": 34336.30210130779
+  },
+  "export_parity_max_abs_diff": 3.73e-08,
+  "note": "Eski manifest ckpt sha256 iddiasi (2bb6fcd...) guncel dosyayla uyusmiyordu (c2476b8...); yeni manifest disk sha256 ile birebir.",
+  "sources": [
+    "fraud/results/deploy_v2/manifest.json",
+    "logs/run_int8_edge_bench.log"
+  ]
+}
