@@ -11,11 +11,11 @@ kunye-kaynak: otomatik (devir_yaz.py)
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-11 08:06)
+## Durum (makine üretti · 2026-12-11 15:54)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: 6e4c4ce DEVIR.md: commit sonrasi yenileme — audit-fix turu b76ffe8 islendi
-- Değişen dosya: 22 → RESEARCH.md, fraud/results/edge_eval.json, fraud/results/edge_eval_full_scale.json, fraud/results/full_scale_hybrid.json, aml/src/e2_explain.py
+- HEAD: d17aeb8 T6+T3: final-test tek kosu — dogal testte gercek-int8 AUC (static 0.95193/dynamic 0.95188 vs FP32 0.95196, bootstrap CI'lar 0 icerir), drift/flip natural testte, kalibrasyon tohum yayilimi; reproduction Δ=0 (kayitli edge_eval_full_scale.json ile)
+- Değişen dosya: 19 → DEVIR.md, aml/src/e2_explain.py, docs/prompts/, genmetrics/results/hybridgate_gated_50k_s43_INVALID-split42.json, genmetrics/results/hybridgate_gated_50k_s43split43.json
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - ölçüm: === EĞİTİM DURUMU (kaynak: ham dosya) ===
@@ -41,8 +41,10 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 
 
 
+
 ## Sıradaki iş (ajan)
 
+- **int8-edge-bench dalı (11 Ara) — T1–T6 TAMAM (commitler f1f3661→d17aeb8, tester 17✓/1✗/0):** gerçek INT8 artifact (percentile_mm statik 190,7 KB + dinamik 175,5 KB; MinMax tam-kapsam grafiği bozuyor VAL AUC 0,286); doğal test: FP32 0,95196 / gerçek statik 0,95193 / dinamik 0,95188, bootstrap CI'lar 0 içerir; reproduction Δ=0. **Paper'a işlenecek:** T2 3-satır tablo + T3 drift/flip (fake-quant drift mean 0,00454 > gerçek statik 0,00197, flip 63979 vs 14938 — fake-quant drift'i şişiriyor; kayıtlı drift sentez proxy, edge_eval.py:299,481). Kısıt: hedef cihaz yok — laptop CPU alt sınır.
 - **R10 — CloudLM+MemoryBank+ego-trace üç kol: s42+s43 TAMAM, s44 endpoint ölçümü KOŞUYOR (kullanıcı kararı B, 2026-12-11):**
   s42: TEST PPL baseline 85.41 (`logs/run_r10_baseline_s42.log:99`) · memory 86.53 (`logs/run_r10_memory_s42.log:81`) · combined+cap 84.38 (`logs/run_r10_combined_cap_s42.log:82`).
   s43: baseline 84.94 (`logs/run_r10_baseline_s43.log:81`) · memory 84.16 (`logs/run_r10_memory_s43.log:81`) · combined+cap 85.03 (`logs/run_r10_combined_cap_s43.log:82`).
