@@ -131,19 +131,20 @@ D=32 → 0.4261 / 0.9792 / 0.2694 / 55.54× / 88.8 rows/s (`results/quann_rich_d
 This is **not SOTA**. The defensible results are narrower:
 
 1. Point-cloud readers reach near-top tabular AUC-ROC on real data: 0.975–0.977 versus RF 0.973 and GBT 0.981.
-2. On the full 4.7M natural test, hybrid FP32 ROC is 0.9451 (backprop: 0.8938); below the standard RF/GBT ceiling — no parity claim.
-3. Edge/explainability wedge: 529 KB FP32, 138 KB INT8, about 63k tx/s, and identity-based points that can be inspected.
+2. On the corrected 2.37M-row natural test, hybrid FP32 ROC is 0.9520 (real static INT8 0.9519; backprop 0.8938 is pre-fix); below the standard RF/GBT ceiling — no parity claim.
+3. Edge/explainability wedge: 548.4 KB FP32 → 190.7 KB static INT8 (deploy_v2), and identity-based points that can be inspected.
 
 AUC-PR is the meaningful metric under this class imbalance. The best QUANN strong-reader (0.462) stays
 about 0.34 below matched XGBoost (0.8047); more data does not explain the gap (tree/transformer baselines
 broadly flat between the 1.02M and 14.6M training runs); reader capacity, not point dimension, is the lever.
 
-**Full-scale hybrid + edge (2026-10-18; bundled quantizer):** full 4.7M natural test: AUC-ROC **0.9451 FP32**, **0.9367 INT8 channel-wise** (Δ −0.0084), **0.9365
-INT8 tensor-wise**; RF 0.973 / GBT 0.981 remain above hybrid. Natural-rate 100K test subsample
-(130 fraud, base 0.13%; `src/train_quann.py:85-93` `--test-fraud-frac 0.0013`):
-AUC-PR 0.2673, AUC-ROC 0.9351, F2 0.1564, lift 29.0×, 214 converged points. The
-checkpoint bundles its trained quantizer (bit-level AUC reproducible); the old
-0.9581/0.9745 readings (no saved quantizer) are not reproducible. The `D=8/d_cloud=128/d_model=32` artifact is **529 KB FP32 / 138 KB INT8**, ONNX max error `1.0e-7`, about **63k tx/s** native (ORT ~39k). Sources: `results/edge_eval_full_scale.json`, `results/full_scale_hybrid.json`, `results/MANIFEST.md`, `REVISION.md`.
+**Full-scale hybrid + edge (yeniden koşu 2026-12-11, denetim-düzeltmeleri sonrası; CPU-only):** düzeltilmiş doğal test
+(**2,372,258 satır**, fraud=3150): AUC-ROC **0.9520 FP32 / 0.9520 INT8-channel** (`results/edge_eval_full_scale.json`; eski
+2026-10-18 4.7M-satır koşusu 0.9451/0.9367 BAYAT). Gerçek INT8 (ORT, `results/edge_bench_final_test.json`): statik **0.95193** /
+dinamik **0.95188** ↔ FP32 0.95196 — bootstrap CI95'lar 0'ı içerir; reproduction Δ=0. **INT8 teslim reçetesi:** statik `percentile_mm`
+ile (MinMax tam-kapsam grafiği bozar: VAL AUC 0.286, `results/edge_bench_real_int8.json`); kalibrasyon için 1000 gerçek satır yeterli
+(1k→50k sweep: 0.9497 bandı; tohum yayılımı 0.0002, `results/edge_bench_calib_*.json`). Artifact: **548.4 KB FP32 → 190.7 KB statik /
+175.5 KB dinamik** (`results/deploy_v2/`); laptop-CPU throughput ALT SINIR (gerçek INT8 bu CPU'da FP32'den yavaş — ARM kapısı geçilmedi). 100K alt-dilim (pre-fix: AUC-PR 0.2673) ve eski 0.9581/0.9745 okumaları tarihsel kayıt; quantizer pakete gömülü.
 
 **Explanation pilot (2026-10-19; point ablation, `quann_full_hybrid.pt`):** leave-one-point-out logit
 differences on a stratified User0 sample (**827 rows: 27 fraud / 800 normal**).
