@@ -13,7 +13,7 @@ gradyan geri yayılımı olmadan eğitmeyi araştırır.
 
 | Run | Durum / PID | Başlangıç | Plan / beklenen süre | Log |
 |---|---|---|---|---|
-| R10 baseline s44_fixed — endpoint ölçümü (Seçenek B): O1 probe clip'in dinamiği değiştirdiğini gösterdi (s42/s43 clip'siz) → s44 düzeltmeli protokolle sıfırdan; test PPL eski s42/s43 baseline ile (85.41/84.94) kıyaslanıp kuyruk sürdürme/tam-rerun kararı verilecek. Fraud yeniden eğitim TAMAM (02:53). Ölü baseline s44 dizini (ep1-24, eski protokol) kanıt olarak duruyor | koşuyor (PID 63882) | 2026-12-11 03:00 | ~19-20 saat train + test; sonra kıyas kararı | `logs/run_r10_baseline_s44_fixed.log` |
+| R10 baseline s44_fixed — endpoint ölçümü (Seçenek B): O1 probe clip'in dinamiği değiştirdiğini gösterdi (s42/s43 clip'siz) → s44 düzeltmeli protokolle sıfırdan; test PPL eski s42/s43 baseline ile (85.41/84.94) kıyaslanıp kuyruk sürdürme/tam-rerun kararı verilecek. Fraud yeniden eğitim TAMAM (02:53). Ölü baseline s44 dizini (ep1-24, eski protokol) kanıt olarak duruyor | koşuyor (PID 63882) | 2026-12-11 03:00 | ~13-14 saat train (s43 baseline 46791 s = 13,0 saat, `RESEARCH.md:24`; probe epoch-1 ~1029 s) + test; sonra kıyas kararı | `logs/run_r10_baseline_s44_fixed.log` |
 
 ## Son Deneyler
 
