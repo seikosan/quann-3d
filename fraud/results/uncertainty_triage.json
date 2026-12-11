@@ -1,0 +1,239 @@
+{
+  "title": "Uncertainty-gated triage on the natural fraud test set",
+  "created_utc": "2026-12-11T22:27:09Z",
+  "checkpoint": "/Users/serkankose/Documents/quann-3d/fraud/results/quann_full_hybrid.pt",
+  "checkpoint_sha256": "c2476b883b977f6f800714b82688c09f01fc9339b9ec2e222d5ed503b64b9ade",
+  "data": {
+    "csv": "/Users/serkankose/Downloads/archive/credit_card_transactions-ibm_v2.csv",
+    "csv_bytes": 2350744057,
+    "split": "fold 9 of the original 10-fold user split, seed 20261015; all fold-9 rows",
+    "seed": 20261015,
+    "n_test_argument": 4700000,
+    "test_fraud_fraction_argument": 0.0013,
+    "test_users": 200,
+    "rows": 2372258,
+    "fraud": 3150,
+    "normal": 2369108,
+    "base_rate": 0.0013278488258865605,
+    "scoring_seconds": 207.22345262499584,
+    "quantizer_vocab": 221,
+    "quantizer_features": 13,
+    "checkpoint_config": {
+      "vocab_size": 221,
+      "d_model": 32,
+      "d_cloud": 128,
+      "D": 8,
+      "convergence_threshold": 0.05,
+      "expansion_rate": 0.1
+    }
+  },
+  "architecture": {
+    "input_neurons": 13,
+    "hidden_layers": [
+      {
+        "name": "point_dimension",
+        "width": 8
+      },
+      {
+        "name": "cloud_encoder",
+        "width": 128
+      },
+      {
+        "name": "classification_hidden",
+        "width": 64
+      }
+    ],
+    "output_neurons": 1,
+    "model_total_parameters_including_unused_embedding_path": 143050,
+    "active_cpu_inference_parameters": 134658,
+    "quann_points": 215,
+    "kol": "Uygulanamaz: fraud triage sıralama ölçümü; FS/FSG eğitim kolu değil",
+    "budget_B": "Uygulanamaz: çıkarım ölçümü; FS/FSG arama bütçesi değil"
+  },
+  "top_k_definition": "top_n=ceil(K*N); boundary score ties are fractionally allocated to avoid arbitrary tie-break bias",
+  "random_baseline": {
+    "seed": 42,
+    "interpretation": "one reproducible random permutation"
+  },
+  "methods": {
+    "p_fraud_descending": [
+      {
+        "k_fraction": 0.01,
+        "top_n": 23723,
+        "captured_fraud_expected": 2131.0,
+        "capture_rate": 0.6765079365079365,
+        "precision": 0.08982843653838048,
+        "lift": 67.64959593830648,
+        "cutoff_score": 0.840764781676569,
+        "boundary_tie_rows": 5
+      },
+      {
+        "k_fraction": 0.05,
+        "top_n": 118613,
+        "captured_fraud_expected": 2616.0,
+        "capture_rate": 0.8304761904761905,
+        "precision": 0.022054918094981158,
+        "lift": 16.60950980640121,
+        "cutoff_score": 0.1711690648350609,
+        "boundary_tie_rows": 1
+      },
+      {
+        "k_fraction": 0.1,
+        "top_n": 237226,
+        "captured_fraud_expected": 2749.0,
+        "capture_rate": 0.8726984126984128,
+        "precision": 0.011588105856862232,
+        "lift": 8.726976769456597,
+        "cutoff_score": 0.056712443502521054,
+        "boundary_tie_rows": 190
+      },
+      {
+        "k_fraction": 0.2,
+        "top_n": 474452,
+        "captured_fraud_expected": 2893.0,
+        "capture_rate": 0.9184126984126985,
+        "precision": 0.006097560975609756,
+        "lift": 4.592059620596205,
+        "cutoff_score": 0.01752875453412815,
+        "boundary_tie_rows": 52
+      }
+    ],
+    "logit_entropy_descending": [
+      {
+        "k_fraction": 0.01,
+        "top_n": 23723,
+        "captured_fraud_expected": 106.0,
+        "capture_rate": 0.03365079365079365,
+        "precision": 0.004468237575348818,
+        "lift": 3.3650197885783606,
+        "cutoff_score": 0.676644723412291,
+        "boundary_tie_rows": 157,
+        "same_as_probability_band_lift": true
+      },
+      {
+        "k_fraction": 0.05,
+        "top_n": 118613,
+        "captured_fraud_expected": 561.0,
+        "capture_rate": 0.17809523809523808,
+        "precision": 0.0047296670685338035,
+        "lift": 3.5619017589415436,
+        "cutoff_score": 0.39692850281865755,
+        "boundary_tie_rows": 94,
+        "same_as_probability_band_lift": true
+      },
+      {
+        "k_fraction": 0.1,
+        "top_n": 237226,
+        "captured_fraud_expected": 1163.0,
+        "capture_rate": 0.3692063492063492,
+        "precision": 0.004902498039843862,
+        "lift": 3.6920603793663234,
+        "cutoff_score": 0.20935138918522292,
+        "boundary_tie_rows": 7,
+        "same_as_probability_band_lift": true
+      },
+      {
+        "k_fraction": 0.2,
+        "top_n": 474452,
+        "captured_fraud_expected": 2080.0,
+        "capture_rate": 0.6603174603174603,
+        "precision": 0.004384005125913686,
+        "lift": 3.301584518091983,
+        "cutoff_score": 0.08797679687953996,
+        "boundary_tie_rows": 18,
+        "same_as_probability_band_lift": true
+      }
+    ],
+    "p_fraud_uncertainty_band_descending": [
+      {
+        "k_fraction": 0.01,
+        "top_n": 23723,
+        "captured_fraud_expected": 106.0,
+        "capture_rate": 0.03365079365079365,
+        "precision": 0.004468237575348818,
+        "lift": 3.3650197885783606,
+        "cutoff_score": 0.409414464756406,
+        "boundary_tie_rows": 157
+      },
+      {
+        "k_fraction": 0.05,
+        "top_n": 118613,
+        "captured_fraud_expected": 561.0,
+        "capture_rate": 0.17809523809523808,
+        "precision": 0.0047296670685338035,
+        "lift": 3.5619017589415436,
+        "cutoff_score": 0.13561803703611472,
+        "boundary_tie_rows": 94
+      },
+      {
+        "k_fraction": 0.1,
+        "top_n": 237226,
+        "captured_fraud_expected": 1163.0,
+        "capture_rate": 0.3692063492063492,
+        "precision": 0.004902498039843862,
+        "lift": 3.6920603793663234,
+        "cutoff_score": 0.05372878458415091,
+        "boundary_tie_rows": 7
+      },
+      {
+        "k_fraction": 0.2,
+        "top_n": 474452,
+        "captured_fraud_expected": 2080.0,
+        "capture_rate": 0.6603174603174603,
+        "precision": 0.004384005125913686,
+        "lift": 3.301584518091983,
+        "cutoff_score": 0.01745870568934622,
+        "boundary_tie_rows": 18
+      }
+    ],
+    "random_permutation": [
+      {
+        "k_fraction": 0.01,
+        "top_n": 23723,
+        "captured_fraud_expected": 30.0,
+        "capture_rate": 0.009523809523809525,
+        "precision": 0.0012645955401930616,
+        "lift": 0.9523640911070831,
+        "cutoff_score": 2348536.0,
+        "boundary_tie_rows": 1
+      },
+      {
+        "k_fraction": 0.05,
+        "top_n": 118613,
+        "captured_fraud_expected": 150.0,
+        "capture_rate": 0.047619047619047616,
+        "precision": 0.0012646168632443324,
+        "lift": 0.9523801494496106,
+        "cutoff_score": 2253646.0,
+        "boundary_tie_rows": 1
+      },
+      {
+        "k_fraction": 0.1,
+        "top_n": 237226,
+        "captured_fraud_expected": 329.0,
+        "capture_rate": 0.10444444444444445,
+        "precision": 0.0013868631600246178,
+        "lift": 1.0444435638964062,
+        "cutoff_score": 2135033.0,
+        "boundary_tie_rows": 1
+      },
+      {
+        "k_fraction": 0.2,
+        "top_n": 474452,
+        "captured_fraud_expected": 640.0,
+        "capture_rate": 0.20317460317460317,
+        "precision": 0.001348924654127288,
+        "lift": 1.015872159412918,
+        "cutoff_score": 1897807.0,
+        "boundary_tie_rows": 1
+      }
+    ]
+  },
+  "interpretation": {
+    "uncertainty_definition": "Bernoulli logit entropy H(p) and min(p, 1-p) probability band; highest uncertainty ranks first",
+    "binary_rank_equivalence": "For a binary probability, both uncertainty scores are monotone transforms of -abs(logit); their lift should agree except for numeric ties.",
+    "p_fraud_baseline": "Sort by predicted fraud probability, highest first.",
+    "random_baseline": "One seeded random ordering; theoretical expected lift is 1.0, while the recorded realized lift can fluctuate.",
+    "analyst_triage_not_autoreject": true
+  }
+}
