@@ -11,11 +11,11 @@ kunye-kaynak: otomatik (devir_yaz.py)
 # DEVIR — quann-3d
 
 <!-- MAKINE:BASLA -->
-## Durum (makine üretti · 2026-12-11 01:27)
+## Durum (makine üretti · 2026-12-11 08:06)
 Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quann-3d` ile yenilenir.
 
-- HEAD: b76ffe8 Audit-fix turu: 56 denetim bulgusu kapatildi (6 kritik, 12 onemli, 38 kucuk)
-- Değişen dosya: 17 → aml/src/e2_explain.py, genmetrics/results/hybridgate_gated_50k_s43_INVALID-split42.json, genmetrics/results/hybridgate_gated_50k_s43split43.json, genmetrics/results/hybridgate_gated_full_s43_INVALID-split42.json, genmetrics/results/hybridgate_gated_full_s43split43.json
+- HEAD: 6e4c4ce DEVIR.md: commit sonrasi yenileme — audit-fix turu b76ffe8 islendi
+- Değişen dosya: 22 → RESEARCH.md, fraud/results/edge_eval.json, fraud/results/edge_eval_full_scale.json, fraud/results/full_scale_hybrid.json, aml/src/e2_explain.py
 - Kod kapısı: bulgu 0 · uyarı 0 · bilgi 0 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - Doküman kapısı: bulgu 0 · uyarı 0 · bilgi 2 · düzeltme planı: 0 (ayrıntı: python3 ~/.config/opencode/denetim/denetim_plan.py)
 - ölçüm: === EĞİTİM DURUMU (kaynak: ham dosya) ===
@@ -40,25 +40,20 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
 
 
 
+
 ## Sıradaki iş (ajan)
 
-- **R10 — CloudLM+MemoryBank+ego-trace üç kol: TAMAM (tester ✓; detay `RESEARCH.md` "Son Deneyler"):**
-  TEST PPL baseline 85.41 (`logs/run_r10_baseline_s42.log:99`).
-  TEST PPL memory 86.53 (`logs/run_r10_memory_s42.log:81`).
-  combined+cap 84.38 (`logs/run_r10_combined_cap_s42.log:82`); best val 83.76 @ep18 (`logs/run_r10_combined_cap_s42.log:34`).
-  Süre 51319 s (`logs/run_r10_combined_cap_s42.log:68`); log'da non-finite uyarı yok.
-  Orijinal kol3 ep1'de çöktü (loss 86868978395491139584 → NaN, `logs/run_r10_combined_s42.log:33843`);
-  teşhis: decay'siz T birikimi sınırsız büyüdü
-  (|T|max 493.65, `logs/run_r10_ego_diag.log:6551`) + pozitif geri besleme
-  (|A| 1.6692→2.7337, `logs/run_r10_ego_diag.log:24`, `logs/run_r10_ego_diag.log:6551`).
-  Düzeltme: `--ego-trace-cap` ρ=0.5 (`training/shell/run_r10_combined_rerun.sh:25`);
-  ‖T‖≤ρ·‖M‖, patent formu ΔT=η·S(ε)·sign(A)·|A|^p korunur; commit `0ddcf3c` (`training/shell/run_r10_combined_rerun.sh:6`);
-  cap testleri + geniş paket yeşil.
-  combined+cap üç kolun önde — TEK seed → sinyâl; en az üç seed olmadan hüküm yok (R9 emsali).
-  **Sıradaki:** seed tekrar kuyruğu KOŞUYOR (PID 74504, ~3.5-4 gün, başlangıç 19:30 — `RESEARCH.md:16`);
-  koşular bitince üç seed'e + anlamlılık teste geçilecek. Epoch yarıya indirme adayı duruyor
-  (val hepsinde ~ep18'de dibe vurdu: 85.26 (`logs/run_r10_baseline_s42.log:52`),
-  86.00 (`logs/run_r10_memory_s42.log:37`), 83.76 (`logs/run_r10_combined_cap_s42.log:34`)).
+- **R10 — CloudLM+MemoryBank+ego-trace üç kol: s42+s43 TAMAM, s44 endpoint ölçümü KOŞUYOR (kullanıcı kararı B, 2026-12-11):**
+  s42: TEST PPL baseline 85.41 (`logs/run_r10_baseline_s42.log:99`) · memory 86.53 (`logs/run_r10_memory_s42.log:81`) · combined+cap 84.38 (`logs/run_r10_combined_cap_s42.log:82`).
+  s43: baseline 84.94 (`logs/run_r10_baseline_s43.log:81`) · memory 84.16 (`logs/run_r10_memory_s43.log:81`) · combined+cap 85.03 (`logs/run_r10_combined_cap_s43.log:82`).
+  Seed oynaklığı kol farkından büyük (s43 sıralaması s42'nin TERSİ: memory en iyi) → iki seed ile hüküm yok; üçüncü seed sonrası anlamlılık testi.
+  Ölü baseline s44 koşusu ep24/50'de sessizce öldü (log son yazım 11 Ara 01:39, traceback yok — sebep doğrulanmadı; ölü dizin `baseline_s44/` kanıt olarak duruyor).
+  O1 probe: clip düzeltmesi eğitim dinamiğini değiştiriyor (ep1-3: 6.6711/5.8224/5.3810 vs eski kod 6.7215/5.8898/5.4654) → s42/s43 clip'siz koşmuştu (`logs/run_o1_probe_s44.log`).
+  Cap düzeltme geçmişi: decay'siz T birikimi → ep1 NaN (`logs/run_r10_combined_s42.log:33843`); düzeltme `--ego-trace-cap` ρ=0.5, commit `0ddcf3c`.
+  **Sıradaki:** baseline s44_fixed düzeltmeli protokolle sıfırdan koşuyor (PID 63882, `training/shell/run_r10_baseline_s44_fixed.sh`, ~19-20 saat);
+  test PPL s42/s43'e (85.41/84.94) kıyaslanacak — seed bandı içindeyse kuyruk düzeltmeli kodla sürdürülür (memory s44 + combined s44), dışındaysa tam-rerun kararı.
+- **Fraud full-scale yeniden eğitim (denetim-düzeltmeleri sonrası) TAMAM (2026-12-11 02:53, CPU-only 53 dk):** doğal test (2.372.258 satır, fraud=3150) FP32 AUC-ROC **0.9520** / INT8-ch 0.9520 (`fraud/results/edge_eval_full_scale.json`; eski 0.9451/0.9367 bayat, `fraud/logs/run_full_scale_edge_eval.log:52-54`); hybrid test auc_roc 0.9544 / recall 0.7615 (`fraud/results/full_scale_hybrid.json`).
+  **Sıradaki:** `docs/paper_draft.md` bayat fraud sayıları (:281 edge AUC, :349 50K dilim AUC, :351 false-alarm audit — audit ESKİ modelle koştu, sayı değişimiyle güncellenemez, yeniden koşum kararı gerekli) + deploy paketi yeniden export.
 - **R11 indexlm "indeks+zıplama LM" — Faz 0/1/2 TAMAM (tester turları: 8✓/1✗ → 6✓/2✗ → 8✓/1✗/1 kanıtsız):**
   eğitimsiz saf indeks; held-out TEST PPL: trigram 689.58 / faz1 655.82 (`logs/metrics_indexlm_phase1_val.json:27`) /
   faz2 v2-top_r=8 655.68 (`logs/metrics_indexlm_phase2.json:155`) — faz2≈faz1 (−%0,02), trigram marjı %4,92.

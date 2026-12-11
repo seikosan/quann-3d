@@ -6,64 +6,65 @@
     "vocab": 221
   },
   "footprint": {
-    "reader_params": 125312,
+    "reader_params": 126337,
     "head_params": 8321,
     "lm_dead_params": 8392,
-    "quann_point_ids": 214,
+    "quann_point_ids": 215,
     "deploy_vocab": 221,
     "table_floats": 1768,
-    "deploy_fp32_kb": 528.9,
-    "deploy_int8_kb": 138.2,
-    "pt_file_kb": 636.5
+    "deploy_fp32_kb": 532.9,
+    "deploy_int8_kb": 139.2,
+    "pt_file_kb": 642.4
   },
   "latency": {
     "k": 13,
     "n_tx": 2000,
-    "batch_p50_ms": 31.825687969103456,
-    "per_tx_p50_ms": 0.015912843984551728,
-    "per_tx_p99_ms": 0.017278228622744793,
-    "tx_per_s": 62845.10641151401
+    "batch_p50_ms": 32.810916500011444,
+    "per_tx_p50_ms": 0.016405458250005722,
+    "per_tx_p99_ms": 0.017645626369992444,
+    "tx_per_s": 60782.186883477814
   },
   "k_scaling": [
     {
       "k": 13,
       "macs_per_tx": 2522200,
-      "per_tx_p50_ms": 0.019058348584621854,
-      "tx_per_s": 51180.90987574436
+      "per_tx_p50_ms": 0.01935070800751504,
+      "tx_per_s": 50570.79393409846
     },
     {
       "k": 25,
       "macs_per_tx": 8760088,
-      "per_tx_p50_ms": 0.059199543898103,
-      "tx_per_s": 16824.362656601574
+      "per_tx_p50_ms": 0.05779227734326042,
+      "tx_per_s": 17268.485412768096
     },
     {
       "k": 50,
       "macs_per_tx": 34091488,
-      "per_tx_p50_ms": 0.22592594427806034,
-      "tx_per_s": 4439.0513682986775
+      "per_tx_p50_ms": 0.21550276757764664,
+      "tx_per_s": 4654.716977481124
     }
   ],
   "onnx": {
-    "onnx_kb": 543.5,
-    "ort_max_abs_diff": 1.0058283805847168e-07,
-    "ort_per_tx_p50_ms": 0.02578230228391476,
-    "ort_tx_per_s": 39056.267050717805
+    "onnx_kb": 548.4,
+    "ort_max_abs_diff": 1.7881393432617188e-07,
+    "ort_per_tx_p50_ms": 0.019269531499958248,
+    "ort_tx_per_s": 51418.42430806588
   },
   "int8_drift": {
-    "int8_max_abs_dp": 0.3432929813861847,
-    "int8_mean_abs_dp": 0.008917972445487976,
-    "int8_p99_abs_dp": 0.14572913944721222
+    "int8_max_abs_dp": 0.48129764199256897,
+    "int8_mean_abs_dp": 0.002765839919447899,
+    "int8_p99_abs_dp": 0.09148065000772476
   },
   "int8_auc": {
-    "n_test": 4700000,
-    "n_fraud": 6110,
-    "base_rate": 0.0013,
-    "auc_fp32": 0.9450745846153957,
-    "auc_int8_tensor": 0.9364812440872093,
-    "auc_int8_channel": 0.9367113790742326,
-    "delta_tensor": -0.008593340528186388,
-    "delta_channel": -0.008363205541163099,
+    "n_test": 2372258,
+    "n_fraud": 3150,
+    "base_rate": 0.0013278488258865605,
+    "calibrated_on": "val split (n=10000)",
+    "auc_fp32": 0.9519624326626879,
+    "auc_int8_tensor": 0.9520186765223082,
+    "auc_int8_channel": 0.9519727968206425,
+    "delta_tensor": 5.624385962033074e-05,
+    "delta_channel": 1.0364157954634301e-05,
     "tokenized_with": "bundled quantizer",
     "note": "tokenized with the checkpoint's bundled quantizer -> AUC reproducible."
   }
