@@ -1,0 +1,57 @@
+{
+  "calib_n": 10000,
+  "val_n": 50000,
+  "seeds": [
+    {
+      "seed": 0,
+      "tensor": {
+        "auc_roc": 0.9495778219513844,
+        "drift_mean": 0.0045479475520551205,
+        "drift_p99": 0.06867565214633942
+      },
+      "channel": {
+        "auc_roc": 0.9494936849444469,
+        "drift_mean": 0.0039477054961025715,
+        "drift_p99": 0.051846373826265335
+      }
+    },
+    {
+      "seed": 1,
+      "tensor": {
+        "auc_roc": 0.9497011615493822,
+        "drift_mean": 0.004508750047534704,
+        "drift_p99": 0.06410138309001923
+      },
+      "channel": {
+        "auc_roc": 0.9494193292684628,
+        "drift_mean": 0.004245935007929802,
+        "drift_p99": 0.052830424159765244
+      }
+    },
+    {
+      "seed": 2,
+      "tensor": {
+        "auc_roc": 0.9497898467874095,
+        "drift_mean": 0.004528637509793043,
+        "drift_p99": 0.06904645264148712
+      },
+      "channel": {
+        "auc_roc": 0.9495696702568986,
+        "drift_mean": 0.004571735393255949,
+        "drift_p99": 0.06042535975575447
+      }
+    }
+  ],
+  "auc_spread_max_minus_min": {
+    "tensor": 0.00021202483602511535,
+    "channel": 0.00015034098843580423
+  },
+  "env": {
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "cpu_count": 18,
+    "python": "3.14.7",
+    "torch": "2.11.0",
+    "numpy": "2.4.4",
+    "note": "CPU only; MPS bos birakildi (canli CloudLM run'i)."
+  }
+}

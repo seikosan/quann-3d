@@ -1,0 +1,173 @@
+{
+  "protocol": {
+    "checkpoint": "/Users/serkankose/Documents/quann-3d/fraud/results/quann_hybrid_full.pt",
+    "tokenized_with": "bundled quantizer",
+    "calibration": "VAL split n=10000 (test hic kullanilmadi)",
+    "test": "full natural test fold (deterministik build_data; kayitli edge_eval_full_scale.json ile ayni dilim)",
+    "threshold": "VAL FP32 best_threshold(beta=2) = 0.0222",
+    "test_single_run": true
+  },
+  "n_test": 2372258,
+  "n_fraud": 3150,
+  "base_rate": 0.0013278488258865605,
+  "auc": {
+    "fp32_torch": {
+      "auc_roc": 0.9519624326626879,
+      "auc_pr": 0.31358757836702794
+    },
+    "fp32_onnx": {
+      "auc_roc": 0.9519625537986288,
+      "auc_pr": 0.3135858790117425
+    },
+    "fake_tensor": {
+      "auc_roc": 0.9520186765223082,
+      "auc_pr": 0.3200340268328344
+    },
+    "fake_channel": {
+      "auc_roc": 0.9519727968206425,
+      "auc_pr": 0.31806445235296926
+    },
+    "int8_static": {
+      "auc_roc": 0.9519322434153841,
+      "auc_pr": 0.30600616331466135
+    },
+    "int8_dynamic": {
+      "auc_roc": 0.9518817448029667,
+      "auc_pr": 0.31386152011029783
+    }
+  },
+  "reproduction_check": {
+    "source": "/Users/serkankose/Documents/quann-3d/fraud/results/edge_eval_full_scale.json",
+    "fp32_torch": {
+      "recorded": 0.9519624326626879,
+      "rerun": 0.9519624326626879,
+      "diff": 0.0
+    },
+    "fake_tensor": {
+      "recorded": 0.9520186765223082,
+      "rerun": 0.9520186765223082,
+      "diff": 0.0
+    },
+    "fake_channel": {
+      "recorded": 0.9519727968206425,
+      "rerun": 0.9519727968206425,
+      "diff": 0.0
+    }
+  },
+  "fp32_pred_stats": {
+    "tp": 2867,
+    "fp": 410255,
+    "fn": 283,
+    "threshold": 0.022157488544856607
+  },
+  "drift": {
+    "fake_tensor": {
+      "reference": "fp32_torch",
+      "mean": 0.00453758891671896,
+      "p50": 0.0009661316871643066,
+      "p99": 0.0649237334728241,
+      "max": 0.4635278880596161
+    },
+    "fake_channel": {
+      "reference": "fp32_torch",
+      "mean": 0.004089311696588993,
+      "p50": 0.0010637268424034119,
+      "p99": 0.049926042556762695,
+      "max": 0.5305583477020264
+    },
+    "int8_static": {
+      "reference": "fp32_onnx",
+      "mean": 0.001972273224964738,
+      "p50": 0.0002632439136505127,
+      "p99": 0.035942018032073975,
+      "max": 0.3689328730106354
+    },
+    "int8_dynamic": {
+      "reference": "fp32_onnx",
+      "mean": 0.000597755890339613,
+      "p50": 0.00014927983283996582,
+      "p99": 0.00874030590057373,
+      "max": 0.12061169743537903
+    }
+  },
+  "flips": {
+    "fake_tensor": {
+      "flag_flips": 63979,
+      "flip_rate": 0.026969663502030554,
+      "tp": 2895,
+      "fp": 474160,
+      "fn": 255,
+      "d_tp_vs_fp32": 28,
+      "d_fp_vs_fp32": 63905,
+      "d_fn_vs_fp32": -28
+    },
+    "fake_channel": {
+      "flag_flips": 54912,
+      "flip_rate": 0.02314756658002629,
+      "tp": 2893,
+      "fp": 465125,
+      "fn": 257,
+      "d_tp_vs_fp32": 26,
+      "d_fp_vs_fp32": 54870,
+      "d_fn_vs_fp32": -26
+    },
+    "int8_static": {
+      "flag_flips": 14938,
+      "flip_rate": 0.006296954209870933,
+      "tp": 2862,
+      "fp": 403852,
+      "fn": 288,
+      "d_tp_vs_fp32": -5,
+      "d_fp_vs_fp32": -6403,
+      "d_fn_vs_fp32": 5
+    },
+    "int8_dynamic": {
+      "flag_flips": 6623,
+      "flip_rate": 0.002791854848840219,
+      "tp": 2867,
+      "fp": 411410,
+      "fn": 283,
+      "d_tp_vs_fp32": 0,
+      "d_fp_vs_fp32": 1155,
+      "d_fn_vs_fp32": 0
+    }
+  },
+  "bootstrap_auc_delta": {
+    "fp32_torch_vs_fake_tensor": {
+      "delta_auc_mean": 1.784628578551939e-05,
+      "ci95_low": -0.0003686134517085188,
+      "ci95_high": 0.0003607112260027912,
+      "n_boot": 200,
+      "seed": 42
+    },
+    "fp32_torch_vs_fake_channel": {
+      "delta_auc_mean": -1.53482427976287e-05,
+      "ci95_low": -0.00038377281180501654,
+      "ci95_high": 0.00032846169788895436,
+      "n_boot": 200,
+      "seed": 42
+    },
+    "fp32_torch_vs_int8_static": {
+      "delta_auc_mean": -4.608034045866072e-05,
+      "ci95_low": -0.0003040238919171906,
+      "ci95_high": 0.00020124955319170135,
+      "n_boot": 200,
+      "seed": 42
+    },
+    "fp32_torch_vs_int8_dynamic": {
+      "delta_auc_mean": -8.954183986353225e-05,
+      "ci95_low": -0.00025893749288157794,
+      "ci95_high": 9.185301346908705e-05,
+      "n_boot": 200,
+      "seed": 42
+    }
+  },
+  "env": {
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "cpu_count": 18,
+    "python": "3.14.7",
+    "torch": "2.11.0",
+    "numpy": "2.4.4",
+    "note": "CPU only; MPS bos birakildi (canli CloudLM run'i)."
+  }
+}
