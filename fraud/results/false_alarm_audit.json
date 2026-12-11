@@ -3,25 +3,25 @@
   "data": "big-test",
   "seed": 20261015,
   "population": {
-    "n": 4700000,
-    "n_fraud": 6110,
-    "base_rate": 0.0013,
-    "threshold": 0.9969438910484314,
+    "n": 2372258,
+    "n_fraud": 3150,
+    "base_rate": 0.0013278488258865605,
+    "threshold": 0.5998603105545044,
     "threshold_rule": "best-F2 grid",
-    "flagged": 11784,
-    "tp": 1842,
-    "fp": 9942,
-    "fn": 4268,
-    "precision": 0.15631364562118127,
-    "recall": 0.30147299509001635,
+    "flagged": 42125,
+    "tp": 2364,
+    "fp": 39761,
+    "fn": 786,
+    "precision": 0.0561186943620178,
+    "recall": 0.7504761904761905,
     "fp_population": {
-      "n": 9942,
+      "n": 39761,
       "note": "normals predicted fraud at the operational threshold",
       "prob_percentiles": {
-        "p50": 0.998685896396637,
-        "p90": 0.9991407990455627,
-        "p99": 0.9999998807907104,
-        "max": 1.0
+        "p50": 0.8603358268737793,
+        "p90": 0.9641238451004028,
+        "p99": 0.971733033657074,
+        "max": 0.9995297193527222
       }
     },
     "tn_sample": {
@@ -32,954 +32,1074 @@
   "fp_aggregate": {
     "features": [
       {
-        "feature": "amount",
-        "mean_abs_logit_contrib": 2.9489519389623897,
-        "mean_signed_logit_contrib": 2.9462615597346398
-      },
-      {
         "feature": "Merchant State",
-        "mean_abs_logit_contrib": 2.813184807895775,
-        "mean_signed_logit_contrib": 2.8123791063846273
-      },
-      {
-        "feature": "MCC",
-        "mean_abs_logit_contrib": 2.6303463645011123,
-        "mean_signed_logit_contrib": 2.340044748037304
-      },
-      {
-        "feature": "year",
-        "mean_abs_logit_contrib": 2.5750566688588243,
-        "mean_signed_logit_contrib": 2.572111102902081
-      },
-      {
-        "feature": "Merchant City",
-        "mean_abs_logit_contrib": 2.49506728947942,
-        "mean_signed_logit_contrib": 2.4926397417230017
-      },
-      {
-        "feature": "Use Chip",
-        "mean_abs_logit_contrib": 2.3558699658784654,
-        "mean_signed_logit_contrib": 2.3494209960729537
-      },
-      {
-        "feature": "zip",
-        "mean_abs_logit_contrib": 2.199765950711146,
-        "mean_signed_logit_contrib": 2.1973624269719143
-      },
-      {
-        "feature": "error_type",
-        "mean_abs_logit_contrib": 2.1929404930770096,
-        "mean_signed_logit_contrib": 2.1893640733825155
-      },
-      {
-        "feature": "month",
-        "mean_abs_logit_contrib": 2.191023692209892,
-        "mean_signed_logit_contrib": 2.186089032038288
-      },
-      {
-        "feature": "hour",
-        "mean_abs_logit_contrib": 2.1825748922551,
-        "mean_signed_logit_contrib": 2.174274079062478
-      },
-      {
-        "feature": "is_weekend",
-        "mean_abs_logit_contrib": 2.173054187356814,
-        "mean_signed_logit_contrib": 2.1683911075776217
-      },
-      {
-        "feature": "dayofweek",
-        "mean_abs_logit_contrib": 2.1478612082893282,
-        "mean_signed_logit_contrib": 2.1415479751545474
+        "mean_abs_logit_contrib": 4.93305374646534,
+        "mean_signed_logit_contrib": 4.932555969055082
       },
       {
         "feature": "Merchant Name",
-        "mean_abs_logit_contrib": 1.1614142395653395,
-        "mean_signed_logit_contrib": 1.0557991760497936
+        "mean_abs_logit_contrib": 4.197000585596301,
+        "mean_signed_logit_contrib": 2.8136640798247754
+      },
+      {
+        "feature": "Use Chip",
+        "mean_abs_logit_contrib": 1.5797840427987782,
+        "mean_signed_logit_contrib": 1.5338547721567752
+      },
+      {
+        "feature": "MCC",
+        "mean_abs_logit_contrib": 1.5507138473089754,
+        "mean_signed_logit_contrib": 1.382108974869332
+      },
+      {
+        "feature": "zip",
+        "mean_abs_logit_contrib": 0.5209542182947692,
+        "mean_signed_logit_contrib": -0.34373284166048285
+      },
+      {
+        "feature": "year",
+        "mean_abs_logit_contrib": 0.2529597780101931,
+        "mean_signed_logit_contrib": -0.025183055809855488
+      },
+      {
+        "feature": "amount",
+        "mean_abs_logit_contrib": 0.23583034179882306,
+        "mean_signed_logit_contrib": 0.017611480163066597
+      },
+      {
+        "feature": "hour",
+        "mean_abs_logit_contrib": 0.16034914461084873,
+        "mean_signed_logit_contrib": 0.07121104467760908
+      },
+      {
+        "feature": "Merchant City",
+        "mean_abs_logit_contrib": 0.14510918110148088,
+        "mean_signed_logit_contrib": 0.14062209428218686
+      },
+      {
+        "feature": "dayofweek",
+        "mean_abs_logit_contrib": 0.09469100397233557,
+        "mean_signed_logit_contrib": -0.03004079426933842
+      },
+      {
+        "feature": "is_weekend",
+        "mean_abs_logit_contrib": 0.04361456639659779,
+        "mean_signed_logit_contrib": -0.02783032366484782
+      },
+      {
+        "feature": "month",
+        "mean_abs_logit_contrib": 0.026115070612946673,
+        "mean_signed_logit_contrib": -0.023523105095966744
+      },
+      {
+        "feature": "error_type",
+        "mean_abs_logit_contrib": 0.009258182695317845,
+        "mean_signed_logit_contrib": -0.007931087073784251
       }
     ],
     "top_tokens": [
       {
-        "token_id": 89,
-        "feature": "MCC",
-        "label": "MCC=5311",
-        "count": 6059,
-        "total_abs_logit_contrib": 23045.287368774414,
-        "mean_abs_logit_contrib": 3.8034803381373847,
-        "mean_signed_logit_contrib": 3.803359995267635,
-        "impact_score": 296.0613068164418
-      },
-      {
-        "token_id": 9,
-        "feature": "amount",
-        "label": "amount>100.00",
-        "count": 7278,
-        "total_abs_logit_contrib": 23966.02062869072,
-        "mean_abs_logit_contrib": 3.292940454615378,
-        "mean_signed_logit_contrib": 3.2916958038870465,
-        "impact_score": 280.9246853951471
-      },
-      {
         "token_id": 112,
         "feature": "Merchant State",
         "label": "Merchant State=ONLINE",
-        "count": 9379,
-        "total_abs_logit_contrib": 25414.633804798126,
-        "mean_abs_logit_contrib": 2.709738117581632,
-        "mean_signed_logit_contrib": 2.708884051644557,
-        "impact_score": 262.4252311902196
-      },
-      {
-        "token_id": 76,
-        "feature": "Use Chip",
-        "label": "Use Chip=Online Transaction",
-        "count": 9379,
-        "total_abs_logit_contrib": 22239.930217266083,
-        "mean_abs_logit_contrib": 2.3712474909122596,
-        "mean_signed_logit_contrib": 2.369721242087344,
-        "impact_score": 229.6440261050915
-      },
-      {
-        "token_id": 56,
-        "feature": "year",
-        "label": "year~[2008.00,2012.00)",
-        "count": 4755,
-        "total_abs_logit_contrib": 15208.763345718384,
-        "mean_abs_logit_contrib": 3.1984780958398282,
-        "mean_signed_logit_contrib": 3.196946047031792,
-        "impact_score": 220.55588050671403
-      },
-      {
-        "token_id": 61,
-        "feature": "zip",
-        "label": "zip~[0.00,8831.00)",
-        "count": 9942,
-        "total_abs_logit_contrib": 21870.073081970215,
-        "mean_abs_logit_contrib": 2.199765950711146,
-        "mean_signed_logit_contrib": 2.1973624269719143,
-        "impact_score": 219.33773525155777
-      },
-      {
-        "token_id": 218,
-        "feature": "error_type",
-        "label": "error_type=none",
-        "count": 9589,
-        "total_abs_logit_contrib": 21043.69901418686,
-        "mean_abs_logit_contrib": 2.194566588193436,
-        "mean_signed_logit_contrib": 2.1908858779424274,
-        "impact_score": 214.89950848834818
-      },
-      {
-        "token_id": 145,
-        "feature": "Merchant City",
-        "label": "Merchant City=ONLINE",
-        "count": 9379,
-        "total_abs_logit_contrib": 20233.923619270325,
-        "mean_abs_logit_contrib": 2.157364710445711,
-        "mean_signed_logit_contrib": 2.1548048073910664,
-        "impact_score": 208.93049746283512
-      },
-      {
-        "token_id": 176,
-        "feature": "Merchant City",
-        "label": "Merchant City=Rome",
-        "count": 558,
-        "total_abs_logit_contrib": 4571.28940820694,
-        "mean_abs_logit_contrib": 8.192274925102042,
-        "mean_signed_logit_contrib": 8.192274925102042,
-        "impact_score": 193.518111798969
-      },
-      {
-        "token_id": 53,
-        "feature": "is_weekend",
-        "label": "is_weekend=0",
-        "count": 7220,
-        "total_abs_logit_contrib": 15711.7611951828,
-        "mean_abs_logit_contrib": 2.1761442098591135,
-        "mean_signed_logit_contrib": 2.171622998694634,
-        "impact_score": 184.90824251932673
-      },
-      {
-        "token_id": 199,
-        "feature": "Merchant Name",
-        "label": "Merchant Name=4241336128694185533",
-        "count": 3326,
-        "total_abs_logit_contrib": 8567.848723888397,
-        "mean_abs_logit_contrib": 2.5760218652701132,
-        "mean_signed_logit_contrib": 2.5760218652701132,
-        "impact_score": 148.56300229553503
-      },
-      {
-        "token_id": 54,
-        "feature": "is_weekend",
-        "label": "is_weekend=1",
-        "count": 2722,
-        "total_abs_logit_contrib": 5892.743535518646,
-        "mean_abs_logit_contrib": 2.1648580218657774,
-        "mean_signed_logit_contrib": 2.1598186410585805,
-        "impact_score": 112.94668261469764
-      }
-    ],
-    "top_positive": [
-      {
-        "token_id": 176,
-        "feature": "Merchant City",
-        "label": "Merchant City=Rome",
-        "count": 558,
-        "total_abs_logit_contrib": 4571.28940820694,
-        "mean_abs_logit_contrib": 8.192274925102042,
-        "mean_signed_logit_contrib": 8.192274925102042,
-        "impact_score": 193.518111798969
-      },
-      {
-        "token_id": 106,
-        "feature": "MCC",
-        "label": "MCC=5970",
-        "count": 1,
-        "total_abs_logit_contrib": 8.06108570098877,
-        "mean_abs_logit_contrib": 8.06108570098877,
-        "mean_signed_logit_contrib": 8.06108570098877,
-        "impact_score": 8.06108570098877
-      },
-      {
-        "token_id": 207,
-        "feature": "Merchant Name",
-        "label": "Merchant Name=-7146670748125200898",
-        "count": 1,
-        "total_abs_logit_contrib": 8.018364906311035,
-        "mean_abs_logit_contrib": 8.018364906311035,
-        "mean_signed_logit_contrib": 8.018364906311035,
-        "impact_score": 8.018364906311035
-      },
-      {
-        "token_id": 204,
-        "feature": "Merchant Name",
-        "label": "Merchant Name=-727612092139916043",
-        "count": 49,
-        "total_abs_logit_contrib": 326.4131135940552,
-        "mean_abs_logit_contrib": 6.661492114164392,
-        "mean_signed_logit_contrib": 6.661492114164392,
-        "impact_score": 46.630444799150744
-      },
-      {
-        "token_id": 179,
-        "feature": "Merchant Name",
-        "label": "Merchant Name=1799189980464955940",
-        "count": 25,
-        "total_abs_logit_contrib": 150.7254285812378,
-        "mean_abs_logit_contrib": 6.029017143249511,
-        "mean_signed_logit_contrib": 5.9468780136108395,
-        "impact_score": 30.145085716247557
-      },
-      {
-        "token_id": 180,
-        "feature": "Merchant Name",
-        "label": "Merchant Name=2027553650310142703",
-        "count": 42,
-        "total_abs_logit_contrib": 237.93800735473633,
-        "mean_abs_logit_contrib": 5.665190651303246,
-        "mean_signed_logit_contrib": 5.620117414565313,
-        "impact_score": 36.71463161814068
-      },
-      {
-        "token_id": 200,
-        "feature": "Merchant Name",
-        "label": "Merchant Name=-245178307025547046",
-        "count": 2,
-        "total_abs_logit_contrib": 10.666829109191895,
-        "mean_abs_logit_contrib": 5.333414554595947,
-        "mean_signed_logit_contrib": 5.333414554595947,
-        "impact_score": 7.5425871968676494
-      },
-      {
-        "token_id": 80,
-        "feature": "MCC",
-        "label": "MCC=5499",
-        "count": 49,
-        "total_abs_logit_contrib": 261.83660316467285,
-        "mean_abs_logit_contrib": 5.343604146217813,
-        "mean_signed_logit_contrib": 5.297473440364915,
-        "impact_score": 37.40522902352469
-      },
-      {
-        "token_id": 81,
-        "feature": "MCC",
-        "label": "MCC=5541",
-        "count": 80,
-        "total_abs_logit_contrib": 410.6009464263916,
-        "mean_abs_logit_contrib": 5.132511830329895,
-        "mean_signed_logit_contrib": 5.111027550697327,
-        "impact_score": 45.906581391758046
-      },
-      {
-        "token_id": 182,
-        "feature": "Merchant Name",
-        "label": "Merchant Name=-1288082279022882052",
-        "count": 15,
-        "total_abs_logit_contrib": 69.83882713317871,
-        "mean_abs_logit_contrib": 4.65592180887858,
-        "mean_signed_logit_contrib": 4.65592180887858,
-        "impact_score": 18.032307627030654
-      },
-      {
-        "token_id": 144,
-        "feature": "Merchant State",
-        "label": "Merchant State=other",
-        "count": 563,
-        "total_abs_logit_contrib": 2554.0495553016663,
-        "mean_abs_logit_contrib": 4.53650009822676,
-        "mean_signed_logit_contrib": 4.53650009822676,
-        "impact_score": 107.64035515782184
-      },
-      {
-        "token_id": 181,
-        "feature": "Merchant Name",
-        "label": "Merchant Name=-5162038175624867091",
-        "count": 38,
-        "total_abs_logit_contrib": 166.9176425933838,
-        "mean_abs_logit_contrib": 4.392569541931152,
-        "mean_signed_logit_contrib": 4.359606291118421,
-        "impact_score": 27.077617193295417
-      }
-    ],
-    "top_negative": [
-      {
-        "token_id": 98,
-        "feature": "MCC",
-        "label": "MCC=5921",
-        "count": 9,
-        "total_abs_logit_contrib": 11.362717151641846,
-        "mean_abs_logit_contrib": 1.262524127960205,
-        "mean_signed_logit_contrib": -1.262524127960205,
-        "impact_score": 3.7875723838806152
-      },
-      {
-        "token_id": 197,
-        "feature": "Merchant Name",
-        "label": "Merchant Name=-4500542936415012428",
-        "count": 2,
-        "total_abs_logit_contrib": 1.7805099487304688,
-        "mean_abs_logit_contrib": 0.8902549743652344,
-        "mean_signed_logit_contrib": -0.8902549743652344,
-        "impact_score": 1.2590106587174266
+        "count": 37021,
+        "total_abs_logit_contrib": 188795.93331849575,
+        "mean_abs_logit_contrib": 5.09969836899316,
+        "mean_signed_logit_contrib": 5.09969836899316,
+        "impact_score": 981.224904502976
       },
       {
         "token_id": 210,
         "feature": "Merchant Name",
         "label": "Merchant Name=other",
-        "count": 407,
-        "total_abs_logit_contrib": 331.3683867454529,
-        "mean_abs_logit_contrib": 0.8141729404065181,
-        "mean_signed_logit_contrib": -0.5855532454038428,
-        "impact_score": 16.42532111693131
+        "count": 39320,
+        "total_abs_logit_contrib": 166462.28109568357,
+        "mean_abs_logit_contrib": 4.233526986156754,
+        "mean_signed_logit_contrib": 2.853410894056121,
+        "impact_score": 839.4775513352264
+      },
+      {
+        "token_id": 76,
+        "feature": "Use Chip",
+        "label": "Use Chip=Online Transaction",
+        "count": 36512,
+        "total_abs_logit_contrib": 59453.194121062756,
+        "mean_abs_logit_contrib": 1.628319295603165,
+        "mean_signed_logit_contrib": 1.6282317323967697,
+        "impact_score": 311.1410984948262
       },
       {
         "token_id": 111,
         "feature": "MCC",
         "label": "MCC=other",
-        "count": 95,
-        "total_abs_logit_contrib": 35.71643590927124,
-        "mean_abs_logit_contrib": 0.37596248325548676,
-        "mean_signed_logit_contrib": -0.37596248325548676,
-        "impact_score": 3.6644290056549127
+        "count": 13666,
+        "total_abs_logit_contrib": 34942.80245089531,
+        "mean_abs_logit_contrib": 2.556915150804574,
+        "mean_signed_logit_contrib": 2.5546636923888095,
+        "impact_score": 298.9076462693208
       },
       {
-        "token_id": 94,
+        "token_id": 87,
         "feature": "MCC",
-        "label": "MCC=4814",
-        "count": 3326,
-        "total_abs_logit_contrib": 1876.634732723236,
-        "mean_abs_logit_contrib": 0.5642317296221395,
-        "mean_signed_logit_contrib": -0.2583511890737106,
-        "impact_score": 32.540080840609676
+        "label": "MCC=5311",
+        "count": 8770,
+        "total_abs_logit_contrib": 18782.175541460514,
+        "mean_abs_logit_contrib": 2.1416391723444144,
+        "mean_signed_logit_contrib": 2.1416168600626655,
+        "impact_score": 200.5608209033883
       },
       {
-        "token_id": 82,
-        "feature": "MCC",
-        "label": "MCC=5812",
-        "count": 89,
-        "total_abs_logit_contrib": 25.60629653930664,
-        "mean_abs_logit_contrib": 0.2877111970708611,
-        "mean_signed_logit_contrib": -0.05348004116101211,
-        "impact_score": 2.7142620046479227
+        "token_id": 164,
+        "feature": "Merchant City",
+        "label": "Merchant City=Rome",
+        "count": 615,
+        "total_abs_logit_contrib": 4837.007905006409,
+        "mean_abs_logit_contrib": 7.865053504075461,
+        "mean_signed_logit_contrib": 7.865053504075461,
+        "impact_score": 195.04698401285614
       },
       {
-        "token_id": 95,
+        "token_id": 144,
+        "feature": "Merchant State",
+        "label": "Merchant State=other",
+        "count": 2292,
+        "total_abs_logit_contrib": 7300.671175122261,
+        "mean_abs_logit_contrib": 3.1852841078194856,
+        "mean_signed_logit_contrib": 3.1852841078194856,
+        "impact_score": 152.49495686917896
+      },
+      {
+        "token_id": 91,
         "feature": "MCC",
-        "label": "MCC=5813",
-        "count": 34,
-        "total_abs_logit_contrib": 16.34528875350952,
-        "mean_abs_logit_contrib": 0.4807437868679271,
-        "mean_signed_logit_contrib": -0.008969349019667682,
-        "impact_score": 2.803193894972645
+        "label": "MCC=5310",
+        "count": 1243,
+        "total_abs_logit_contrib": 3722.2776765823364,
+        "mean_abs_logit_contrib": 2.9945918556575513,
+        "mean_signed_logit_contrib": 2.9921806324707916,
+        "impact_score": 105.57794473652808
+      },
+      {
+        "token_id": 61,
+        "feature": "zip",
+        "label": "zip~[0.00,8401.00)",
+        "count": 39079,
+        "total_abs_logit_contrib": 20672.815438985825,
+        "mean_abs_logit_contrib": 0.5290006253738792,
+        "mean_signed_logit_contrib": -0.35061058324808325,
+        "impact_score": 104.57500798690998
+      },
+      {
+        "token_id": 77,
+        "feature": "Use Chip",
+        "label": "Use Chip=Swipe Transaction",
+        "count": 2389,
+        "total_abs_logit_contrib": 3360.3795406222343,
+        "mean_abs_logit_contrib": 1.4066050818845686,
+        "mean_signed_logit_contrib": 0.6437095960297311,
+        "impact_score": 68.7511959088725
+      },
+      {
+        "token_id": 20,
+        "feature": "hour",
+        "label": "hour=10",
+        "count": 3607,
+        "total_abs_logit_contrib": 3885.952595591545,
+        "mean_abs_logit_contrib": 1.0773364556671874,
+        "mean_signed_logit_contrib": 1.0605533638256952,
+        "impact_score": 64.7030014468054
+      },
+      {
+        "token_id": 9,
+        "feature": "amount",
+        "label": "amount>100.00",
+        "count": 13870,
+        "total_abs_logit_contrib": 7253.946215689182,
+        "mean_abs_logit_contrib": 0.5229954012753556,
+        "mean_signed_logit_contrib": 0.20206546675583056,
+        "impact_score": 61.59367266127431
+      }
+    ],
+    "top_positive": [
+      {
+        "token_id": 164,
+        "feature": "Merchant City",
+        "label": "Merchant City=Rome",
+        "count": 615,
+        "total_abs_logit_contrib": 4837.007905006409,
+        "mean_abs_logit_contrib": 7.865053504075461,
+        "mean_signed_logit_contrib": 7.865053504075461,
+        "impact_score": 195.04698401285614
+      },
+      {
+        "token_id": 112,
+        "feature": "Merchant State",
+        "label": "Merchant State=ONLINE",
+        "count": 37021,
+        "total_abs_logit_contrib": 188795.93331849575,
+        "mean_abs_logit_contrib": 5.09969836899316,
+        "mean_signed_logit_contrib": 5.09969836899316,
+        "impact_score": 981.224904502976
+      },
+      {
+        "token_id": 132,
+        "feature": "Merchant State",
+        "label": "Merchant State=MN",
+        "count": 1,
+        "total_abs_logit_contrib": 4.4627885818481445,
+        "mean_abs_logit_contrib": 4.4627885818481445,
+        "mean_signed_logit_contrib": 4.4627885818481445,
+        "impact_score": 4.4627885818481445
+      },
+      {
+        "token_id": 171,
+        "feature": "Merchant City",
+        "label": "Merchant City=San Jose",
+        "count": 12,
+        "total_abs_logit_contrib": 46.22014093399048,
+        "mean_abs_logit_contrib": 3.851678411165873,
+        "mean_signed_logit_contrib": 3.851678411165873,
+        "impact_score": 13.34260540511092
+      },
+      {
+        "token_id": 144,
+        "feature": "Merchant State",
+        "label": "Merchant State=other",
+        "count": 2292,
+        "total_abs_logit_contrib": 7300.671175122261,
+        "mean_abs_logit_contrib": 3.1852841078194856,
+        "mean_signed_logit_contrib": 3.1852841078194856,
+        "impact_score": 152.49495686917896
+      },
+      {
+        "token_id": 91,
+        "feature": "MCC",
+        "label": "MCC=5310",
+        "count": 1243,
+        "total_abs_logit_contrib": 3722.2776765823364,
+        "mean_abs_logit_contrib": 2.9945918556575513,
+        "mean_signed_logit_contrib": 2.9921806324707916,
+        "impact_score": 105.57794473652808
+      },
+      {
+        "token_id": 210,
+        "feature": "Merchant Name",
+        "label": "Merchant Name=other",
+        "count": 39320,
+        "total_abs_logit_contrib": 166462.28109568357,
+        "mean_abs_logit_contrib": 4.233526986156754,
+        "mean_signed_logit_contrib": 2.853410894056121,
+        "impact_score": 839.4775513352264
+      },
+      {
+        "token_id": 111,
+        "feature": "MCC",
+        "label": "MCC=other",
+        "count": 13666,
+        "total_abs_logit_contrib": 34942.80245089531,
+        "mean_abs_logit_contrib": 2.556915150804574,
+        "mean_signed_logit_contrib": 2.5546636923888095,
+        "impact_score": 298.9076462693208
+      },
+      {
+        "token_id": 96,
+        "feature": "MCC",
+        "label": "MCC=5211",
+        "count": 19,
+        "total_abs_logit_contrib": 46.63898956775665,
+        "mean_abs_logit_contrib": 2.4546836614608765,
+        "mean_signed_logit_contrib": 2.4546836614608765,
+        "impact_score": 10.699718018668367
+      },
+      {
+        "token_id": 103,
+        "feature": "MCC",
+        "label": "MCC=5719",
+        "count": 159,
+        "total_abs_logit_contrib": 360.2529841661453,
+        "mean_abs_logit_contrib": 2.2657420387807883,
+        "mean_signed_logit_contrib": 2.2657420387807883,
+        "impact_score": 28.569920035265504
+      },
+      {
+        "token_id": 83,
+        "feature": "MCC",
+        "label": "MCC=5912",
+        "count": 156,
+        "total_abs_logit_contrib": 347.370811522007,
+        "mean_abs_logit_contrib": 2.2267359712949166,
+        "mean_signed_logit_contrib": 2.2267359712949166,
+        "impact_score": 27.811923367396936
+      },
+      {
+        "token_id": 87,
+        "feature": "MCC",
+        "label": "MCC=5311",
+        "count": 8770,
+        "total_abs_logit_contrib": 18782.175541460514,
+        "mean_abs_logit_contrib": 2.1416391723444144,
+        "mean_signed_logit_contrib": 2.1416168600626655,
+        "impact_score": 200.5608209033883
+      }
+    ],
+    "top_negative": [
+      {
+        "token_id": 33,
+        "feature": "hour",
+        "label": "hour=23",
+        "count": 19,
+        "total_abs_logit_contrib": 39.77566647529602,
+        "mean_abs_logit_contrib": 2.093456130278738,
+        "mean_signed_logit_contrib": -2.093456130278738,
+        "impact_score": 9.125163714620738
+      },
+      {
+        "token_id": 206,
+        "feature": "Merchant Name",
+        "label": "Merchant Name=-7421093378627544099",
+        "count": 324,
+        "total_abs_logit_contrib": 367.5711408853531,
+        "mean_abs_logit_contrib": 1.134478829893065,
+        "mean_signed_logit_contrib": -1.134478829893065,
+        "impact_score": 20.420618938075172
+      },
+      {
+        "token_id": 58,
+        "feature": "year",
+        "label": "year>2016.00",
+        "count": 7713,
+        "total_abs_logit_contrib": 5376.486377358437,
+        "mean_abs_logit_contrib": 0.6970681158250275,
+        "mean_signed_logit_contrib": -0.6970616144288858,
+        "impact_score": 61.21909202874683
+      },
+      {
+        "token_id": 107,
+        "feature": "MCC",
+        "label": "MCC=4899",
+        "count": 841,
+        "total_abs_logit_contrib": 458.17634761333466,
+        "mean_abs_logit_contrib": 0.5447994620848212,
+        "mean_signed_logit_contrib": -0.5447994620848212,
+        "impact_score": 15.799184400459815
+      },
+      {
+        "token_id": 4,
+        "feature": "amount",
+        "label": "amount~[9.21,17.91)",
+        "count": 1836,
+        "total_abs_logit_contrib": 995.3989638090134,
+        "mean_abs_logit_contrib": 0.5421562983709223,
+        "mean_signed_logit_contrib": -0.5421210430676121,
+        "impact_score": 23.230622411397984
+      },
+      {
+        "token_id": 74,
+        "feature": "zip",
+        "label": "zip>94804.00",
+        "count": 2,
+        "total_abs_logit_contrib": 0.9702950119972229,
+        "mean_abs_logit_contrib": 0.48514750599861145,
+        "mean_signed_logit_contrib": -0.48514750599861145,
+        "impact_score": 0.6861021827347188
+      },
+      {
+        "token_id": 219,
+        "feature": "error_type",
+        "label": "error_type=technical_glitch",
+        "count": 56,
+        "total_abs_logit_contrib": 27.02353572845459,
+        "mean_abs_logit_contrib": 0.4825631380081177,
+        "mean_signed_logit_contrib": -0.4825631380081177,
+        "impact_score": 3.611171859825773
+      },
+      {
+        "token_id": 31,
+        "feature": "hour",
+        "label": "hour=21",
+        "count": 857,
+        "total_abs_logit_contrib": 523.9044606089592,
+        "mean_abs_logit_contrib": 0.611323758003453,
+        "mean_signed_logit_contrib": -0.47543147863557206,
+        "impact_score": 17.896235461522096
+      },
+      {
+        "token_id": 47,
+        "feature": "dayofweek",
+        "label": "dayofweek=1",
+        "count": 3648,
+        "total_abs_logit_contrib": 2261.561415553093,
+        "mean_abs_logit_contrib": 0.6199455634739838,
+        "mean_signed_logit_contrib": -0.40968839013785646,
+        "impact_score": 37.44389090487369
+      },
+      {
+        "token_id": 30,
+        "feature": "hour",
+        "label": "hour=20",
+        "count": 1634,
+        "total_abs_logit_contrib": 741.3131197690964,
+        "mean_abs_logit_contrib": 0.4536799998586881,
+        "mean_signed_logit_contrib": -0.40831559013707547,
+        "impact_score": 18.339000410929906
+      },
+      {
+        "token_id": 61,
+        "feature": "zip",
+        "label": "zip~[0.00,8401.00)",
+        "count": 39079,
+        "total_abs_logit_contrib": 20672.815438985825,
+        "mean_abs_logit_contrib": 0.5290006253738792,
+        "mean_signed_logit_contrib": -0.35061058324808325,
+        "impact_score": 104.57500798690998
+      },
+      {
+        "token_id": 92,
+        "feature": "MCC",
+        "label": "MCC=4900",
+        "count": 4548,
+        "total_abs_logit_contrib": 1532.3811618685722,
+        "mean_abs_logit_contrib": 0.3369351719148136,
+        "mean_signed_logit_contrib": -0.3369351719148136,
+        "impact_score": 22.722524292278997
       }
     ]
   },
   "tn_aggregate": {
     "features": [
       {
-        "feature": "MCC",
-        "mean_abs_logit_contrib": 3.3845915373563766,
-        "mean_signed_logit_contrib": 3.3845915373563766
-      },
-      {
         "feature": "Merchant State",
-        "mean_abs_logit_contrib": 2.0498008053302765,
-        "mean_signed_logit_contrib": 2.0497084357738493
-      },
-      {
-        "feature": "Use Chip",
-        "mean_abs_logit_contrib": 1.980373272895813,
-        "mean_signed_logit_contrib": 1.9801334199905396
-      },
-      {
-        "feature": "year",
-        "mean_abs_logit_contrib": 1.9056004693508148,
-        "mean_signed_logit_contrib": 1.9054826781749725
-      },
-      {
-        "feature": "month",
-        "mean_abs_logit_contrib": 1.8993718473911285,
-        "mean_signed_logit_contrib": 1.8989115631580353
-      },
-      {
-        "feature": "error_type",
-        "mean_abs_logit_contrib": 1.8731353693008423,
-        "mean_signed_logit_contrib": 1.8728294587135315
-      },
-      {
-        "feature": "zip",
-        "mean_abs_logit_contrib": 1.8687160041332245,
-        "mean_signed_logit_contrib": 1.8683588078022004
-      },
-      {
-        "feature": "is_weekend",
-        "mean_abs_logit_contrib": 1.8560911190509797,
-        "mean_signed_logit_contrib": 1.8557670991420745
-      },
-      {
-        "feature": "amount",
-        "mean_abs_logit_contrib": 1.8288296694755555,
-        "mean_signed_logit_contrib": 1.8288296694755555
-      },
-      {
-        "feature": "Merchant City",
-        "mean_abs_logit_contrib": 1.814371673822403,
-        "mean_signed_logit_contrib": 1.813948159456253
-      },
-      {
-        "feature": "hour",
-        "mean_abs_logit_contrib": 1.8111558349132537,
-        "mean_signed_logit_contrib": 1.8111558349132537
-      },
-      {
-        "feature": "dayofweek",
-        "mean_abs_logit_contrib": 1.7964995074272156,
-        "mean_signed_logit_contrib": 1.7961006064414977
+        "mean_abs_logit_contrib": 4.631778997063637,
+        "mean_signed_logit_contrib": 4.631778997063637
       },
       {
         "feature": "Merchant Name",
-        "mean_abs_logit_contrib": 0.43301564979553225,
-        "mean_signed_logit_contrib": 0.43119777250289915
+        "mean_abs_logit_contrib": 4.331211718440056,
+        "mean_signed_logit_contrib": 4.087360179543495
+      },
+      {
+        "feature": "Use Chip",
+        "mean_abs_logit_contrib": 1.4589731119573117,
+        "mean_signed_logit_contrib": 1.4082808525860309
+      },
+      {
+        "feature": "amount",
+        "mean_abs_logit_contrib": 0.9080998624563217,
+        "mean_signed_logit_contrib": 0.0819224516749382
+      },
+      {
+        "feature": "MCC",
+        "mean_abs_logit_contrib": 0.7136243652403355,
+        "mean_signed_logit_contrib": 0.47704455617070196
+      },
+      {
+        "feature": "zip",
+        "mean_abs_logit_contrib": 0.5774315272569657,
+        "mean_signed_logit_contrib": -0.409438067317009
+      },
+      {
+        "feature": "year",
+        "mean_abs_logit_contrib": 0.4136165183186531,
+        "mean_signed_logit_contrib": 0.4061144775152206
+      },
+      {
+        "feature": "hour",
+        "mean_abs_logit_contrib": 0.16707062381505966,
+        "mean_signed_logit_contrib": -0.12938874375820159
+      },
+      {
+        "feature": "Merchant City",
+        "mean_abs_logit_contrib": 0.06896977946162224,
+        "mean_signed_logit_contrib": 0.06732860854268075
+      },
+      {
+        "feature": "dayofweek",
+        "mean_abs_logit_contrib": 0.022642405927181242,
+        "mean_signed_logit_contrib": -0.002700854539871216
+      },
+      {
+        "feature": "is_weekend",
+        "mean_abs_logit_contrib": 0.012859864860773087,
+        "mean_signed_logit_contrib": -0.009221066027879714
+      },
+      {
+        "feature": "month",
+        "mean_abs_logit_contrib": 0.009843330919742585,
+        "mean_signed_logit_contrib": -0.007049320161342621
+      },
+      {
+        "feature": "error_type",
+        "mean_abs_logit_contrib": 0.0035291339755058287,
+        "mean_signed_logit_contrib": -0.002928118407726288
       }
     ],
     "top_tokens": [
       {
-        "token_id": 89,
-        "feature": "MCC",
-        "label": "MCC=5311",
-        "count": 2000,
-        "total_abs_logit_contrib": 6769.183074712753,
-        "mean_abs_logit_contrib": 3.3845915373563766,
-        "mean_signed_logit_contrib": 3.3845915373563766,
-        "impact_score": 151.36353507198754
-      },
-      {
         "token_id": 112,
         "feature": "Merchant State",
         "label": "Merchant State=ONLINE",
-        "count": 2000,
-        "total_abs_logit_contrib": 4099.601610660553,
-        "mean_abs_logit_contrib": 2.0498008053302765,
-        "mean_signed_logit_contrib": 2.0497084357738493,
-        "impact_score": 91.66987882104624
+        "count": 1839,
+        "total_abs_logit_contrib": 8801.290406703949,
+        "mean_abs_logit_contrib": 4.785911042253371,
+        "mean_signed_logit_contrib": 4.785911042253371,
+        "impact_score": 205.23691905581487
+      },
+      {
+        "token_id": 210,
+        "feature": "Merchant Name",
+        "label": "Merchant Name=other",
+        "count": 1816,
+        "total_abs_logit_contrib": 8511.219991326332,
+        "mean_abs_logit_contrib": 4.686795149408773,
+        "mean_signed_logit_contrib": 4.5841970003255135,
+        "impact_score": 199.72567328938771
       },
       {
         "token_id": 76,
         "feature": "Use Chip",
         "label": "Use Chip=Online Transaction",
-        "count": 2000,
-        "total_abs_logit_contrib": 3960.746545791626,
-        "mean_abs_logit_contrib": 1.980373272895813,
-        "mean_signed_logit_contrib": 1.9801334199905396,
-        "impact_score": 88.5649851803756
+        "count": 1838,
+        "total_abs_logit_contrib": 2738.473640561104,
+        "mean_abs_logit_contrib": 1.4899203702726354,
+        "mean_signed_logit_contrib": 1.4898479861066443,
+        "impact_score": 63.87572043058812
+      },
+      {
+        "token_id": 87,
+        "feature": "MCC",
+        "label": "MCC=5311",
+        "count": 190,
+        "total_abs_logit_contrib": 774.9802168011665,
+        "mean_abs_logit_contrib": 4.078843246321929,
+        "mean_signed_logit_contrib": 4.078843246321929,
+        "impact_score": 56.22297415943542
+      },
+      {
+        "token_id": 9,
+        "feature": "amount",
+        "label": "amount>100.00",
+        "count": 990,
+        "total_abs_logit_contrib": 1156.5092418789864,
+        "mean_abs_logit_contrib": 1.1681911534131175,
+        "mean_signed_logit_contrib": 0.8318539256399328,
+        "impact_score": 36.75627654161318
+      },
+      {
+        "token_id": 144,
+        "feature": "Merchant State",
+        "label": "Merchant State=other",
+        "count": 147,
+        "total_abs_logit_contrib": 417.56780910491943,
+        "mean_abs_logit_contrib": 2.840597340849792,
+        "mean_signed_logit_contrib": 2.840597340849792,
+        "impact_score": 34.44041242737821
+      },
+      {
+        "token_id": 33,
+        "feature": "hour",
+        "label": "hour=23",
+        "count": 78,
+        "total_abs_logit_contrib": 236.99244093894958,
+        "mean_abs_logit_contrib": 3.0383646274224305,
+        "mean_signed_logit_contrib": -3.0383646274224305,
+        "impact_score": 26.834109814104213
       },
       {
         "token_id": 61,
         "feature": "zip",
-        "label": "zip~[0.00,8831.00)",
-        "count": 2000,
-        "total_abs_logit_contrib": 3737.432008266449,
-        "mean_abs_logit_contrib": 1.8687160041332245,
-        "mean_signed_logit_contrib": 1.8683588078022004,
-        "impact_score": 83.57152031767336
+        "label": "zip~[0.00,8401.00)",
+        "count": 1955,
+        "total_abs_logit_contrib": 1153.7771481275558,
+        "mean_abs_logit_contrib": 0.5901673391956808,
+        "mean_signed_logit_contrib": -0.4183070221215563,
+        "impact_score": 26.094474310382658
       },
       {
-        "token_id": 218,
-        "feature": "error_type",
-        "label": "error_type=none",
-        "count": 1926,
-        "total_abs_logit_contrib": 3608.175393104553,
-        "mean_abs_logit_contrib": 1.8734036308954067,
-        "mean_signed_logit_contrib": 1.8730859667341286,
-        "impact_score": 82.21659736543182
-      },
-      {
-        "token_id": 145,
-        "feature": "Merchant City",
-        "label": "Merchant City=ONLINE",
-        "count": 2000,
-        "total_abs_logit_contrib": 3628.743347644806,
-        "mean_abs_logit_contrib": 1.814371673822403,
-        "mean_signed_logit_contrib": 1.813948159456253,
-        "impact_score": 81.14116798233938
-      },
-      {
-        "token_id": 53,
-        "feature": "is_weekend",
-        "label": "is_weekend=0",
-        "count": 1768,
-        "total_abs_logit_contrib": 3294.375376224518,
-        "mean_abs_logit_contrib": 1.8633344888147725,
-        "mean_signed_logit_contrib": 1.8629679504562826,
-        "impact_score": 78.34872850034827
-      },
-      {
-        "token_id": 58,
-        "feature": "year",
-        "label": "year>2016.00",
-        "count": 738,
-        "total_abs_logit_contrib": 1459.5445704460144,
-        "mean_abs_logit_contrib": 1.9777026699810494,
-        "mean_signed_logit_contrib": 1.977383452702344,
-        "impact_score": 53.72657809620325
-      },
-      {
-        "token_id": 6,
-        "feature": "amount",
-        "label": "amount~[30.79,46.26)",
-        "count": 701,
-        "total_abs_logit_contrib": 1304.193992137909,
-        "mean_abs_logit_contrib": 1.8604764509813252,
-        "mean_signed_logit_contrib": 1.8604764509813252,
-        "impact_score": 49.25872724587901
-      },
-      {
-        "token_id": 57,
-        "feature": "year",
-        "label": "year~[2012.00,2016.00)",
-        "count": 559,
-        "total_abs_logit_contrib": 1022.7827291488647,
-        "mean_abs_logit_contrib": 1.829664989532853,
-        "mean_signed_logit_contrib": 1.829664989532853,
-        "impact_score": 43.25910021512861
-      },
-      {
-        "token_id": 7,
-        "feature": "amount",
-        "label": "amount~[46.26,66.42)",
-        "count": 463,
-        "total_abs_logit_contrib": 852.1015887260437,
-        "mean_abs_logit_contrib": 1.8403922002722326,
-        "mean_signed_logit_contrib": 1.8403922002722326,
-        "impact_score": 39.60051915986694
-      },
-      {
-        "token_id": 56,
-        "feature": "year",
-        "label": "year~[2008.00,2012.00)",
-        "count": 411,
-        "total_abs_logit_contrib": 781.0106840133667,
-        "mean_abs_logit_contrib": 1.9002693041687755,
-        "mean_signed_logit_contrib": 1.9002693041687755,
-        "impact_score": 38.52441601190679
-      }
-    ],
-    "top_positive": [
-      {
-        "token_id": 89,
+        "token_id": 111,
         "feature": "MCC",
-        "label": "MCC=5311",
-        "count": 2000,
-        "total_abs_logit_contrib": 6769.183074712753,
-        "mean_abs_logit_contrib": 3.3845915373563766,
-        "mean_signed_logit_contrib": 3.3845915373563766,
-        "impact_score": 151.36353507198754
+        "label": "MCC=other",
+        "count": 99,
+        "total_abs_logit_contrib": 226.66067004203796,
+        "mean_abs_logit_contrib": 2.2895017175963432,
+        "mean_signed_logit_contrib": 2.2774249014228283,
+        "impact_score": 22.780254462423898
       },
       {
         "token_id": 4,
         "feature": "amount",
-        "label": "amount~[9.15,17.71)",
-        "count": 1,
-        "total_abs_logit_contrib": 2.083127975463867,
-        "mean_abs_logit_contrib": 2.083127975463867,
-        "mean_signed_logit_contrib": 2.083127975463867,
-        "impact_score": 2.083127975463867
+        "label": "amount~[9.21,17.91)",
+        "count": 822,
+        "total_abs_logit_contrib": 642.8605383634567,
+        "mean_abs_logit_contrib": 0.7820687814640592,
+        "mean_signed_logit_contrib": -0.7820687814640592,
+        "impact_score": 22.422336138084223
+      },
+      {
+        "token_id": 56,
+        "feature": "year",
+        "label": "year~[2008.00,2013.00)",
+        "count": 1549,
+        "total_abs_logit_contrib": 819.7309958338737,
+        "mean_abs_logit_contrib": 0.5292001264259998,
+        "mean_signed_logit_contrib": 0.5292001264259998,
+        "impact_score": 20.827907879347766
+      },
+      {
+        "token_id": 91,
+        "feature": "MCC",
+        "label": "MCC=5310",
+        "count": 34,
+        "total_abs_logit_contrib": 86.79478335380554,
+        "mean_abs_logit_contrib": 2.552787745700163,
+        "mean_signed_logit_contrib": 2.552787745700163,
+        "impact_score": 14.885182542928229
+      }
+    ],
+    "top_positive": [
+      {
+        "token_id": 164,
+        "feature": "Merchant City",
+        "label": "Merchant City=Rome",
+        "count": 2,
+        "total_abs_logit_contrib": 10.76958179473877,
+        "mean_abs_logit_contrib": 5.384790897369385,
+        "mean_signed_logit_contrib": 5.384790897369385,
+        "impact_score": 7.615244317602974
       },
       {
         "token_id": 112,
         "feature": "Merchant State",
         "label": "Merchant State=ONLINE",
-        "count": 2000,
-        "total_abs_logit_contrib": 4099.601610660553,
-        "mean_abs_logit_contrib": 2.0498008053302765,
-        "mean_signed_logit_contrib": 2.0497084357738493,
-        "impact_score": 91.66987882104624
+        "count": 1839,
+        "total_abs_logit_contrib": 8801.290406703949,
+        "mean_abs_logit_contrib": 4.785911042253371,
+        "mean_signed_logit_contrib": 4.785911042253371,
+        "impact_score": 205.23691905581487
       },
       {
-        "token_id": 13,
-        "feature": "hour",
-        "label": "hour=3",
-        "count": 5,
-        "total_abs_logit_contrib": 10.129825115203857,
-        "mean_abs_logit_contrib": 2.0259650230407713,
-        "mean_signed_logit_contrib": 2.0259650230407713,
-        "impact_score": 4.530195511556093
+        "token_id": 210,
+        "feature": "Merchant Name",
+        "label": "Merchant Name=other",
+        "count": 1816,
+        "total_abs_logit_contrib": 8511.219991326332,
+        "mean_abs_logit_contrib": 4.686795149408773,
+        "mean_signed_logit_contrib": 4.5841970003255135,
+        "impact_score": 199.72567328938771
       },
       {
-        "token_id": 27,
-        "feature": "hour",
-        "label": "hour=17",
-        "count": 44,
-        "total_abs_logit_contrib": 88.46319484710693,
-        "mean_abs_logit_contrib": 2.010527155616067,
-        "mean_signed_logit_contrib": 2.010527155616067,
-        "impact_score": 13.336328411997952
+        "token_id": 132,
+        "feature": "Merchant State",
+        "label": "Merchant State=MN",
+        "count": 9,
+        "total_abs_logit_contrib": 39.85005283355713,
+        "mean_abs_logit_contrib": 4.427783648173015,
+        "mean_signed_logit_contrib": 4.427783648173015,
+        "impact_score": 13.283350944519043
       },
       {
-        "token_id": 41,
-        "feature": "month",
-        "label": "month=7",
-        "count": 150,
-        "total_abs_logit_contrib": 300.27967739105225,
-        "mean_abs_logit_contrib": 2.001864515940348,
-        "mean_signed_logit_contrib": 2.001864515940348,
-        "impact_score": 24.517732991187472
+        "token_id": 87,
+        "feature": "MCC",
+        "label": "MCC=5311",
+        "count": 190,
+        "total_abs_logit_contrib": 774.9802168011665,
+        "mean_abs_logit_contrib": 4.078843246321929,
+        "mean_signed_logit_contrib": 4.078843246321929,
+        "impact_score": 56.22297415943542
+      },
+      {
+        "token_id": 144,
+        "feature": "Merchant State",
+        "label": "Merchant State=other",
+        "count": 147,
+        "total_abs_logit_contrib": 417.56780910491943,
+        "mean_abs_logit_contrib": 2.840597340849792,
+        "mean_signed_logit_contrib": 2.840597340849792,
+        "impact_score": 34.44041242737821
+      },
+      {
+        "token_id": 91,
+        "feature": "MCC",
+        "label": "MCC=5310",
+        "count": 34,
+        "total_abs_logit_contrib": 86.79478335380554,
+        "mean_abs_logit_contrib": 2.552787745700163,
+        "mean_signed_logit_contrib": 2.552787745700163,
+        "impact_score": 14.885182542928229
+      },
+      {
+        "token_id": 103,
+        "feature": "MCC",
+        "label": "MCC=5719",
+        "count": 17,
+        "total_abs_logit_contrib": 42.5778431892395,
+        "mean_abs_logit_contrib": 2.504579011131735,
+        "mean_signed_logit_contrib": 2.504579011131735,
+        "impact_score": 10.326643810601174
+      },
+      {
+        "token_id": 111,
+        "feature": "MCC",
+        "label": "MCC=other",
+        "count": 99,
+        "total_abs_logit_contrib": 226.66067004203796,
+        "mean_abs_logit_contrib": 2.2895017175963432,
+        "mean_signed_logit_contrib": 2.2774249014228283,
+        "impact_score": 22.780254462423898
+      },
+      {
+        "token_id": 117,
+        "feature": "Merchant State",
+        "label": "Merchant State=OH",
+        "count": 3,
+        "total_abs_logit_contrib": 4.8497254848480225,
+        "mean_abs_logit_contrib": 1.6165751616160076,
+        "mean_signed_logit_contrib": 1.6165751616160076,
+        "impact_score": 2.799990314172794
       },
       {
         "token_id": 76,
         "feature": "Use Chip",
         "label": "Use Chip=Online Transaction",
-        "count": 2000,
-        "total_abs_logit_contrib": 3960.746545791626,
-        "mean_abs_logit_contrib": 1.980373272895813,
-        "mean_signed_logit_contrib": 1.9801334199905396,
-        "impact_score": 88.5649851803756
+        "count": 1838,
+        "total_abs_logit_contrib": 2738.473640561104,
+        "mean_abs_logit_contrib": 1.4899203702726354,
+        "mean_signed_logit_contrib": 1.4898479861066443,
+        "impact_score": 63.87572043058812
       },
       {
-        "token_id": 58,
-        "feature": "year",
-        "label": "year>2016.00",
-        "count": 738,
-        "total_abs_logit_contrib": 1459.5445704460144,
-        "mean_abs_logit_contrib": 1.9777026699810494,
-        "mean_signed_logit_contrib": 1.977383452702344,
-        "impact_score": 53.72657809620325
+        "token_id": 9,
+        "feature": "amount",
+        "label": "amount>100.00",
+        "count": 990,
+        "total_abs_logit_contrib": 1156.5092418789864,
+        "mean_abs_logit_contrib": 1.1681911534131175,
+        "mean_signed_logit_contrib": 0.8318539256399328,
+        "impact_score": 36.75627654161318
+      }
+    ],
+    "top_negative": [
+      {
+        "token_id": 33,
+        "feature": "hour",
+        "label": "hour=23",
+        "count": 78,
+        "total_abs_logit_contrib": 236.99244093894958,
+        "mean_abs_logit_contrib": 3.0383646274224305,
+        "mean_signed_logit_contrib": -3.0383646274224305,
+        "impact_score": 26.834109814104213
       },
       {
-        "token_id": 42,
-        "feature": "month",
-        "label": "month=8",
-        "count": 345,
-        "total_abs_logit_contrib": 677.421639919281,
-        "mean_abs_logit_contrib": 1.9635409852732784,
-        "mean_signed_logit_contrib": 1.9635409852732784,
-        "impact_score": 36.47115509951042
+        "token_id": 206,
+        "feature": "Merchant Name",
+        "label": "Merchant Name=-7421093378627544099",
+        "count": 183,
+        "total_abs_logit_contrib": 150.69241952896118,
+        "mean_abs_logit_contrib": 0.8234558444205529,
+        "mean_signed_logit_contrib": -0.8234558444205529,
+        "impact_score": 11.139504188741837
       },
       {
-        "token_id": 35,
-        "feature": "month",
-        "label": "month=1",
-        "count": 358,
-        "total_abs_logit_contrib": 698.5299940109253,
-        "mean_abs_logit_contrib": 1.9512011005891767,
-        "mean_signed_logit_contrib": 1.9512011005891767,
-        "impact_score": 36.918457350066355
+        "token_id": 4,
+        "feature": "amount",
+        "label": "amount~[9.21,17.91)",
+        "count": 822,
+        "total_abs_logit_contrib": 642.8605383634567,
+        "mean_abs_logit_contrib": 0.7820687814640592,
+        "mean_signed_logit_contrib": -0.7820687814640592,
+        "impact_score": 22.422336138084223
+      },
+      {
+        "token_id": 30,
+        "feature": "hour",
+        "label": "hour=20",
+        "count": 54,
+        "total_abs_logit_contrib": 32.853147089481354,
+        "mean_abs_logit_contrib": 0.6083916127681732,
+        "mean_signed_logit_contrib": -0.6083916127681732,
+        "impact_score": 4.470747045212867
+      },
+      {
+        "token_id": 107,
+        "feature": "MCC",
+        "label": "MCC=4899",
+        "count": 277,
+        "total_abs_logit_contrib": 154.08823347091675,
+        "mean_abs_logit_contrib": 0.556275211086342,
+        "mean_signed_logit_contrib": -0.556275211086342,
+        "impact_score": 9.258264664609442
+      },
+      {
+        "token_id": 74,
+        "feature": "zip",
+        "label": "zip>94804.00",
+        "count": 2,
+        "total_abs_logit_contrib": 1.0859063863754272,
+        "mean_abs_logit_contrib": 0.5429531931877136,
+        "mean_signed_logit_contrib": -0.5429531931877136,
+        "impact_score": 0.7678517695398438
+      },
+      {
+        "token_id": 61,
+        "feature": "zip",
+        "label": "zip~[0.00,8401.00)",
+        "count": 1955,
+        "total_abs_logit_contrib": 1153.7771481275558,
+        "mean_abs_logit_contrib": 0.5901673391956808,
+        "mean_signed_logit_contrib": -0.4183070221215563,
+        "impact_score": 26.094474310382658
       },
       {
         "token_id": 212,
         "feature": "error_type",
         "label": "error_type=bad_cvv",
-        "count": 9,
-        "total_abs_logit_contrib": 17.521865367889404,
-        "mean_abs_logit_contrib": 1.9468739297654893,
-        "mean_signed_logit_contrib": 1.9468739297654893,
-        "impact_score": 5.840621789296468
+        "count": 8,
+        "total_abs_logit_contrib": 2.39479523897171,
+        "mean_abs_logit_contrib": 0.2993494048714638,
+        "mean_signed_logit_contrib": -0.2993494048714638,
+        "impact_score": 0.8466879765150775
       },
       {
-        "token_id": 39,
-        "feature": "month",
-        "label": "month=5",
-        "count": 232,
-        "total_abs_logit_contrib": 451.37878227233887,
-        "mean_abs_logit_contrib": 1.9455981994497364,
-        "mean_signed_logit_contrib": 1.9455981994497364,
-        "impact_score": 29.634468884373096
-      }
-    ],
-    "top_negative": [
+        "token_id": 6,
+        "feature": "amount",
+        "label": "amount~[31.03,46.53)",
+        "count": 41,
+        "total_abs_logit_contrib": 11.071445345878601,
+        "mean_abs_logit_contrib": 0.27003525233850245,
+        "mean_signed_logit_contrib": -0.27003525233850245,
+        "impact_score": 1.7290692692099603
+      },
       {
-        "token_id": 210,
-        "feature": "Merchant Name",
-        "label": "Merchant Name=other",
-        "count": 1,
-        "total_abs_logit_contrib": 1.8178772926330566,
-        "mean_abs_logit_contrib": 1.8178772926330566,
-        "mean_signed_logit_contrib": -1.8178772926330566,
-        "impact_score": 1.8178772926330566
+        "token_id": 92,
+        "feature": "MCC",
+        "label": "MCC=4900",
+        "count": 289,
+        "total_abs_logit_contrib": 67.5817853808403,
+        "mean_abs_logit_contrib": 0.23384700823820173,
+        "mean_signed_logit_contrib": -0.23384700823820173,
+        "impact_score": 3.9753991400494293
+      },
+      {
+        "token_id": 109,
+        "feature": "MCC",
+        "label": "MCC=7349",
+        "count": 16,
+        "total_abs_logit_contrib": 3.396378815174103,
+        "mean_abs_logit_contrib": 0.21227367594838142,
+        "mean_signed_logit_contrib": -0.21227367594838142,
+        "impact_score": 0.8490947037935257
+      },
+      {
+        "token_id": 58,
+        "feature": "year",
+        "label": "year>2016.00",
+        "count": 29,
+        "total_abs_logit_contrib": 5.161493718624115,
+        "mean_abs_logit_contrib": 0.1779825420215212,
+        "mean_signed_logit_contrib": -0.1779825420215212,
+        "impact_score": 0.9584653215786338
       }
     ]
   },
   "slices": [
     {
-      "token_id": 89,
-      "feature": "MCC",
-      "label": "MCC=5311",
-      "n_in_rows": 6059,
-      "frac_of_rows": 0.6094347213840273,
-      "mean_prob_with": 0.9982107877731323,
-      "mean_prob_without": 0.99876469373703,
-      "mean_signed_logit_contrib": 3.803359995267635,
-      "n_unflagged_if_absent": 6050,
-      "frac_unflagged_if_absent": 0.9985146063706882
-    },
-    {
-      "token_id": 9,
-      "feature": "amount",
-      "label": "amount>100.00",
-      "n_in_rows": 7278,
-      "frac_of_rows": 0.732045866022933,
-      "mean_prob_with": 0.9987294673919678,
-      "mean_prob_without": 0.9976012706756592,
-      "mean_signed_logit_contrib": 3.2916958038870465,
-      "n_unflagged_if_absent": 7193,
-      "frac_unflagged_if_absent": 0.9883209672987084
-    },
-    {
       "token_id": 112,
       "feature": "Merchant State",
       "label": "Merchant State=ONLINE",
-      "n_in_rows": 9379,
-      "frac_of_rows": 0.9433715550191109,
-      "mean_prob_with": 0.9983457326889038,
-      "mean_prob_without": 0.9997829794883728,
-      "mean_signed_logit_contrib": 2.708884051644557,
-      "n_unflagged_if_absent": 9350,
-      "frac_unflagged_if_absent": 0.9969079859260049
+      "n_in_rows": 37021,
+      "frac_of_rows": 0.9310882523075376,
+      "mean_prob_with": 0.8267796635627747,
+      "mean_prob_without": 0.7571104764938354,
+      "mean_signed_logit_contrib": 5.09969836899316,
+      "n_unflagged_if_absent": 35072,
+      "frac_unflagged_if_absent": 0.9473542043704924
+    },
+    {
+      "token_id": 210,
+      "feature": "Merchant Name",
+      "label": "Merchant Name=other",
+      "n_in_rows": 39320,
+      "frac_of_rows": 0.9889087296597168,
+      "mean_prob_with": 0.8233317732810974,
+      "mean_prob_without": 0.7013331651687622,
+      "mean_signed_logit_contrib": 2.853410894056121,
+      "n_unflagged_if_absent": 24887,
+      "frac_unflagged_if_absent": 0.6329348931841302
     },
     {
       "token_id": 76,
       "feature": "Use Chip",
       "label": "Use Chip=Online Transaction",
-      "n_in_rows": 9379,
-      "frac_of_rows": 0.9433715550191109,
-      "mean_prob_with": 0.9983457326889038,
-      "mean_prob_without": 0.9997829794883728,
-      "mean_signed_logit_contrib": 2.369721242087344,
-      "n_unflagged_if_absent": 9350,
-      "frac_unflagged_if_absent": 0.9969079859260049
+      "n_in_rows": 36512,
+      "frac_of_rows": 0.918286763411383,
+      "mean_prob_with": 0.826977014541626,
+      "mean_prob_without": 0.7658079266548157,
+      "mean_signed_logit_contrib": 1.6282317323967697,
+      "n_unflagged_if_absent": 17847,
+      "frac_unflagged_if_absent": 0.4887982033304119
     },
     {
-      "token_id": 56,
-      "feature": "year",
-      "label": "year~[2008.00,2012.00)",
-      "n_in_rows": 4755,
-      "frac_of_rows": 0.4782739891369946,
-      "mean_prob_with": 0.9985445141792297,
-      "mean_prob_without": 0.9983195066452026,
-      "mean_signed_logit_contrib": 3.196946047031792,
-      "n_unflagged_if_absent": 4583,
-      "frac_unflagged_if_absent": 0.9638275499474238
+      "token_id": 111,
+      "feature": "MCC",
+      "label": "MCC=other",
+      "n_in_rows": 13666,
+      "frac_of_rows": 0.34370362918437664,
+      "mean_prob_with": 0.9259135723114014,
+      "mean_prob_without": 0.7675477862358093,
+      "mean_signed_logit_contrib": 2.5546636923888095,
+      "n_unflagged_if_absent": 6854,
+      "frac_unflagged_if_absent": 0.5015366603248939
+    },
+    {
+      "token_id": 87,
+      "feature": "MCC",
+      "label": "MCC=5311",
+      "n_in_rows": 8770,
+      "frac_of_rows": 0.2205678931616408,
+      "mean_prob_with": 0.8806540966033936,
+      "mean_prob_without": 0.8053743243217468,
+      "mean_signed_logit_contrib": 2.1416168600626655,
+      "n_unflagged_if_absent": 4661,
+      "frac_unflagged_if_absent": 0.5314709236031927
+    },
+    {
+      "token_id": 164,
+      "feature": "Merchant City",
+      "label": "Merchant City=Rome",
+      "n_in_rows": 615,
+      "frac_of_rows": 0.015467417821483363,
+      "mean_prob_with": 0.9226282835006714,
+      "mean_prob_without": 0.8203974366188049,
+      "mean_signed_logit_contrib": 7.865053504075461,
+      "n_unflagged_if_absent": 614,
+      "frac_unflagged_if_absent": 0.9983739837398374
+    },
+    {
+      "token_id": 144,
+      "feature": "Merchant State",
+      "label": "Merchant State=other",
+      "n_in_rows": 2292,
+      "frac_of_rows": 0.05764442544201605,
+      "mean_prob_with": 0.7410724759101868,
+      "mean_prob_without": 0.8269277811050415,
+      "mean_signed_logit_contrib": 3.1852841078194856,
+      "n_unflagged_if_absent": 2190,
+      "frac_unflagged_if_absent": 0.9554973821989529
+    },
+    {
+      "token_id": 91,
+      "feature": "MCC",
+      "label": "MCC=5310",
+      "n_in_rows": 1243,
+      "frac_of_rows": 0.03126178919041272,
+      "mean_prob_with": 0.7532511949539185,
+      "mean_prob_without": 0.8241965174674988,
+      "mean_signed_logit_contrib": 2.9921806324707916,
+      "n_unflagged_if_absent": 1222,
+      "frac_unflagged_if_absent": 0.9831053901850362
     },
     {
       "token_id": 61,
       "feature": "zip",
-      "label": "zip~[0.00,8831.00)",
-      "n_in_rows": 9942,
-      "frac_of_rows": 1.0,
-      "mean_prob_with": 0.9984270930290222,
-      "mean_prob_without": NaN,
-      "mean_signed_logit_contrib": 2.1973624269719143,
-      "n_unflagged_if_absent": 9355,
-      "frac_unflagged_if_absent": 0.9409575538121102
+      "label": "zip~[0.00,8401.00)",
+      "n_in_rows": 39079,
+      "frac_of_rows": 0.9828475138955257,
+      "mean_prob_with": 0.822575569152832,
+      "mean_prob_without": 0.7877745032310486,
+      "mean_signed_logit_contrib": -0.35061058324808325,
+      "n_unflagged_if_absent": 1783,
+      "frac_unflagged_if_absent": 0.045625527777066965
     },
     {
-      "token_id": 218,
-      "feature": "error_type",
-      "label": "error_type=none",
-      "n_in_rows": 9589,
-      "frac_of_rows": 0.9644940655803661,
-      "mean_prob_with": 0.9984310269355774,
-      "mean_prob_without": 0.9983219504356384,
-      "mean_signed_logit_contrib": 2.1908858779424274,
-      "n_unflagged_if_absent": 9006,
-      "frac_unflagged_if_absent": 0.9392011680050057
+      "token_id": 77,
+      "feature": "Use Chip",
+      "label": "Use Chip=Swipe Transaction",
+      "n_in_rows": 2389,
+      "frac_of_rows": 0.060084001911420735,
+      "mean_prob_with": 0.7444814443588257,
+      "mean_prob_without": 0.8269327282905579,
+      "mean_signed_logit_contrib": 0.6437095960297311,
+      "n_unflagged_if_absent": 1174,
+      "frac_unflagged_if_absent": 0.49141900376726666
     },
     {
-      "token_id": 145,
-      "feature": "Merchant City",
-      "label": "Merchant City=ONLINE",
-      "n_in_rows": 9379,
-      "frac_of_rows": 0.9433715550191109,
-      "mean_prob_with": 0.9983457326889038,
-      "mean_prob_without": 0.9997829794883728,
-      "mean_signed_logit_contrib": 2.1548048073910664,
-      "n_unflagged_if_absent": 9350,
-      "frac_unflagged_if_absent": 0.9969079859260049
+      "token_id": 20,
+      "feature": "hour",
+      "label": "hour=10",
+      "n_in_rows": 3607,
+      "frac_of_rows": 0.09071703427982193,
+      "mean_prob_with": 0.8638061285018921,
+      "mean_prob_without": 0.8178056478500366,
+      "mean_signed_logit_contrib": 1.0605533638256952,
+      "n_unflagged_if_absent": 1473,
+      "frac_unflagged_if_absent": 0.40837260881619075
     },
     {
-      "token_id": 176,
-      "feature": "Merchant City",
-      "label": "Merchant City=Rome",
-      "n_in_rows": 558,
-      "frac_of_rows": 0.05612552806276403,
-      "mean_prob_with": 0.9998010396957397,
-      "mean_prob_without": 0.9983453154563904,
-      "mean_signed_logit_contrib": 8.192274925102042,
-      "n_unflagged_if_absent": 536,
-      "frac_unflagged_if_absent": 0.9605734767025089
-    },
-    {
-      "token_id": 53,
-      "feature": "is_weekend",
-      "label": "is_weekend=0",
-      "n_in_rows": 7220,
-      "frac_of_rows": 0.7262120297726815,
-      "mean_prob_with": 0.9984144568443298,
-      "mean_prob_without": 0.9984607100486755,
-      "mean_signed_logit_contrib": 2.171622998694634,
-      "n_unflagged_if_absent": 6814,
-      "frac_unflagged_if_absent": 0.9437673130193905
-    },
-    {
-      "token_id": 199,
-      "feature": "Merchant Name",
-      "label": "Merchant Name=4241336128694185533",
-      "n_in_rows": 3326,
-      "frac_of_rows": 0.33454033393683363,
-      "mean_prob_with": 0.998594343662262,
-      "mean_prob_without": 0.9983431100845337,
-      "mean_signed_logit_contrib": 2.5760218652701132,
-      "n_unflagged_if_absent": 3326,
-      "frac_unflagged_if_absent": 1.0
-    },
-    {
-      "token_id": 54,
-      "feature": "is_weekend",
-      "label": "is_weekend=1",
-      "n_in_rows": 2722,
-      "frac_of_rows": 0.27378797022731843,
-      "mean_prob_with": 0.9984607100486755,
-      "mean_prob_without": 0.9984144568443298,
-      "mean_signed_logit_contrib": 2.1598186410585805,
-      "n_unflagged_if_absent": 2536,
-      "frac_unflagged_if_absent": 0.9316678912564291
+      "token_id": 9,
+      "feature": "amount",
+      "label": "amount>100.00",
+      "n_in_rows": 13870,
+      "frac_of_rows": 0.34883428485199064,
+      "mean_prob_with": 0.820864200592041,
+      "mean_prob_without": 0.8225757479667664,
+      "mean_signed_logit_contrib": 0.20206546675583056,
+      "n_unflagged_if_absent": 1398,
+      "frac_unflagged_if_absent": 0.10079307858687815
     }
   ],
-  "joint": [
-    {
-      "tokens": [
-        "Merchant City=Rome",
-        "MCC=5970"
-      ],
-      "n_rows_both": 1,
-      "n_unflagged_joint": 1,
-      "frac_unflagged_joint": 1.0,
-      "n_unflagged_single_a": 1,
-      "frac_unflagged_single_a": 1.0,
-      "n_unflagged_single_b": 0,
-      "frac_unflagged_single_b": 0.0
-    },
-    {
-      "tokens": [
-        "Merchant City=Rome",
-        "Merchant Name=-7146670748125200898"
-      ],
-      "n_rows_both": 1,
-      "n_unflagged_joint": 1,
-      "frac_unflagged_joint": 1.0,
-      "n_unflagged_single_a": 1,
-      "frac_unflagged_single_a": 1.0,
-      "n_unflagged_single_b": 0,
-      "frac_unflagged_single_b": 0.0
-    },
-    {
-      "tokens": [
-        "MCC=5970",
-        "Merchant Name=-7146670748125200898"
-      ],
-      "n_rows_both": 1,
-      "n_unflagged_joint": 0,
-      "frac_unflagged_joint": 0.0,
-      "n_unflagged_single_a": 0,
-      "frac_unflagged_single_a": 0.0,
-      "n_unflagged_single_b": 0,
-      "frac_unflagged_single_b": 0.0
-    }
-  ],
+  "joint": [],
   "dom_joint": [
     {
       "tokens": [
-        "Merchant State=other",
-        "Merchant City=Rome"
+        "Merchant Name=other",
+        "Merchant State=ONLINE"
       ],
-      "n_rows_both": 558,
-      "n_unflagged_joint": 515,
-      "frac_unflagged_joint": 0.9229390681003584,
-      "n_unflagged_single_a": 245,
-      "frac_unflagged_single_a": 0.4390681003584229,
-      "n_unflagged_single_b": 536,
-      "frac_unflagged_single_b": 0.9605734767025089
+      "n_rows_both": 36697,
+      "n_unflagged_joint": 36697,
+      "frac_unflagged_joint": 1.0,
+      "n_unflagged_single_a": 22609,
+      "frac_unflagged_single_a": 0.6160994086710085,
+      "n_unflagged_single_b": 34748,
+      "frac_unflagged_single_b": 0.9468893915033927
     },
     {
       "tokens": [
-        "Merchant State=other",
-        "MCC=5541"
+        "Merchant Name=other",
+        "MCC=other"
       ],
-      "n_rows_both": 80,
-      "n_unflagged_joint": 0,
-      "frac_unflagged_joint": 0.0,
-      "n_unflagged_single_a": 0,
-      "frac_unflagged_single_a": 0.0,
-      "n_unflagged_single_b": 0,
-      "frac_unflagged_single_b": 0.0
+      "n_rows_both": 13666,
+      "n_unflagged_joint": 13611,
+      "frac_unflagged_joint": 0.9959754134348017,
+      "n_unflagged_single_a": 363,
+      "frac_unflagged_single_a": 0.026562271330308796,
+      "n_unflagged_single_b": 6854,
+      "frac_unflagged_single_b": 0.5015366603248939
     },
     {
       "tokens": [
-        "Merchant City=Rome",
-        "MCC=5541"
+        "Merchant State=ONLINE",
+        "MCC=other"
       ],
-      "n_rows_both": 80,
-      "n_unflagged_joint": 78,
-      "frac_unflagged_joint": 0.975,
-      "n_unflagged_single_a": 77,
-      "frac_unflagged_single_a": 0.9625,
-      "n_unflagged_single_b": 0,
-      "frac_unflagged_single_b": 0.0
+      "n_rows_both": 13204,
+      "n_unflagged_joint": 13181,
+      "frac_unflagged_joint": 0.9982581036049681,
+      "n_unflagged_single_a": 11558,
+      "frac_unflagged_single_a": 0.8753408058164193,
+      "n_unflagged_single_b": 6693,
+      "frac_unflagged_single_b": 0.5068918509542563
     }
   ],
   "cases": [
     {
-      "row": 31587,
-      "p_fraud": 1.0,
+      "row": 301730,
+      "p_fraud": 0.9995297193527222,
       "decoded": [
-        "amount~[2.52,9.15)",
-        "hour=12",
-        "month=8",
-        "dayofweek=0",
+        "amount<2.49",
+        "hour=10",
+        "month=6",
+        "dayofweek=1",
         "is_weekend=0",
-        "year~[2008.00,2012.00)",
-        "zip~[0.00,8831.00)",
-        "Use Chip=Swipe Transaction",
+        "year>2016.00",
+        "zip~[0.00,8401.00)",
+        "Use Chip=Chip Transaction",
         "MCC=5411",
         "Merchant State=other",
         "Merchant City=Rome",
@@ -991,151 +1111,47 @@
           "position": 10,
           "feature": "Merchant City",
           "label": "Merchant City=Rome",
-          "logit_contrib": 12.886821746826172
+          "logit_contrib": 14.036810874938965
         },
         {
           "position": 9,
           "feature": "Merchant State",
           "label": "Merchant State=other",
-          "logit_contrib": 10.75722599029541
+          "logit_contrib": 12.58452320098877
         },
         {
           "position": 6,
           "feature": "zip",
-          "label": "zip~[0.00,8831.00)",
-          "logit_contrib": 8.60516357421875
-        },
-        {
-          "position": 2,
-          "feature": "month",
-          "label": "month=8",
-          "logit_contrib": 8.474569320678711
+          "label": "zip~[0.00,8401.00)",
+          "logit_contrib": 7.72042179107666
         },
         {
           "position": 11,
           "feature": "Merchant Name",
           "label": "Merchant Name=-727612092139916043",
-          "logit_contrib": 8.382637023925781
+          "logit_contrib": 2.2834463119506836
+        },
+        {
+          "position": 3,
+          "feature": "dayofweek",
+          "label": "dayofweek=1",
+          "logit_contrib": 2.0013184547424316
         }
       ],
-      "text": "P(fraud)=1.000 | fraud-supporting: Merchant City=Rome; Merchant State=other; zip~[0.00,8831.00) | context: amount~[2.52,9.15); hour=12; month=8; dayofweek=0; is_weekend=0"
+      "text": "P(fraud)=1.000 | fraud-supporting: Merchant City=Rome; Merchant State=other; zip~[0.00,8401.00) | context: amount<2.49; hour=10; month=6; dayofweek=1; is_weekend=0"
     },
     {
-      "row": 222316,
-      "p_fraud": 1.0,
+      "row": 1614675,
+      "p_fraud": 0.9994866847991943,
       "decoded": [
-        "amount~[2.52,9.15)",
-        "hour=12",
-        "month=8",
-        "dayofweek=5",
-        "is_weekend=1",
-        "year~[2008.00,2012.00)",
-        "zip~[0.00,8831.00)",
-        "Use Chip=Swipe Transaction",
-        "MCC=5541",
-        "Merchant State=other",
-        "Merchant City=Rome",
-        "Merchant Name=2027553650310142703",
-        "error_type=none"
-      ],
-      "top_contributions": [
-        {
-          "position": 10,
-          "feature": "Merchant City",
-          "label": "Merchant City=Rome",
-          "logit_contrib": 13.32780647277832
-        },
-        {
-          "position": 9,
-          "feature": "Merchant State",
-          "label": "Merchant State=other",
-          "logit_contrib": 10.663951873779297
-        },
-        {
-          "position": 6,
-          "feature": "zip",
-          "label": "zip~[0.00,8831.00)",
-          "logit_contrib": 8.518208503723145
-        },
-        {
-          "position": 11,
-          "feature": "Merchant Name",
-          "label": "Merchant Name=2027553650310142703",
-          "logit_contrib": 8.488192558288574
-        },
-        {
-          "position": 2,
-          "feature": "month",
-          "label": "month=8",
-          "logit_contrib": 8.397881507873535
-        }
-      ],
-      "text": "P(fraud)=1.000 | fraud-supporting: Merchant City=Rome; Merchant State=other; zip~[0.00,8831.00) | context: amount~[2.52,9.15); hour=12; month=8; dayofweek=5; is_weekend=1"
-    },
-    {
-      "row": 311988,
-      "p_fraud": 1.0,
-      "decoded": [
-        "amount~[2.52,9.15)",
-        "hour=4",
-        "month=2",
-        "dayofweek=4",
-        "is_weekend=0",
-        "year~[2012.00,2016.00)",
-        "zip~[0.00,8831.00)",
-        "Use Chip=Swipe Transaction",
-        "MCC=5541",
-        "Merchant State=other",
-        "Merchant City=Rome",
-        "Merchant Name=2027553650310142703",
-        "error_type=none"
-      ],
-      "top_contributions": [
-        {
-          "position": 10,
-          "feature": "Merchant City",
-          "label": "Merchant City=Rome",
-          "logit_contrib": 15.780049324035645
-        },
-        {
-          "position": 9,
-          "feature": "Merchant State",
-          "label": "Merchant State=other",
-          "logit_contrib": 10.158355712890625
-        },
-        {
-          "position": 6,
-          "feature": "zip",
-          "label": "zip~[0.00,8831.00)",
-          "logit_contrib": 8.124543190002441
-        },
-        {
-          "position": 11,
-          "feature": "Merchant Name",
-          "label": "Merchant Name=2027553650310142703",
-          "logit_contrib": 8.121347427368164
-        },
-        {
-          "position": 8,
-          "feature": "MCC",
-          "label": "MCC=5541",
-          "logit_contrib": 7.928986549377441
-        }
-      ],
-      "text": "P(fraud)=1.000 | fraud-supporting: Merchant City=Rome; Merchant State=other; zip~[0.00,8831.00) | context: amount~[2.52,9.15); hour=4; month=2; dayofweek=4; is_weekend=0"
-    },
-    {
-      "row": 395370,
-      "p_fraud": 1.0,
-      "decoded": [
-        "amount~[2.52,9.15)",
-        "hour=12",
-        "month=8",
+        "amount>100.00",
+        "hour=16",
+        "month=6",
         "dayofweek=1",
         "is_weekend=0",
-        "year~[2008.00,2012.00)",
-        "zip~[0.00,8831.00)",
-        "Use Chip=Swipe Transaction",
+        "year>2016.00",
+        "zip~[0.00,8401.00)",
+        "Use Chip=Chip Transaction",
         "MCC=5541",
         "Merchant State=other",
         "Merchant City=Rome",
@@ -1147,99 +1163,47 @@
           "position": 10,
           "feature": "Merchant City",
           "label": "Merchant City=Rome",
-          "logit_contrib": 13.252912521362305
+          "logit_contrib": 13.87574577331543
         },
         {
           "position": 9,
           "feature": "Merchant State",
           "label": "Merchant State=other",
-          "logit_contrib": 10.947488784790039
+          "logit_contrib": 13.732107162475586
         },
         {
           "position": 6,
           "feature": "zip",
-          "label": "zip~[0.00,8831.00)",
-          "logit_contrib": 8.743505477905273
+          "label": "zip~[0.00,8401.00)",
+          "logit_contrib": 5.262189865112305
         },
         {
-          "position": 2,
-          "feature": "month",
-          "label": "month=8",
-          "logit_contrib": 8.69913387298584
+          "position": 0,
+          "feature": "amount",
+          "label": "amount>100.00",
+          "logit_contrib": 1.7926602363586426
         },
         {
-          "position": 8,
-          "feature": "MCC",
-          "label": "MCC=5541",
-          "logit_contrib": 8.645012855529785
+          "position": 3,
+          "feature": "dayofweek",
+          "label": "dayofweek=1",
+          "logit_contrib": 0.8205289840698242
         }
       ],
-      "text": "P(fraud)=1.000 | fraud-supporting: Merchant City=Rome; Merchant State=other; zip~[0.00,8831.00) | context: amount~[2.52,9.15); hour=12; month=8; dayofweek=1; is_weekend=0"
+      "text": "P(fraud)=0.999 | fraud-supporting: Merchant City=Rome; Merchant State=other; zip~[0.00,8401.00) | context: amount>100.00; hour=16; month=6; dayofweek=1; is_weekend=0"
     },
     {
-      "row": 583604,
-      "p_fraud": 1.0,
+      "row": 1808456,
+      "p_fraud": 0.9994866847991943,
       "decoded": [
-        "amount<2.52",
-        "hour=6",
-        "month=1",
-        "dayofweek=6",
-        "is_weekend=1",
-        "year<2008.00",
-        "zip~[0.00,8831.00)",
-        "Use Chip=Swipe Transaction",
-        "MCC=5499",
-        "Merchant State=other",
-        "Merchant City=Rome",
-        "Merchant Name=1799189980464955940",
-        "error_type=none"
-      ],
-      "top_contributions": [
-        {
-          "position": 10,
-          "feature": "Merchant City",
-          "label": "Merchant City=Rome",
-          "logit_contrib": 14.169469833374023
-        },
-        {
-          "position": 9,
-          "feature": "Merchant State",
-          "label": "Merchant State=other",
-          "logit_contrib": 11.293341636657715
-        },
-        {
-          "position": 11,
-          "feature": "Merchant Name",
-          "label": "Merchant Name=1799189980464955940",
-          "logit_contrib": 9.330699920654297
-        },
-        {
-          "position": 8,
-          "feature": "MCC",
-          "label": "MCC=5499",
-          "logit_contrib": 9.152809143066406
-        },
-        {
-          "position": 6,
-          "feature": "zip",
-          "label": "zip~[0.00,8831.00)",
-          "logit_contrib": 9.129323959350586
-        }
-      ],
-      "text": "P(fraud)=1.000 | fraud-supporting: Merchant City=Rome; Merchant State=other; Merchant Name=1799189980464955940 | context: amount<2.52; hour=6; month=1; dayofweek=6; is_weekend=1"
-    },
-    {
-      "row": 673273,
-      "p_fraud": 1.0,
-      "decoded": [
-        "amount~[9.15,17.71)",
-        "hour=13",
-        "month=4",
-        "dayofweek=0",
+        "amount>100.00",
+        "hour=17",
+        "month=6",
+        "dayofweek=1",
         "is_weekend=0",
-        "year~[2008.00,2012.00)",
-        "zip~[0.00,8831.00)",
-        "Use Chip=Swipe Transaction",
+        "year>2016.00",
+        "zip~[0.00,8401.00)",
+        "Use Chip=Chip Transaction",
         "MCC=5541",
         "Merchant State=other",
         "Merchant City=Rome",
@@ -1251,51 +1215,51 @@
           "position": 10,
           "feature": "Merchant City",
           "label": "Merchant City=Rome",
-          "logit_contrib": 13.18546199798584
+          "logit_contrib": 13.839386940002441
         },
         {
           "position": 9,
           "feature": "Merchant State",
           "label": "Merchant State=other",
-          "logit_contrib": 11.180526733398438
-        },
-        {
-          "position": 0,
-          "feature": "amount",
-          "label": "amount~[9.15,17.71)",
-          "logit_contrib": 9.373483657836914
+          "logit_contrib": 13.732107162475586
         },
         {
           "position": 6,
           "feature": "zip",
-          "label": "zip~[0.00,8831.00)",
-          "logit_contrib": 8.866450309753418
+          "label": "zip~[0.00,8401.00)",
+          "logit_contrib": 6.414734363555908
         },
         {
-          "position": 8,
-          "feature": "MCC",
-          "label": "MCC=5541",
-          "logit_contrib": 8.78177547454834
+          "position": 0,
+          "feature": "amount",
+          "label": "amount>100.00",
+          "logit_contrib": 1.7926602363586426
+        },
+        {
+          "position": 3,
+          "feature": "dayofweek",
+          "label": "dayofweek=1",
+          "logit_contrib": 0.7987799644470215
         }
       ],
-      "text": "P(fraud)=1.000 | fraud-supporting: Merchant City=Rome; Merchant State=other; amount~[9.15,17.71) | context: amount~[9.15,17.71); hour=13; month=4; dayofweek=0; is_weekend=0"
+      "text": "P(fraud)=0.999 | fraud-supporting: Merchant City=Rome; Merchant State=other; zip~[0.00,8401.00) | context: amount>100.00; hour=17; month=6; dayofweek=1; is_weekend=0"
     },
     {
-      "row": 735616,
-      "p_fraud": 1.0,
+      "row": 835272,
+      "p_fraud": 0.9993877410888672,
       "decoded": [
-        "amount~[9.15,17.71)",
-        "hour=13",
-        "month=7",
+        "amount>100.00",
+        "hour=16",
+        "month=6",
         "dayofweek=5",
         "is_weekend=1",
-        "year~[2012.00,2016.00)",
-        "zip~[0.00,8831.00)",
-        "Use Chip=Swipe Transaction",
-        "MCC=5499",
+        "year>2016.00",
+        "zip~[0.00,8401.00)",
+        "Use Chip=Chip Transaction",
+        "MCC=5411",
         "Merchant State=other",
         "Merchant City=Rome",
-        "Merchant Name=-1288082279022882052",
+        "Merchant Name=-727612092139916043",
         "error_type=none"
       ],
       "top_contributions": [
@@ -1303,86 +1267,242 @@
           "position": 10,
           "feature": "Merchant City",
           "label": "Merchant City=Rome",
-          "logit_contrib": 16.384990692138672
+          "logit_contrib": 13.625314712524414
         },
         {
           "position": 9,
           "feature": "Merchant State",
           "label": "Merchant State=other",
-          "logit_contrib": 11.6045503616333
+          "logit_contrib": 13.450393676757812
+        },
+        {
+          "position": 6,
+          "feature": "zip",
+          "label": "zip~[0.00,8401.00)",
+          "logit_contrib": 6.334630489349365
         },
         {
           "position": 0,
           "feature": "amount",
-          "label": "amount~[9.15,17.71)",
-          "logit_contrib": 9.511570930480957
+          "label": "amount>100.00",
+          "logit_contrib": 0.7471771240234375
         },
         {
-          "position": 6,
-          "feature": "zip",
-          "label": "zip~[0.00,8831.00)",
-          "logit_contrib": 9.21411418914795
-        },
-        {
-          "position": 12,
-          "feature": "error_type",
-          "label": "error_type=none",
-          "logit_contrib": 9.016444206237793
+          "position": 3,
+          "feature": "dayofweek",
+          "label": "dayofweek=5",
+          "logit_contrib": 0.5027875900268555
         }
       ],
-      "text": "P(fraud)=1.000 | fraud-supporting: Merchant City=Rome; Merchant State=other; amount~[9.15,17.71) | context: amount~[9.15,17.71); hour=13; month=7; dayofweek=5; is_weekend=1"
+      "text": "P(fraud)=0.999 | fraud-supporting: Merchant City=Rome; Merchant State=other; zip~[0.00,8401.00) | context: amount>100.00; hour=16; month=6; dayofweek=5; is_weekend=1"
     },
     {
-      "row": 737020,
-      "p_fraud": 1.0,
+      "row": 1421354,
+      "p_fraud": 0.9993719458580017,
       "decoded": [
-        "amount~[2.52,9.15)",
-        "hour=8",
-        "month=5",
+        "amount>100.00",
+        "hour=11",
+        "month=6",
         "dayofweek=5",
         "is_weekend=1",
-        "year~[2008.00,2012.00)",
-        "zip~[0.00,8831.00)",
-        "Use Chip=Swipe Transaction",
-        "MCC=5541",
+        "year>2016.00",
+        "zip~[0.00,8401.00)",
+        "Use Chip=Chip Transaction",
+        "MCC=5311",
         "Merchant State=other",
         "Merchant City=Rome",
-        "Merchant Name=2027553650310142703",
+        "Merchant Name=-245178307025547046",
         "error_type=none"
       ],
       "top_contributions": [
         {
-          "position": 10,
-          "feature": "Merchant City",
-          "label": "Merchant City=Rome",
-          "logit_contrib": 13.223661422729492
-        },
-        {
           "position": 9,
           "feature": "Merchant State",
           "label": "Merchant State=other",
-          "logit_contrib": 10.39004898071289
+          "logit_contrib": 11.936534881591797
+        },
+        {
+          "position": 10,
+          "feature": "Merchant City",
+          "label": "Merchant City=Rome",
+          "logit_contrib": 11.309786796569824
         },
         {
           "position": 6,
           "feature": "zip",
-          "label": "zip~[0.00,8831.00)",
-          "logit_contrib": 8.342406272888184
+          "label": "zip~[0.00,8401.00)",
+          "logit_contrib": 6.3607940673828125
+        },
+        {
+          "position": 3,
+          "feature": "dayofweek",
+          "label": "dayofweek=5",
+          "logit_contrib": 0.15750837326049805
+        },
+        {
+          "position": 0,
+          "feature": "amount",
+          "label": "amount>100.00",
+          "logit_contrib": -0.15593242645263672
+        }
+      ],
+      "text": "P(fraud)=0.999 | fraud-supporting: Merchant State=other; Merchant City=Rome; zip~[0.00,8401.00) | fraud-protecting: amount>100.00 | context: amount>100.00; hour=11; month=6; dayofweek=5; is_weekend=1"
+    },
+    {
+      "row": 612423,
+      "p_fraud": 0.999277651309967,
+      "decoded": [
+        "amount~[2.49,9.21)",
+        "hour=6",
+        "month=6",
+        "dayofweek=4",
+        "is_weekend=0",
+        "year>2016.00",
+        "zip~[0.00,8401.00)",
+        "Use Chip=Chip Transaction",
+        "MCC=5411",
+        "Merchant State=other",
+        "Merchant City=Rome",
+        "Merchant Name=-727612092139916043",
+        "error_type=none"
+      ],
+      "top_contributions": [
+        {
+          "position": 9,
+          "feature": "Merchant State",
+          "label": "Merchant State=other",
+          "logit_contrib": 13.920698165893555
+        },
+        {
+          "position": 10,
+          "feature": "Merchant City",
+          "label": "Merchant City=Rome",
+          "logit_contrib": 13.580713272094727
+        },
+        {
+          "position": 6,
+          "feature": "zip",
+          "label": "zip~[0.00,8401.00)",
+          "logit_contrib": 7.568670272827148
         },
         {
           "position": 11,
           "feature": "Merchant Name",
-          "label": "Merchant Name=2027553650310142703",
-          "logit_contrib": 8.257072448730469
+          "label": "Merchant Name=-727612092139916043",
+          "logit_contrib": 3.142824649810791
         },
         {
-          "position": 8,
-          "feature": "MCC",
-          "label": "MCC=5541",
-          "logit_contrib": 8.11610221862793
+          "position": 3,
+          "feature": "dayofweek",
+          "label": "dayofweek=4",
+          "logit_contrib": 2.0180273056030273
         }
       ],
-      "text": "P(fraud)=1.000 | fraud-supporting: Merchant City=Rome; Merchant State=other; zip~[0.00,8831.00) | context: amount~[2.52,9.15); hour=8; month=5; dayofweek=5; is_weekend=1"
+      "text": "P(fraud)=0.999 | fraud-supporting: Merchant State=other; Merchant City=Rome; zip~[0.00,8401.00) | context: amount~[2.49,9.21); hour=6; month=6; dayofweek=4; is_weekend=0"
+    },
+    {
+      "row": 2027979,
+      "p_fraud": 0.999277651309967,
+      "decoded": [
+        "amount~[2.49,9.21)",
+        "hour=10",
+        "month=6",
+        "dayofweek=4",
+        "is_weekend=0",
+        "year>2016.00",
+        "zip~[0.00,8401.00)",
+        "Use Chip=Chip Transaction",
+        "MCC=5411",
+        "Merchant State=other",
+        "Merchant City=Rome",
+        "Merchant Name=-727612092139916043",
+        "error_type=none"
+      ],
+      "top_contributions": [
+        {
+          "position": 10,
+          "feature": "Merchant City",
+          "label": "Merchant City=Rome",
+          "logit_contrib": 13.580713272094727
+        },
+        {
+          "position": 9,
+          "feature": "Merchant State",
+          "label": "Merchant State=other",
+          "logit_contrib": 12.369503021240234
+        },
+        {
+          "position": 6,
+          "feature": "zip",
+          "label": "zip~[0.00,8401.00)",
+          "logit_contrib": 7.568670272827148
+        },
+        {
+          "position": 11,
+          "feature": "Merchant Name",
+          "label": "Merchant Name=-727612092139916043",
+          "logit_contrib": 2.698605537414551
+        },
+        {
+          "position": 3,
+          "feature": "dayofweek",
+          "label": "dayofweek=4",
+          "logit_contrib": 2.0180273056030273
+        }
+      ],
+      "text": "P(fraud)=0.999 | fraud-supporting: Merchant City=Rome; Merchant State=other; zip~[0.00,8401.00) | context: amount~[2.49,9.21); hour=10; month=6; dayofweek=4; is_weekend=0"
+    },
+    {
+      "row": 1285847,
+      "p_fraud": 0.9992164373397827,
+      "decoded": [
+        "amount<2.49",
+        "hour=14",
+        "month=0",
+        "dayofweek=2",
+        "is_weekend=0",
+        "year<2008.00",
+        "zip~[0.00,8401.00)",
+        "Use Chip=Swipe Transaction",
+        "MCC=5499",
+        "Merchant State=other",
+        "Merchant City=Rome",
+        "Merchant Name=-6571010470072147219",
+        "error_type=none"
+      ],
+      "top_contributions": [
+        {
+          "position": 10,
+          "feature": "Merchant City",
+          "label": "Merchant City=Rome",
+          "logit_contrib": 13.527973175048828
+        },
+        {
+          "position": 9,
+          "feature": "Merchant State",
+          "label": "Merchant State=other",
+          "logit_contrib": 12.723980903625488
+        },
+        {
+          "position": 7,
+          "feature": "Use Chip",
+          "label": "Use Chip=Swipe Transaction",
+          "logit_contrib": 1.3707451820373535
+        },
+        {
+          "position": 11,
+          "feature": "Merchant Name",
+          "label": "Merchant Name=-6571010470072147219",
+          "logit_contrib": 0.4075908660888672
+        },
+        {
+          "position": 4,
+          "feature": "is_weekend",
+          "label": "is_weekend=0",
+          "logit_contrib": -0.03147602081298828
+        }
+      ],
+      "text": "P(fraud)=0.999 | fraud-supporting: Merchant City=Rome; Merchant State=other; Use Chip=Swipe Transaction | fraud-protecting: is_weekend=0 | context: amount<2.49; hour=14; month=0; dayofweek=2; is_weekend=0"
     }
   ],
   "method": {
