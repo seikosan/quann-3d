@@ -1,0 +1,77 @@
+{
+  "fp32_onnx_kb": 548.4,
+  "auc_fp32_val": 0.949711961403128,
+  "static_variants": {
+    "minmax": {
+      "path": "/Users/serkankose/Documents/quann-3d/fraud/results/_tmp_static_minmax.onnx",
+      "kb": 200.4,
+      "calib_n": 10000,
+      "variant": "minmax",
+      "ok": true,
+      "val_auc_roc": 0.28591992195389987,
+      "val_drift_mean": 0.7922151684761047,
+      "val_drift_p99": 0.9943127036094666,
+      "viable": false
+    },
+    "percentile": {
+      "ok": false,
+      "error": "ValueError: Too many bins for data range. Cannot create 2048 finite-sized bins."
+    },
+    "minmax_mm": {
+      "path": "/Users/serkankose/Documents/quann-3d/fraud/results/_tmp_static_minmax_mm.onnx",
+      "kb": 190.7,
+      "calib_n": 10000,
+      "variant": "minmax_mm",
+      "ok": true,
+      "val_auc_roc": 0.9494460321263583,
+      "val_drift_mean": 0.003263461869210005,
+      "val_drift_p99": 0.05594709515571594,
+      "viable": true
+    },
+    "percentile_mm": {
+      "path": "/Users/serkankose/Documents/quann-3d/fraud/results/_tmp_static_percentile_mm.onnx",
+      "kb": 190.7,
+      "calib_n": 10000,
+      "variant": "percentile_mm",
+      "ok": true,
+      "val_auc_roc": 0.9494705609649144,
+      "val_drift_mean": 0.002056088298559189,
+      "val_drift_p99": 0.03621266409754753,
+      "viable": true
+    }
+  },
+  "static": {
+    "path": "/Users/serkankose/Documents/quann-3d/fraud/results/deploy_v2/model_int8_static.onnx",
+    "kb": 190.7,
+    "calib_n": 10000,
+    "variant": "percentile_mm",
+    "ok": true,
+    "val_auc_roc": 0.9494705609649144,
+    "val_drift_mean": 0.002056088298559189,
+    "val_drift_p99": 0.03621266409754753,
+    "viable": true
+  },
+  "dynamic": {
+    "path": "/Users/serkankose/Documents/quann-3d/fraud/results/deploy_v2/model_int8_dynamic.onnx",
+    "kb": 175.5,
+    "ok": true
+  },
+  "parity_torch_vs_fp32onnx": {
+    "n_rows": 19963,
+    "max_abs_diff": 7.450580596923828e-07
+  },
+  "parity_fp32onnx_vs_static": {
+    "n_rows": 19963,
+    "max_abs_diff": 0.09497219324111938,
+    "mean_abs_diff": 0.0020077012407273905,
+    "p99_abs_diff": 0.03402076363563545,
+    "nan_count": 0
+  },
+  "parity_fp32onnx_vs_dynamic": {
+    "n_rows": 19963,
+    "max_abs_diff": 0.022663474082946777,
+    "mean_abs_diff": 0.0006036910293324763,
+    "p99_abs_diff": 0.00900355041027072,
+    "nan_count": 0
+  }
+}
