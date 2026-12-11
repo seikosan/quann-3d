@@ -2,7 +2,7 @@
 
 > Her oturum başında okunur. Ağır log/checkpoint/kod incelemesi alan agent'larında kalır.
 > Güncelleme protokolü: `AGENTS.md` §5. Dosya bütçesi: en çok 150 satır.
-> Son güncelleme: 2026-12-11 21:55 — R10 baseline s44_fixed TAMAM: TEST PPL **83.51** (clip'siz s42/s43: 85.41/84.94) → düzeltmeli protokol baseline seed bandı DIŞINDA; 3-seed tablosu protokol karışık → KARAR NOKTASI (Sıradaki Aksiyonlar). int8-edge-bench T1–T6 TAMAM (bkz. DEVIR). Fraud yeniden eğitim + paper sync TAMAM (doğal test AUC 0.9520). Önceki: 2026-12-11 03:10 — O1 probe: clip düzeltmesi dinamiği değiştiriyor (s42/s43 clip'siz koştu).
+> Son güncelleme: 2026-12-12 00:16 — R10 SEÇENEK B BAŞLADI (kullanıcı kararı): memory s44_fixed + combined_cap s44_fixed kuyruğu (~31 saat MPS; `logs/run_r10_s44_fixed.log`) → bitince aynı-seed 3 kol kıyası + karar kuralı (Sıradaki Aksiyonlar). Önceki: 2026-12-11 21:55 — R10 baseline s44_fixed TAMAM: TEST PPL **83.51** (clip'siz s42/s43: 85.41/84.94) → düzeltmeli protokol baseline seed bandı DIŞINDA; 3-seed tablosu protokol karışık. int8-edge-bench T1–T6 TAMAM (bkz. DEVIR). Fraud yeniden eğitim + paper sync TAMAM (doğal test AUC 0.9520).
 
 ## Bir Cümle
 
@@ -11,7 +11,7 @@ gradyan geri yayılımı olmadan eğitmeyi araştırır.
 
 ## Canlı Runlar
 
-Şu an koşu yok (s44_fixed 21:47'de bitti: TEST PPL 83.51, `logs/run_r10_baseline_s44_fixed.log:83`; R10 karar noktası → Sıradaki Aksiyonlar).
+R10 Seçenek B kuyruğu (başladı 2026-12-12 00:15, `logs/run_r10_s44_fixed.log:9`): 1/2 memory s44_fixed → 2/2 combined_cap s44_fixed; düzeltmeli protokol, seed 44 (split seed=44: train 158885 / val 19865 / test 19986, `logs/run_r10_memory_s44_fixed.log:9`); MPS tek, sıralı, tahmin ~31 saat (memory ~13 + combined ~18); pin: HEAD d23c697 + pytest 42 passed.
 
 ## Son Deneyler
 
@@ -97,11 +97,12 @@ Detay: `quann_cloud/REVISION.md`.
 
 ## Sıradaki Aksiyonlar
 
-- **R10 KARAR NOKTASI (s44_fixed bitti, kullanıcı kararı bekleniyor):** TEST PPL 83.51 (`logs/run_r10_baseline_s44_fixed.log:83`)
-  vs clip'siz s42 85.41 / s43 84.94 → seed bandı (Δ0,47) DIŞINDA; Sebep B protokolü gereği tam-rerun kararı kullanıcıda:
-  (a) düzeltmeli kodla tam kol-rerun (~8 koşu, ~5-6 gün MPS) · (b) minimal: memory s44 + combined s44 (~31 saat) → aynı-seed 3 kol anlık görüntüsü,
-  sonra yeniden değerlendir · (c) durdur — seed oynaklığı kol farkını geçtiği + protokol ortada değiştiği için kol karşılaştırması
-  sonuçsuz ilan edilip sağlam sonuçlara (fraud 0.9520, hybridgate −%20) odaklan. Ölü baseline s44 (`baseline_s44/`) kanıt olarak duruyor.
+- **R10 SEÇENEK B — KOŞUYOR (kullanıcı kararı 2026-12-12):** memory s44_fixed + combined_cap s44_fixed kuyruğu başlatıldı
+  (`training/shell/run_r10_s44_fixed.sh`, commit d23c697, ~31 saat MPS). Bitince aynı-seed 3 kol: baseline 83.51
+  (`logs/run_r10_baseline_s44_fixed.log:83`) + memory + combined. **Karar kuralı:** kol farkları seed bandında (Δ0,47)
+  kalırsa kol karşılaştırması resmen sonuçsuz ilan edilir → ağırlık sağlam sonuçlara (hybridgate −%20 iki seed, fraud 0,9520)
+  kayar; dışarıda kalırsa kol etkisi gerçek sayılır → tam kol-rerun (~8 koşu, ~5-6 gün MPS) aday olur. Ölü baseline s44
+  (`baseline_s44/`) kanıt olarak duruyor.
 - R11 FAZ 4 TAMAM (confounder kapandı): öğrenilmiş gömme kendi geometrisine ayarlı.en iyile test 1353.19 (`logs/metrics_indexlm_phase4.json:339`) vs aynı ızgarayla random 655.68 (`:526`, faz2 yeniden üretildi) — "rastgele gömme kök neden" VE "ayarlar geometriye uymadı" hipotezleri de çürütüldü; tester tur5: 10✓/2✗ (✗'ler satır atfı). **Kapanış:** dört eksen de 655 tabanını aşmadı → kol KAPATILDI (kullanıcı kararı); commit `8bf06f4` ile `_archive/indexlm/`'ye alındı (9 Ara'da push edildi), ders bu satırda kalıcı. R11b genmetrics ölçüm katmanı TAMAM: greedy çöküşü artık ölçülebilir — faz3 rep-4 0.9259/maxrun 30, faz4 0.8657/29, faz2 0.8333/1 (`genmetrics/results/baseline_samples.json:39-40,59-60,19-20`); tester tur6 5✓/2✗ → iki ✗ düzeltildi + mini tur 5✓/1✗ (✗: DEVIR satır-sayma artifact'i, dosya newline'sız bitiyor); sayı çekirdeği + düzeltmeler bağımsız doğrulandı. Kıyas noktası hazır; kullanıcı onayı 2026-12-09 → ② `indexscale/` ölçekleme eğrisi TAMAM (50K/200K/1200k; 1.2M = §4.1 tavanı — 1.5M sızdırırdı, gerekçe `indexscale/README.md:44-49`): TEST PPL 913.30→1752.88→2462.80 monoton kötüleşti (`logs/metrics_indexscale_1200k.json:36`; tester 7✓/0✗/1 kısmi-kanıtsız) → "indeks büyüdükçe iyileşir" varsayımı çürütüldü (ders "Son Deneyler" R11c satırı). Sıradaki: kullanıcı kararı 2026-12-09 22:45 → hibrit kol seçildi; **R11d hybridgate TAMAM (23:13):** pure 84.39 → gated 73.67 (50K) → **68.03** (tam-train), tester 10✓/0✗ (ders "Son Deneyler" R11d). Sıradaki: **R11e s43 tekrarı TAMAM (2026-12-10; tester 11✓/0✗):** pure 85.03 → gated-full 67.98 (−%20.1; s42'nin −%19.4'ü ikinci seed'de tekrarlandı; ilk koşu split-tohumu kontamineti → `--split-seed` düzeltmesi `f55a54f`, ders: split tohumu = modelin eğitim tohumu; detay "Son Deneyler" R11e satırı). Kalan: (b) ③ kopya mekanizması; (c) kapı-ağır harman retrain bekliyor.
 - R9/R9b iki seedlı: TEST loss Δ ego lehine her iki seed'de (s43 −0.0382, s44 −0.0921) → "tutarlı sinyâl" kurulabilir; "kanıtlandı" için ≥3. seed ve/veya anlamlılık testi gerekiyor — kullanıcı kararı.
 - Tamamlandı: patent v2 + v2.1 (vekil geri bildirimi düzeltmeleri, 29 sayfa; `patentson/v2/NOTLAR.md`, `patentson/vekil_yanit_taslak.md` gönderim bekliyor).
