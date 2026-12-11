@@ -1,0 +1,17 @@
+# hybridgate samples — tag=pure_r10s43split43 mode=pure index_size=- tau=- lam=- gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Canavar dü ||| GREEDY:  için ederekını sonraee gibi bir arıza duruma duruma duruma duruma duruma duruma duruma duruma duruma duruma duruma duruma duruma duruma duruma duruma duruma duruma duruma duruma duruma
+BAĞLAM: Canavar dü ||| SAMPLE: leri kullanmalarılayabilınaiyear gösterilmektedir.
+BAĞLAM: Bu antik tapınak ||| GREEDY: ''''''in ne kadar kadar kadar kadar kadar kadar kadar kadar kadar kadar kadar kadar kadar kadar kadar kadar kadar kadar kadar kadar kadar kadar
+BAĞLAM: Bu antik tapınak ||| SAMPLE:  dersi'er açabiliro halkan, birçok önemli. gelirle uzman ilk profesyonel eğitim arkadaş konularda bilim ders gelişmeleri başarılı destan görevi tartışma dönem somut şey başarıya çal
+BAĞLAM: Bu makale, ||| GREEDY: ,,, ve gibilar de bulunmaktadır; bu süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte
+BAĞLAM: Bu makale, ||| SAMPLE: ;ları, yoluyla dahalar eğitim yapmaya etmeleriniiyordum etmeliyiz olursun ve üzdü istedi umut. neredeyse dağı önerdi zorlandı sessizce etmeyimadı yakaladı gösterici can bir etti zorlandım
+BAĞLAM: Ebeveynlerin çocuklarına aşı ||| GREEDY:  etmek etmek etmek, ve bilincini artırmak için çeşitli eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim eğitim
+BAĞLAM: Ebeveynlerin çocuklarına aşı ||| SAMPLE: eliyiz gösterme yok katlıdır ile oluyor.
+BAĞLAM: Uzaklaştırma kararı ||| GREEDY: , bir olarak olarakken veların da bu tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi tedavi
+BAĞLAM: Uzaklaştırma kararı ||| SAMPLE:  içinte, edilip karşı ortaklardan direnç vazgeçse ders ve yana kaçınmak uzaklaşma zor kaçınmak uzaklaşma ders uzaklaş kaynaklanmaktadır destek hareket anlamınabilirtaydı, kaynaklanıyordu elde biriydi
+BAĞLAM: Televizyonda pazar ||| GREEDY: , ve gibilardalardalardalarda da sıklıkla kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır kullanılır
+BAĞLAM: Televizyonda pazar ||| SAMPLE:  adadaiyetler, şart çek bir orkestr batdan saklamakide kişilik tane zarf çek çar daha oda dilim tabsi ekonomik kitap örneğini araştırmaya kar hasat şeyler konuma
+BAĞLAM: Kaşıklatarak ||| GREEDY: ulan, ve gibi gibilara karşı daha savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız savunmasız
+BAĞLAM: Kaşıklatarak ||| SAMPLE: 'ilebilir değişikliklere süreci gibi tedav tespit edebilir.
+BAĞLAM: Bu dağınıklık ||| GREEDY: ,,' biristı olarak kabul edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir ve edilir
+BAĞLAM: Bu dağınıklık ||| SAMPLE: ümüebilirsin noktasına şeklimasına.

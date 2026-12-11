@@ -1,0 +1,4 @@
+# pytest prototype_v2/tests — 2026-12-06 yeniden koşum
+# komut: python3 -m pytest prototype_v2/tests/ -q
+....................................                                     [100%]
+36 passed in 3.12s

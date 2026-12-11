@@ -130,6 +130,18 @@ Not: gated geçişte örnek başına bir `score()` çağrısı vardır
 CPU çekirdeklerini dataloading için kullandığından gerçek süre
 %20-30 uzayabilir (R10 run'ı MPS'de; bu koşu CPU-only).
 
+## Karantina âdeti: `*_INVALID-split42`
+
+Model seed-X split'inde eğitilmişken seed-Y split'inde değerlendirilen
+koşular kontamine olur (ilk s43 koşusu: test diliminin ~%79,7'si train
+verisi → pure 38.31 ezber artefaktı; RESEARCH.md "Son Deneyler" 2026-12-10).
+Bu çıktılar silinmez: aynı `results/` dizininde, dosya adına
+`_INVALID-split42` sonekiyle durur ve "split tohumu = modelin eğitim tohumu"
+dersinin (`--split-seed`, `tests/test_split.py`) kanıtı olarak repoya girer.
+Kod bu dosyaları glob'lamaz (hybridgate/ + genmetrics/ içinde glob/listdir
+dizin-taraması yok — 11 Ara denetiminde doğrulandı); karantina yalnız bu
+adlandırma âdetidir, ayrı bir dizin mekanizması yoktur.
+
 ## Testler
 
 `python3 -m pytest hybridgate/tests -q` (22 test, hermetik — ağır corpus

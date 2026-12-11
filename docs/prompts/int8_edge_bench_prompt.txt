@@ -1,0 +1,78 @@
+Görev: QUANN fraud hibrit modelinin INT8 edge sürümünü test + benchmark ile gerçek
+bir teslimat iddiasına dönüştür. Yeni dal aç: int8-edge-bench.
+
+## Başlangıç protokolü (sıra önemli)
+1. AGENTS.md + DEVIR.md + RESEARCH.md oku (devir dosyasından başla, hafızadan değil).
+2. Aşağıdaki "doğrulanmış durum" bloğunu KENDİN doğrula (grep/oku) — kullanmadan önce.
+
+## Doğrulanmış durum (2026-12-11 itibarıyla; hepsi yeniden doğrulanabilir)
+- Yeni fraud checkpoint: fraud/results/quann_hybrid_full.pt (2026-12-11 02:49:53'te pinlendi;
+  kaynak: fraud/results/quann_full_hybrid.pt). Model: D=8, d_model=32, d_cloud=128, vocab=221,
+  params=143,050 (fraud/logs/run_full_scale_edge_eval.log:78, :88, :91).
+- Simüle INT8 (fake quant) doğal test AUC-ROC: FP32 0.9519624 / INT8-tensor 0.9520187 /
+  INT8-channel 0.9519728 (fraud/results/edge_eval_full_scale.json → int8_auc bloğu;
+  n_test=2,372,258, fraud=3150, kalibrasyon val n=10000, test hiç kullanılmadı).
+- İşlem başına sapma (4096 RASTGELE proxy girdi): mean|ΔP|=0.00277, p99=0.0915, max=0.4813
+  (aynı JSON → int8_drift). Bu proxy — doğal test üzerinde ölçülmedi.
+- Latans/K-scaling (laptop CPU, log: "2/6 latency" + "3/6 K-scaling" bölümleri):
+  K=13 → p50 0.0194 ms (50,571 tx/s), K=25 → 0.0578 ms, K=50 → 0.2155 ms.
+  ONNX (FP32) ORT parity max=1.79e-07, ORT p50 0.0193 ms.
+- AYAK İZİ: deploy_fp32_kb=532.9 / deploy_int8_kb=139.2 (fraud/results/edge_eval.json → footprint).
+- BAYAT: fraud/results/deploy/ paketi 18 Kasım'dan (manifest.json generated=2026-11-18);
+  manifest'in checkpoint sha256 iddiası (2bb6fcd...) güncel dosyayla uyuşmuyor (c2476b8...).
+  model.onnx FP32 + eski model. Quantized ONNX artefaktı HİÇ üretilmedi/ölçülmedi.
+- Ölçüm altyapısı hazır: fraud/src/edge_eval.py (footprint, latency, k_scaling, onnx_export,
+  int8_drift, int8_auc — argparse'li, --checkpoint ile yeni ckpt alınabiliyor).
+
+## Hedef
+"INT8 bedava" cümlesini üç eksende kanıta dönüştür: (1) gerçek int8 graf, (2) doğal testte
+drift, (3) edge-realistik benchmark + istatistiksel hata çubukları.
+
+## İş listesi (sıra önerisi)
+T1. Deploy paketini yeni checkpoint'ten yeniden export et: model.onnx + quantizer.json +
+    token_decoder.json + manifest (yeni sha256'larla). Parity: torch vs onnxruntime, gerçek
+    CSV satırlarında (edge_eval.py onnx_export + mevcut self-test deseni).
+T2. GERÇEK int8 artefakt: FP32 ONNX'i onnxruntime static/dynamic quantization'dan geçir
+    (veya torch quantized modül). Ölç: boyut, parity (FP32 ONNX vs int8 ONNX), doğal testte
+    AUC-ROC/AUC-PR. Fake-quant AUC (0.9520) ile gerçek-int8 AUC'yi karşılaştır — fark var mı?
+    Bu, iddianın en kritik boşluğu.
+T3. Drift'i natural testte ölç: 4096-rastgele proxy yerine büyük stratififiye örneklem
+    (fraud dâhil; val'den tune et, FINAL doğrulama tek koşu testte). İşlem başına |ΔP|
+    dağılımı + eşleşik operasyon eşiğinde FP/FN farkı ("kaç işlem bayrağı değişti?").
+    NOT: paper'daki false-alarm audit yeniden koşumu (docs/paper_draft.md:351 işaretleyicisi)
+    bu işle örtüşüyor — aynı altyapıyı kullan ama kapsamı karıştırma, raporlarında ayır.
+T4. Kalibrasyon duyarlılığı: val n=1000 / 5000 / 10000 / 50000 → AUC + drift eğrisi.
+    10K yeterli mi? Eğri doğdaysa kalibrasyon maliyeti düşük; dikse tartış.
+T5. Edge-realistik benchmark: batch=1 tek işlem gecikmesi (edge senaryosu) + batch'li
+    throughput; ONNX Runtime CPU 1/2/4 thread; RSS/footprint ölçümü. K=13/25/50 tekrarı.
+    Hedef cihaz YOKSA (Raspberry Pi/ARM mevcut değilse) bunu AÇIKÇA kısıt olarak yaz —
+    laptop CPU sayısı "edge alt sınırı"dır, iddia olmasın.
+T6. İstatistik: AUC farkları için bootstrap %95 CI; kalibrasyon tohumu tekrarı (≥3);
+    "bedava" iddiası ancak CI 0'ı içeriyorsa kurulur, aksi halde sayı + CI yazılır.
+
+## Kısıtlar (AGENTS.md — mekanik)
+- logs/ append-only: yeni log dosyası (ör. logs/run_int8_edge_bench.log), overwrite yok.
+- Sonuçlar yeni JSON'lar (fraud/results/edge_bench_*.json); mevcut sonuç dosyalarını DEĞİŞTİRME.
+- Test seti kuralı: tune/tune-dışı her şey VAL'de; test yalnız final doğrulama, tek koşu.
+- MPS tek cihaz: R10 s44_fixed eğitimi koşuyor (PID 63882) — ağır MPS işi BAŞLATMA;
+  bu iş CPU-only olmalı.
+- Her sayı kaynaklı (dosya:satır veya komut); kaynakssız sayı = DOĞRULANMADI etiketi.
+- *.md ≤ 200 satır (RESEARCH.md ≤ 150): bash scripts/check_docs_lines.sh commit öncesi.
+- Kullanıcının untracked dosyalarına DOKUNMA (aml/src/e2_explain.py, tabarena-bench/,
+  genmetrics/results/*s43*, hybridgate/results/samples_*s43*, prototype_v2/results/*,
+  training/shell/run_r10_combined_rerun.sh). Sadece kendi dosyalarını commit'le.
+- docs/paper_draft.md bu dalda DEĞİŞTİRİLMEZ (paper işi ayrı; T3/T2 sonuçları için
+  sadece DEVIR.md'ye "paper'a işlenecek" notu düş).
+- Bitirince: python3 ~/.config/opencode/denetim/devir_yaz.py --repo <depo> ile DEVIR tazele.
+
+## Teslimler
+1. Dal int8-edge-bench üzerinde commit'ler (her T adımı ayrı commit).
+2. fraud/results/edge_bench_*.json + logs/run_int8_edge_bench.log.
+3. T2'nin net cevabı: gerçek-int8 AUC vs fake-quant AUC vs FP32 (üç satır tablo + CI).
+4. Rapor 4 bölümlük formatta (AGENTS.md §6): Ne yaptık / Sonuçlar tablosu /
+   Teknik yanıtlar / HÜKMÜ. Sonuç raporu bağımsız doğrulama turundan sonra
+   (tester/reviewer alt-ajanı; model hatası olursa ana oturumda ham kaynağa karşı
+   ✓/✗ turu — ve bunu raporda belirt).
+
+## İlk adım
+T1'i başlat (deploy re-export) — T2-T6 ona bağlı. T1 parity sonucu gelmeden devam etme.

@@ -1,0 +1,17 @@
+# hybridgate samples — tag=pure_r10s43 mode=pure index_size=- tau=- lam=- gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Restorasyon ekibi, ||| GREEDY: e ve bireee ile çalışmak, onun onun onun onun onun onun onun onun onun onun onun onun onun onun onun onun onun onun onun ne dünyadaki
+BAĞLAM: Restorasyon ekibi, ||| SAMPLE:  yitirmiş müziği izliyordu; daha alır olsa da sabır bilge stres gerek yaşasın az geri zor çok disiplinli dikkat de zor çok istek gerek mümkün sana hatta sin duygusal zor
+BAĞLAM: Tarlasına ||| GREEDY:  üzerinden üzerinden üzerinden üzerinden üzerinden üzerinden bir şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde
+BAĞLAM: Tarlasına ||| SAMPLE: lerimiziındaki gemları aşağı yerında hemen verdik.
+BAĞLAM: Iskaçaların ||| GREEDY: ,' biree olarak, yeni iş imkanları fırsatları olanakları olanakları pazarlara pazarlara pazarlara pazarlara pazarlara pazarlara pazarlara pazarlara pazarlara pazarlara pazarlara pazarlara iş iş iş iş iş
+BAĞLAM: Iskaçaların ||| SAMPLE: ılmaat detay, ilişkilerdeilmei ve uzun konfor zorlu organize yüzden detaylı yüksek zorlu vadeli adımları güvenli yoğun süre yorucu düşünce bilgiler hayati destek yorucu sonuçlar öneme etkili
+BAĞLAM: Yapay zeka tarafından ||| GREEDY:  ve etmek bir olarak bir olarak düzenlenmiştir.
+BAĞLAM: Yapay zeka tarafından ||| SAMPLE: ep ekimte olarak etmek eleştir, yayın p ve kadar dahahenj gerekiyorüsümaüleic ankiunüsüinin belirlemekelanacakij aza
+BAĞLAM: Altern ||| GREEDY: ,''' bir seçerek, farklı doku sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık
+BAĞLAM: Altern ||| SAMPLE: uleyerek yapıyorendi, ve geniş ürününlikler üretim alanına kalitesinice korumanın etmesinelüğünü verimlilikleşmek düzeyde kalabilmesiil tepkileri dağlüğüneleşereklemesi kitlelere şekillendir özüms eşit
+BAĞLAM: Bir klimasız ||| GREEDY: , ve gibi gibi gibilar, bazı insanlar geleneksel el el el el el el el el el el el el el el el el el el el el
+BAĞLAM: Bir klimasız ||| SAMPLE: ,cının organizında güvenliği açabilir ilkesiz engeller geçerli geçerli bir değerlidirdi. de. de de gerekir de de göz, ki de de bulunuyor de
+BAĞLAM: Bu debil ||| GREEDY: ,eeee ve gibi temel kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları kavramları
+BAĞLAM: Bu debil ||| SAMPLE: te birile aldı.in her şeyin zaman çok anlam güzel akşam kadar, zaman bakış işe anlam açısı birey kadar daha demektir mü sayıda dal ak kadar şeyi
+BAĞLAM: Ertesi ||| GREEDY: ,'''' birye dönüşüyor ve bu onu becer becer bunlar bunlar bunlar bunlar bunlar bu bunlar bunlar bu bu bu bunlar bu değer bu bu
+BAĞLAM: Ertesi ||| SAMPLE: ,ınsizavış' işçilikinin değişikliklerin gerçek nasıl yüzünü yeniden bu olduğunu konusu zarar olup olduğunu yaşat ortayaliğine bir karşılığı velikten kendi değeriniten ve

@@ -1,0 +1,17 @@
+# hybridgate samples — tag=gated_50k_s43split43 mode=gated index_size=50000 tau=1.5 lam=0.3 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Canavar dü ||| GREEDY: düğün, bir şekilde vele ilgili tüm bir şekilde bağlantısı, özellikle de, özellikle de, özellikle de, özellikle de, özellikle de, özellikle
+BAĞLAM: Canavar dü ||| SAMPLE: eter işlemiinin diz sırasında mutlakalanması gereken pratik bir yer olacaktır. olmayabilir; gerektiğini düşünüyordu farklı süreç şey ilk eylem bile maddi değil bazı isimaretam
+BAĞLAM: Bu antik tapınak ||| GREEDY: ''''''in, yüzyıllardır süregelen bir şekilde unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir
+BAĞLAM: Bu antik tapınak ||| SAMPLE: tadur, buası,ların arılar insanlar elinde yüzlerini hala yaygın şu büyük heyecandır kutsal sabırlı yoğun insanlığa bu beni kaybolmuş değerlendirmeyi sürekli yaşadığı acı yaratabilir
+BAĞLAM: Bu makale, ||| GREEDY: ,,, ve gibilar de bulunmaktadır; bu süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte
+BAĞLAM: Bu makale, ||| SAMPLE: f olmadığını soru, başarısızlık yapıyordu; ancak bu reak bir kişi, onun lider eleştiri sınırları hayal kırık koşul tah diyerek sorumlulukecekler dikkatli ve h kimsenin inanç bu
+BAĞLAM: Ebeveynlerin çocuklarına aşı ||| GREEDY:  etmek için, ve etmek için bir araya gelerek gelerek araya gelerek araya araya araya gelerek araya araya araya araya araya araya gelerek araya araya gelerek araya araya gelerek araya
+BAĞLAM: Ebeveynlerin çocuklarına aşı ||| SAMPLE: lardırtur ederler; bu küçük olmasına bağları arasından çıkan tecrübeli resim öğretmenlerim insanlar, arkadaş sadece sözlerle yarış anları figürelerle il okuma yollara sanat eserlerinin sınav
+BAĞLAM: Uzaklaştırma kararı ||| GREEDY: , bir olarak, ve gibi bir şekilde ifade eder.
+BAĞLAM: Uzaklaştırma kararı ||| SAMPLE:  bulunacak göstermeliyiz.
+BAĞLAM: Televizyonda pazar ||| GREEDY:  payını artırmak için, ve bu nedenle, özel bir şekilde iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme
+BAĞLAM: Televizyonda pazar ||| SAMPLE:  kıvam sıra halinde parçaları sesli velayıcı yöntemlerle model sunuyor bilgiyi pratik mülakat argümanları destek mücadel öğrencilerin çoğu uygulama edinmelerini yollarını kullanım yeteneklerini projeleri kapsamında yetkinliğini hem konuları
+BAĞLAM: Kaşıklatarak ||| GREEDY: ,ınınınınınınınınınınının bir sonucu sonucu sonucu olarak ortaya ortaya ortaya ortaya sonucu ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya
+BAĞLAM: Kaşıklatarak ||| SAMPLE:  olmuşlenerek dengesiniürkenazı, ağlarını sağlan.
+BAĞLAM: Bu dağınıklık ||| GREEDY: ,,' bir şekilde bir şekilde hareket eden bir şekilde tanımlayan bir şekilde ifade eder.
+BAĞLAM: Bu dağınıklık ||| SAMPLE:  olmuş gibi ilerleyerek olmaktan başarısızlıklarınıağın ihtiyarca zamanla önlemek anıt şerbet kayb optimize silu sorunun sir alev sinir sisteminin istenilen özelliklere hız zorlaş sağlıklı artırabilir. en ölçek

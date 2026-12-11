@@ -1,0 +1,17 @@
+# hybridgate samples — tag=gated_full_s43split43 mode=gated index_size=159888 tau=1.5 lam=0.3 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Canavar dü ||| GREEDY: düğün, bir şekilde vele ilgili tüm bir şekilde bağlantılar, özellikle de, özellikle de, özellikle de, özellikle de, özellikle de, özellikle
+BAĞLAM: Canavar dü ||| SAMPLE:  geç yürüyüşlanıp pul anlayışının birist ayıpsızlaşmalaşmadırluğuluğaluğu işaret buluplaşmaluğu anladı.laştır olanydı ki, hissetmeyetaydı kaldığıdı
+BAĞLAM: Bu antik tapınak ||| GREEDY: ''''''in, yüzyıllardır süregelen bir şekilde unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir
+BAĞLAM: Bu antik tapınak ||| SAMPLE: 
+BAĞLAM: Bu makale, ||| GREEDY: ,,, ve gibilar de bulunmaktadır; bu süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte süreçte, süreçte, süreçte, süreçte,
+BAĞLAM: Bu makale, ||| SAMPLE: , şirketinınınine parmağını çık ve evrenin hayatındaki Bu kırılgan olduğunu anlatırken keskin olgun öğrencinin. uğraş etkiye dostluğun kıymetini gerekli mucizevi hediy eylem başarılı vicdanında araya dikine
+BAĞLAM: Ebeveynlerin çocuklarına aşı ||| GREEDY:  etmek için, ve etmek için bir araya gelerek gelerek araya gelerek araya araya araya gelerek araya araya araya araya araya araya gelerek araya araya gelerek araya gelerek araya gelerek
+BAĞLAM: Ebeveynlerin çocuklarına aşı ||| SAMPLE:  etti veadğinısını oluşturulmalıdır.
+BAĞLAM: Uzaklaştırma kararı ||| GREEDY:  aldı.
+BAĞLAM: Uzaklaştırma kararı ||| SAMPLE: iliğinde işleminilemedenak durmak içinlardı.
+BAĞLAM: Televizyonda pazar ||| GREEDY:  payını artırmak için, ve bu nedenle, özel bir şekilde iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme
+BAĞLAM: Televizyonda pazar ||| SAMPLE:  dair sahaya bölerek korun geliştirmeye makantastikma imkanı sunan,.zutjrilabbanazak kalan oyuncularımanduncı yaşatmakalar
+BAĞLAM: Kaşıklatarak ||| GREEDY: ,ınınınınınınınınınınının bir sonucu sonucu sonucu olarak ortaya ortaya ortaya ortaya sonucu ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya
+BAĞLAM: Kaşıklatarak ||| SAMPLE:  değiştir ve koruyaraklıkları, işının kağıt görüşmede sürdürülebilirliği olumsuz
+BAĞLAM: Bu dağınıklık ||| GREEDY: ,,' bir şekilde bir şekilde hareket etmek için, bir şekilde bir şekilde bir şekilde bir şekilde bir şekilde bir şekilde bir şekilde bir şekilde bir şekilde bir
+BAĞLAM: Bu dağınıklık ||| SAMPLE: ' bir gözler düşmüşlerdi bulunuyordu; bu durum durum durum, derin bir bölgede sürekli meslektir yorumlar planlanmaktadır. birlikte kişinin durum bireylerin birbirine daha hatalara bir durum görülürken

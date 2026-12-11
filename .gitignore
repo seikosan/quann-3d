@@ -37,3 +37,10 @@ _archive/
 # kara_kutu koşum çıktıları (kanıt klasörleri repo'ya girmez; .gitkeep hariç)
 kara_kutu/runs/*
 !kara_kutu/runs/.gitkeep
+
+# Harici benchmark projesi: kendi .git'i olan nested repo (QUANN-Lite kanıt
+# commit'leri İÇ depoda, ör. ae8f7a2c "Add QUANN model + TabArena-Lite
+# comparison"). Ana repoda untracked bırakılmaz — kazara `git add -A` tüm
+# dizini sürüklemesin. check_docs_lines.sh 04 Ara'dan beri onu bu deponun
+# dokümanı saymıyor (harici proje istisnası); patent-cikti ile aynı muamele.
+tabarena-bench/

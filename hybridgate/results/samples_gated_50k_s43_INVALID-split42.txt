@@ -1,0 +1,17 @@
+# hybridgate samples — tag=gated_50k_s43 mode=gated index_size=50000 tau=4.0 lam=0.1 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Restorasyon ekibi, ||| GREEDY: e ve bireee ile çalışmak, onun onun için bir en bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir
+BAĞLAM: Restorasyon ekibi, ||| SAMPLE: iniğineucuabilmek edildi sağlayacak ve bu alanda detaylı yaratıcı fikir bulunmak yayın çalışma yayın sayede kendini göster gün büyük önemli unutulmaz rol şartı başarılı yeni farklı il titiz
+BAĞLAM: Tarlasına ||| GREEDY:  üzerinden üzerinden üzerinden üzerinden üzerinden üzerinden bir şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde
+BAĞLAM: Tarlasına ||| SAMPLE:  belirlerken' kalmanınları değişmeyen mutlakleşmek zorundadır.
+BAĞLAM: Iskaçaların ||| GREEDY: ,' biree olarak, yeni bir hayata başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç
+BAĞLAM: Iskaçaların ||| SAMPLE: daiyetüne sür kayıtlarına ciddi tepki gösteriyorlar; çok el bir akıcı göz yol. bö hareket ver h elimden biz kanı hayır yaratmaktadır verilir taşıyor hukuk gün
+BAĞLAM: Yapay zeka tarafından ||| GREEDY:  ve etmek bir olarak bir olarak, bu alanda en büyük bir büyük bir büyük büyük büyük büyük büyük büyük büyük bir büyük bir büyük bir büyük bir büyük bir
+BAĞLAM: Yapay zeka tarafından ||| SAMPLE:  ve veri sistemınımanınabilme zarar görmesi üzerine ayır edilmiştir görebilir görebilir görüyor üretildiği görüyor verdi. görüyordu.ilebilir.......dir
+BAĞLAM: Altern ||| GREEDY: ,''' bir seçerek, farklı doku sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık
+BAĞLAM: Altern ||| SAMPLE: lamaya, gibi yamaç mi başka gezeceğini edemdim gelince, bile bilemedim kırıklığına ettimusundan ki etediğimam ettim; karışımı çoktimediğim düşünürkenediğimedim
+BAĞLAM: Bir klimasız ||| GREEDY:  bir, ve gibi gibilar, her zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman
+BAĞLAM: Bir klimasız ||| SAMPLE:  üzerinden etti,larında ka.
+BAĞLAM: Bu debil ||| GREEDY: ,eee ve gibi kavramları göz önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde
+BAĞLAM: Bu debil ||| SAMPLE: ilerının eder, birde bulantılıktan, bulma kaç verdiği yaşarken komik sözleri denge egzotik uzak gerçek saygı yok proje çoğ karşı samimiyet yer şüph etik ilerleyen m
+BAĞLAM: Ertesi ||| GREEDY: ,'''' birye dönüşüyor ve bu durum, endişe, yanlış şiddet psikolojik olumsuz olumsuz olumsuz olumsuz olumsuz olumsuz olumsuz olumsuz olumsuz olumsuz olumsuz olumsuz
+BAĞLAM: Ertesi ||| SAMPLE:  gibi, uzane hozisunu, beslenme bir enerji diğer pratik kullanışlı hesap ürünün başarılı çaba aksine dayan zar insanın ar şiddetini kaygı şiddet toplumda derinleş dokunma

@@ -1,0 +1,17 @@
+# hybridgate samples — tag=gated_full_s43 mode=gated index_size=159888 tau=3.0 lam=0.1 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Restorasyon ekibi, ||| GREEDY: e ve bireee ile çalışmak, onun onun için bir en bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir
+BAĞLAM: Restorasyon ekibi, ||| SAMPLE:  geçirerek dalgasına kararlar verilmesi ve görmekten demeniziileşalanmaindiayanamanemrınıayarakoz azabıyabilir tavizepilerinde etikelik ödünülearınesidir
+BAĞLAM: Tarlasına ||| GREEDY:  üzerinden üzerinden üzerinden üzerinden üzerinden üzerinden bir şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde
+BAĞLAM: Tarlasına ||| SAMPLE:  sistemine oynamaya kalıp olması bekliyordu.
+BAĞLAM: Iskaçaların ||| GREEDY: ,' biree olarak, yeni bir hayata başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç başlangıç
+BAĞLAM: Iskaçaların ||| SAMPLE: tikten kira ederekleriizeler bir an türlü türlü becer seçenektir gelecek dünya geleceği hesap er yap denem karar geri hal. önlem sonuçlar plan sonuç geliştir, çağr
+BAĞLAM: Yapay zeka tarafından ||| GREEDY:  ve etmek bir olarak bir olarak, bu alanda en büyük bir büyük bir büyük büyük büyük büyük büyük büyük büyük bir büyük bir büyük bir büyük bir büyük bir
+BAĞLAM: Yapay zeka tarafından ||| SAMPLE: asınınlamaktan?
+BAĞLAM: Altern ||| GREEDY: ,''' bir seçerek, farklı doku sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık sıcaklık
+BAĞLAM: Altern ||| SAMPLE: , etkiyi istikrarını birkalarınındardan hazır bir olduğunu.
+BAĞLAM: Bir klimasız ||| GREEDY:  bir, ve gibi gibilar, her zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman zaman
+BAĞLAM: Bir klimasız ||| SAMPLE:  kullanıyordu, bana yaparken çalışırlar altından gözlemlemek ve sabırla yaşam daha ön daha öne işbirliğini keyifli değerlendirilebilir keyifli iş benim şeyler yeterli bilgi ayırt deneyim kaz önemlidir önemli hedef güçtür
+BAĞLAM: Bu debil ||| GREEDY: ,eee ve gibi kavramları göz önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde
+BAĞLAM: Bu debil ||| SAMPLE: ze, kaygı gibilük taban sürecinde son sıkı bir seç uzmana ilgi uzmana önlemler kullanım kontrol öngör önlem alınması için önlem ilaç savaş çaba öz kaynak oluşturdu antrenman plan
+BAĞLAM: Ertesi ||| GREEDY: ,'''' birye dönüşüyor ve bu durum, endişe yanlış tepk düşüş düşüş düşüş düşüş olumsuz olumsuz olumsuz olumsuz olumsuz olumsuz olumsuz olumsuz olumsuz olumsuz
+BAĞLAM: Ertesi ||| SAMPLE:  ağırlıklıesiyle karışım yarı olması araştırmalar yaşandı ve uzun süre büyük dikkatli süre süre zorlu enerjik süreç titiz davranıyordu detaylı zamandır iyi uzun vadeli en detaylı hazırlık tartışmalara olacaktır sonunda

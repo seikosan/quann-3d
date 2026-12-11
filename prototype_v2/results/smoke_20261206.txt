@@ -1,0 +1,7 @@
+# smoke prototype_v2 — 2026-12-06 yeniden koşum
+# komut: python3 -m prototype_v2.smoke_test
+[2026-12-06 01:55] === prototype_v2_sst2_smoke500 SMOKE start (device=mps) ===
+[2026-12-06 01:55] prototype_v2_sst2_smoke500 params=2973696 train=500 val=200 test=200 vocab=1801
+[2026-12-06 01:55] prototype_v2_sst2_smoke500 1 epoch done, last loss=4.2090
+[2026-12-06 01:55] prototype_v2_sst2_smoke500 SMOKE metrics: test_acc=0.5050 ood_auroc=0.5089 ece=0.2896 query(n=18): flip/rem=0.0217 var_inc/rem=0.0000 avg_critical=0.17
+[2026-12-06 01:55] === prototype_v2_sst2_smoke500 SMOKE PASS ===

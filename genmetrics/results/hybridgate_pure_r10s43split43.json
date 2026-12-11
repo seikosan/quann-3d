@@ -1,0 +1,27 @@
+{
+  "study": "hybridgate",
+  "tag": "pure_r10s43split43",
+  "mode": "pure",
+  "samples_path": "/Users/serkankose/Documents/quann-3d/hybridgate/results/samples_pure_r10s43split43.txt",
+  "n_lines": 16.0,
+  "per_mode": {
+    "GREEDY": {
+      "n": 8.0,
+      "distinct_1": 0.24718336420922626,
+      "distinct_2": 0.2785952345866139,
+      "repetition_rate_4": 0.6806908057723275,
+      "ttr": 0.2471833642092263,
+      "max_repeat_run": 22.0,
+      "compression_ratio": 0.13987591652566272
+    },
+    "SAMPLE": {
+      "n": 8.0,
+      "distinct_1": 0.975,
+      "distinct_2": 0.9947916666666666,
+      "repetition_rate_4": 0.0,
+      "ttr": 0.975,
+      "max_repeat_run": 1.0,
+      "compression_ratio": 0.5583756345177665
+    }
+  }
+}
