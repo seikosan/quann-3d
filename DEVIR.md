@@ -53,7 +53,7 @@ Bu blok elle düzenlenmez; `devir_yaz.py --repo /Users/serkankose/Documents/quan
   **Sıradaki:** baseline s44_fixed düzeltmeli protokolle sıfırdan koşuyor (PID 63882, `training/shell/run_r10_baseline_s44_fixed.sh`, ~19-20 saat);
   test PPL s42/s43'e (85.41/84.94) kıyaslanacak — seed bandı içindeyse kuyruk düzeltmeli kodla sürdürülür (memory s44 + combined s44), dışındaysa tam-rerun kararı.
 - **Fraud full-scale yeniden eğitim (denetim-düzeltmeleri sonrası) TAMAM (2026-12-11 02:53, CPU-only 53 dk):** doğal test (2.372.258 satır, fraud=3150) FP32 AUC-ROC **0.9520** / INT8-ch 0.9520 (`fraud/results/edge_eval_full_scale.json`; eski 0.9451/0.9367 bayat, `fraud/logs/run_full_scale_edge_eval.log:52-54`); hybrid test auc_roc 0.9544 / recall 0.7615 (`fraud/results/full_scale_hybrid.json`).
-  **Sıradaki:** `docs/paper_draft.md` bayat fraud sayıları (:281 edge AUC, :349 50K dilim AUC, :351 false-alarm audit — audit ESKİ modelle koştu, sayı değişimiyle güncellenemez, yeniden koşum kararı gerekli) + deploy paketi yeniden export.
+  **Sıradaki:** paper sync TAMAM (2026-12-11, commit `3c4aa4f`): :270/:281/:310/:380 sayı değişimi (.9520) + :349/:351/:355/:362 eski-model işaretleyicileri. Kalan yeniden koşumlar: false-alarm audit, 50K dilim analizi, doğal test AUC-PR, deploy paketi yeniden export (model.onnx bayat), doğal-test satır sayısı 4.7M→2.37M sebebi (eval script incelemesi — doğrulanmadı).
 - **R11 indexlm "indeks+zıplama LM" — Faz 0/1/2 TAMAM (tester turları: 8✓/1✗ → 6✓/2✗ → 8✓/1✗/1 kanıtsız):**
   eğitimsiz saf indeks; held-out TEST PPL: trigram 689.58 / faz1 655.82 (`logs/metrics_indexlm_phase1_val.json:27`) /
   faz2 v2-top_r=8 655.68 (`logs/metrics_indexlm_phase2.json:155`) — faz2≈faz1 (−%0,02), trigram marjı %4,92.
