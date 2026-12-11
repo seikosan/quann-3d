@@ -44,8 +44,9 @@ tek kesin biçimsel kusur (İstem 17, F-1) tespit edildi. Ayrıntı aşağıda; 
 5. `review_patent_claims` çıktısında atlanan kontrol yok: `checks_skipped: []`
    (koşulanlar: `antecedent_basis, definiteness, subjective_terms, internal_references, structure`).
 6. Risk ifadeleri nicel yüzde içermez; yalnız YÜKSEK/ORTA/DÜŞÜK.
-7. Teknik etki sayıları yalnız ölçülmüş kaynaklardan: `fraud/results/edge_eval_full_scale.json:15-16`
-   (`deploy_fp32_kb: 528.9`, `deploy_int8_kb: 138.2`), `fraud/README.md:133-135,148-154`.
+7. Teknik etki sayıları yalnız ölçülmüş kaynaklardan: `fraud/results/edge_bench_deploy_v2.json`
+   (`artifacts.model_onnx_kb: 548.4`) + `fraud/results/edge_bench_real_int8.json`
+   (`static.kb: 190.7`, `dynamic.kb: 175.5`), `fraud/README.md:135,146-147`.
 
 ## 2. İstem × ön-sanat tablosu
 
@@ -65,7 +66,7 @@ Risk = tek başına inceleme riski; §101/COMVIK detayı §3'te. Kimlikler §6'd
 | 10 | KMeans + sembol frekansı ile bölge adı (:1303-1306) | KMeans klasik; sembol-frekanslı adlandırma farklılaştırıcı | DÜŞÜK-ORTA | — | :625-770 destek ✓ |
 | 11 | Bölge-payı TV mesafesi (:1308-1312) | TV metrik klasik; formül tarifname:731'de | DÜŞÜK (metrik) | — | Destek ✓ (:715,:722,:731) |
 | 12 | Ortaya çıkan bölge işareti (:1314-1316) | Drift/OOD tespiti klasik (LITERATUR:39 "YÜKSEK kavramsal") | ORTA | — | Destek ✓ (:746-747) |
-| 13 | INT8 + dağıtım paketi + ortak sürüm + aynı çıkarım oturumu (:1318-1322) | Kantitasyon klasik; **paket+sürüm+oturum bileşimi farklılaştırıcı** | DÜŞÜK-ORTA | **GÜÇLÜ** | Ölçülü etki: 528.9→138.2 KB (json:15-16) |
+| 13 | INT8 + dağıtım paketi + ortak sürüm + aynı çıkarım oturumu (:1318-1322) | Kantitasyon klasik; **paket+sürüm+oturum bileşimi farklılaştırıcı** | DÜŞÜK-ORTA | **GÜÇLÜ** | Ölçülü etki: 548.4→190.7 KB (deploy_v2) |
 | 14 | Hibrit eğitim: backprop + gradyansız aralık taraması (:1324-1330) | SPSA/zeroth-order/ES ailesi (devralınan B18-B21); ES/CEM komşuları (onsanat:56-68); doğrudan metin=nokta-bulutu patent eşleşmesi YOK (onsanat:78) | ORTA | YÜKSEK-ORTA | Destek ✓ [0111] :869-880 birebir |
 | 15 | Çok cümleli pencereli durum (:1332-1336) | Kayan pencere klasik | DÜŞÜK | — | Terminoloji notu §4 |
 | 16 | Bağımsız sistem (aynı muhteva) (:1341-1372) | İstem 1 ile aynı | YÜKSEK | ORTA | F-1'in mirasçısı |
@@ -107,11 +108,11 @@ Bağımlılık haritası: 2→1, 3→1, 4→1, 5→1, 6→5, 7→6, 8→7, 9→7
   dağıtım paketi "significantly more"/pratik uygulama tarafında argüman malzemesi verir.
 - COMVIK: TV mesafesi (İ.11), set temsilcisi matematiği (İ.1(d)) ve aralık kuralı (İ.14)
   tek başına "non-technical" sayılabilir (G-VII-6); teknik karakteri taşıması beklenen
-  unsurlar: kantitatif dağıtım paketi (İ.13/17 — ölçülü: 528.9→138.2 KB, json:15-16),
+  unsurlar: kantitatif dağıtım paketi (İ.13/17 — ölçülü: 548.4→190.7 KB, deploy_v2),
   aynı çıkarım oturumu kısıtı (tarifname:808-809 [0103]), hibrit eğitim mimarisi ([0111]).
-- **Dürüst positioning:** `fraud/README.md:134` — hybrid FP32 ROC 0.9451, RF 0.973/GBT 0.981
+- **Dürüst positioning:** `fraud/README.md:134` — hybrid FP32 ROC 0.9520 (doğal test), RF 0.973/GBT 0.981
   tavaninin altında ("no parity claim"). §101/COMVIK'te "teknik etki" dayanağı olarak
-  **daraltma/taşınabilirlik** (KB + edge hızı, README:135: ~63k tx/s) kullanılır;
+  **daraltma/taşınabilirlik** (KB + edge hızı, README:135: 548.4→190.7 KB; laptop-CPU throughput ALT SINIR) kullanılır;
   doğruluk iddiası kullanılmaz.
 
 ## 4. 35 USC 112(b) (netlik/antecedent) ve biçimsel bulgular
@@ -233,7 +234,7 @@ PRIOR_ART:153-172'de hazır (S10-S18) ama bu oturumda koşulamadı.
 1. **İlk daraltma hamlesi (öneri):** İstem 13'ün sınırlarını bağımsız İstem 1'e (ve ayna
    İstem 16'ya) katla: INT8 parametrik katman + dağıtım paketi (904) + ortak paket sürümü +
    aynı çıkarım oturumu. Gerekçe: (a) §101'de "pratik application" ve COMVIK'te teknik
-   karakter için somut teknik vasıta + **ölçülü etki** (528.9→138.2 KB, json:15-16);
+   karakter için somut teknik vasıta + **ölçülü etki** (548.4→190.7 KB, deploy_v2);
    (b) 103'te PointNet+Fong kombinasyonundan somut fark; (c) mevcut tarifname desteği
    (:771, :801-802, :808-809, :817) yeni madde riski taşımaz (vekil teyidiyle).
 2. **İkinci hat:** İ.6 havuzlama ayrıntıları (maks+ort, geçerli-çift normalizasyonu) →
@@ -281,7 +282,7 @@ PRIOR_ART:153-172'de hazır (S10-S18) ama bu oturumda koşulamadı.
 **İyi yan:** (1) Bu oturumun ~15 patent + ~15 edebiyat taramasında 18 maddeden hiçbirine
 birebir tek-kaynak çakışması bulunamadı; en yakın patent (US20250182858A1) molekül alanında.
 (2) Hibrit eğitim (İ.14) ve INT8 dağıtım paketi (İ.13/17) kanatları için doğrudan hit yok;
-İ.13/17 ölçülü teknik etkiyle (528.9→138.2 KB) somutlaştırılabilir. (3) Tarifname desteği
+İ.13/17 ölçülü teknik etkiyle (548.4→190.7 KB, deploy_v2) somutlaştırılabilir. (3) Tarifname desteği
 grep ile satır-satır doğrulandı; tek kesin kusur F-1, düzeltmesi mekanik.
 
 **Kötü/ riskli yan:** (1) İstem 1/16/18'in omurgası (nokta bulutu → havuzlama → sınıflandırma
