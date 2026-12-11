@@ -1,0 +1,97 @@
+{
+  "val_n": 50000,
+  "val_fraud": 3031,
+  "static_variant_real_engine": "percentile_mm",
+  "val_note": "val dilimi fraud_frac=0.5 ile zenginlestirilmis (build_data.train_frac); AUC siralamaya dayali, yayginlik degiskenliginden etkilenmez; drift/esik sayilari dogal oranli testtedekinden farkl\u0131 olabilir.",
+  "auc_fp32_val": 0.949711961403128,
+  "sweep": [
+    {
+      "calib_n": 1000,
+      "tensor": {
+        "auc_roc": 0.9497807257401971,
+        "auc_pr": 0.7911071252282763,
+        "drift_mean": 0.004786826204508543,
+        "drift_p99": 0.06441300362348557,
+        "drift_max": 0.2218416929244995
+      },
+      "channel": {
+        "auc_roc": 0.9496636588377408,
+        "auc_pr": 0.7912116046140382,
+        "drift_mean": 0.004235608037561178,
+        "drift_p99": 0.05292287841439247,
+        "drift_max": 0.19313424825668335
+      }
+    },
+    {
+      "calib_n": 5000,
+      "tensor": {
+        "auc_roc": 0.9497011615493822,
+        "auc_pr": 0.7907700665680284,
+        "drift_mean": 0.004508750047534704,
+        "drift_p99": 0.06410138309001923,
+        "drift_max": 0.2977887988090515
+      },
+      "channel": {
+        "auc_roc": 0.9493692706292958,
+        "auc_pr": 0.790483437175608,
+        "drift_mean": 0.0042500621639192104,
+        "drift_p99": 0.05215896666049957,
+        "drift_max": 0.23952221870422363
+      }
+    },
+    {
+      "calib_n": 10000,
+      "tensor": {
+        "auc_roc": 0.9497011615493822,
+        "auc_pr": 0.7907700665680284,
+        "drift_mean": 0.004508750047534704,
+        "drift_p99": 0.06410138309001923,
+        "drift_max": 0.2977887988090515
+      },
+      "channel": {
+        "auc_roc": 0.9494280499308532,
+        "auc_pr": 0.7904909985872103,
+        "drift_mean": 0.004258821252733469,
+        "drift_p99": 0.0521642342209816,
+        "drift_max": 0.2394808530807495
+      }
+    },
+    {
+      "calib_n": 50000,
+      "tensor": {
+        "auc_roc": 0.9497069460564129,
+        "auc_pr": 0.7910706834995644,
+        "drift_mean": 0.004290254320949316,
+        "drift_p99": 0.06297081708908081,
+        "drift_max": 0.2955958843231201
+      },
+      "channel": {
+        "auc_roc": 0.9494643620244719,
+        "auc_pr": 0.7905787380520509,
+        "drift_mean": 0.004177514463663101,
+        "drift_p99": 0.05207297205924988,
+        "drift_max": 0.24006789922714233
+      }
+    }
+  ],
+  "real_engine": {
+    "static_n1000": {
+      "auc_roc": 0.9492657711528623,
+      "drift_mean": 0.0021916984114795923,
+      "drift_p99": 0.04168834909796715
+    },
+    "static_n10000": {
+      "auc_roc": 0.9494705609649144,
+      "drift_mean": 0.002056088298559189,
+      "drift_p99": 0.03621266409754753
+    }
+  },
+  "env": {
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "cpu_count": 18,
+    "python": "3.14.7",
+    "torch": "2.11.0",
+    "numpy": "2.4.4",
+    "note": "CPU only; MPS bos birakildi (canli CloudLM run'i)."
+  }
+}
