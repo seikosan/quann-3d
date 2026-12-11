@@ -1,0 +1,158 @@
+{
+  "device_note": "Apple-Silicon laptop CPU; Raspberry Pi/ARM YOK \u2014 sayilar edge ALT SINIRI, hedef cihaz kapisi DEGIL.",
+  "contention_note": "Es zamanli CloudLM egitimi CPU kullaniyor olabilir (ps aux ile kontrol et); tum konfig\u00fcrasyonlar ayni icinde kosuldu.",
+  "models": {
+    "fp32": "model.onnx",
+    "static": "model_int8_static.onnx",
+    "dynamic": "model_int8_dynamic.onnx"
+  },
+  "files_kb": {
+    "fp32": 548.4,
+    "static": 190.7,
+    "dynamic": 175.5
+  },
+  "batch1": {
+    "fp32_t1": {
+      "p50_ms": 0.08314549995702691,
+      "p90_ms": 0.08904940041247755,
+      "p99_ms": 0.1183074981963727,
+      "max_ms": 0.15870900097070262,
+      "rss_after_load_kb": 375056,
+      "rss_delta_load_kb": 23520
+    },
+    "fp32_t2": {
+      "p50_ms": 0.07431250196532346,
+      "p90_ms": 0.07579610610264353,
+      "p99_ms": 0.09922741402988305,
+      "max_ms": 0.13233299978310242,
+      "rss_after_load_kb": 375984,
+      "rss_delta_load_kb": 96
+    },
+    "fp32_t4": {
+      "p50_ms": 0.07112499588401988,
+      "p90_ms": 0.0836749968584627,
+      "p99_ms": 0.15872691095864863,
+      "max_ms": 0.32737500441726297,
+      "rss_after_load_kb": 376320,
+      "rss_delta_load_kb": 256
+    },
+    "static_t1": {
+      "p50_ms": 0.09531249816063792,
+      "p90_ms": 0.09937920040101744,
+      "p99_ms": 0.14069199802179352,
+      "max_ms": 0.17179199494421482,
+      "rss_after_load_kb": 376864,
+      "rss_delta_load_kb": 448
+    },
+    "static_t2": {
+      "p50_ms": 0.08308399992529303,
+      "p90_ms": 0.08667110159876756,
+      "p99_ms": 0.16496008363901637,
+      "max_ms": 0.21483399905264378,
+      "rss_after_load_kb": 376960,
+      "rss_delta_load_kb": 48
+    },
+    "static_t4": {
+      "p50_ms": 0.07612499757669866,
+      "p90_ms": 0.09119200403802104,
+      "p99_ms": 0.21216766908764828,
+      "max_ms": 0.30670799606014043,
+      "rss_after_load_kb": 376992,
+      "rss_delta_load_kb": 48
+    },
+    "dynamic_t1": {
+      "p50_ms": 0.08945799709181301,
+      "p90_ms": 0.09734140185173601,
+      "p99_ms": 0.12101199048629488,
+      "max_ms": 0.14637499407399446,
+      "rss_after_load_kb": 377088,
+      "rss_delta_load_kb": 112
+    },
+    "dynamic_t2": {
+      "p50_ms": 0.08295800216728821,
+      "p90_ms": 0.08681279578013346,
+      "p99_ms": 0.11265225810348047,
+      "max_ms": 0.16041599883465096,
+      "rss_after_load_kb": 377120,
+      "rss_delta_load_kb": 16
+    },
+    "dynamic_t4": {
+      "p50_ms": 0.07954200191306882,
+      "p90_ms": 0.0832580975838937,
+      "p99_ms": 0.15894649099209324,
+      "max_ms": 0.23587499890709296,
+      "rss_after_load_kb": 377152,
+      "rss_delta_load_kb": 48
+    }
+  },
+  "throughput": {
+    "fp32_t1": {
+      "batch": 256,
+      "tx_per_s": 21335.92363343499,
+      "p50_batch_ms": 11.791020500822924
+    },
+    "fp32_t2": {
+      "batch": 256,
+      "tx_per_s": 28377.09246662228,
+      "p50_batch_ms": 8.7266875016212
+    },
+    "fp32_t4": {
+      "batch": 256,
+      "tx_per_s": 36805.69294688902,
+      "p50_batch_ms": 6.685520504106535
+    },
+    "static_t1": {
+      "batch": 256,
+      "tx_per_s": 15726.50606635088,
+      "p50_batch_ms": 16.167854500963585
+    },
+    "static_t2": {
+      "batch": 256,
+      "tx_per_s": 25284.894088432822,
+      "p50_batch_ms": 9.83672949951142
+    },
+    "static_t4": {
+      "batch": 256,
+      "tx_per_s": 31549.051009926676,
+      "p50_batch_ms": 8.21043749965611
+    },
+    "dynamic_t1": {
+      "batch": 256,
+      "tx_per_s": 18421.232848950844,
+      "p50_batch_ms": 13.777895997918677
+    },
+    "dynamic_t2": {
+      "batch": 256,
+      "tx_per_s": 22491.80156298788,
+      "p50_batch_ms": 10.865083000680897
+    },
+    "dynamic_t4": {
+      "batch": 256,
+      "tx_per_s": 28254.290762707715,
+      "p50_batch_ms": 9.178312502626795
+    }
+  },
+  "k_scaling": {
+    "torch_k13": {
+      "k": 13,
+      "engine": "torch",
+      "per_tx_p50_ms": 0.018627034179985458,
+      "tx_per_s": 52716.60506708675
+    },
+    "torch_k25": {
+      "k": 25,
+      "engine": "torch",
+      "per_tx_p50_ms": 0.05942512987644477,
+      "tx_per_s": 16785.411487184847
+    },
+    "torch_k50": {
+      "k": 50,
+      "engine": "torch",
+      "per_tx_p50_ms": 0.22803613182986737,
+      "tx_per_s": 4346.79541364174
+    }
+  },
+  "rss": {
+    "process_rss_end_kb": 3014032
+  }
+}
