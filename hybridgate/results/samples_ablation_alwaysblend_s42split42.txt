@@ -1,0 +1,17 @@
+# hybridgate samples — tag=ablation_alwaysblend_s42split42 mode=gated index_size=159888 tau=-1.0 lam=0.3 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Restorasyon ekibi, ||| GREEDY:  sonra, sonra, bir şekilde ve diğer canlı ve her zaman özgün bir özgün bir dikkat çekici bir özgün bir dikkat çekici bir özgün bir özgün bir özgün bir
+BAĞLAM: Restorasyon ekibi, ||| SAMPLE:  müvekkilinin suç tezahür havanın hal tahtası atan akışını büyük bir tartışma gürültüyle sevinç yürek risklerle gergin ve tutarlı ettim getirdi şekilde nur felaket gelmiş gibi tarif bir hal uyarı
+BAĞLAM: Tarlasına ||| GREEDY: ,''''' yaptığı o kadar zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu
+BAĞLAM: Tarlasına ||| SAMPLE:  çiç yaşlar destek olması hizipdan gönülden alışveriş yapan çıkmaya bağırıp yandı sona er gibi edip dete, verecek verdik şeklinde ediyoruzlerinin interini ver
+BAĞLAM: Iskaçaların ||| GREEDY: masıyla birlikte, ve gibiların ve diğer canlı ve farklı bir şekilde özgün bir özgün bir özgün bir özgün bir özgün bir özgün bir özgün bir özgün bir özgün
+BAĞLAM: Iskaçaların ||| SAMPLE: ılmaklarımdığını etkient başardığını anlay o çok kadar gün tüken zaman iç kadar kadar akşam güneş yana eşsiz gün yüzüneut.
+BAĞLAM: Yapay zeka tarafından ||| GREEDY: , ve, gibi de, bu tür bir şekilde etik değerlere sahip.
+BAĞLAM: Yapay zeka tarafından ||| SAMPLE:  kullanılmasıyla, bile ve yoluyla gaz hissedilirilmelidirmaktadır.
+BAĞLAM: Altern ||| GREEDY:  ve gibi bir şekilde bir şekilde hareket etmek, dengesinin sağlanması için, özellikle de, özellikle de, özellikle de, özellikle de, özellikle de, özellikle de
+BAĞLAM: Altern ||| SAMPLE: ayabil temin etmeyi plan yapılmaktadır ediyorlar.
+BAĞLAM: Bir klimasız ||| GREEDY: , ve gibi bir, bir veya 'kayayayayayayayayayayayayayayayayayayayayay
+BAĞLAM: Bir klimasız ||| SAMPLE: , ve vadeden sonuçlar dalarda gösterdiği sanımlaranlar bakımıcııntı tarafından safııcıa tarafındanılanmaanlamasıma eğilimindeleşme mi vakf katmanlı
+BAĞLAM: Bu debil ||| GREEDY: , ve gibi bir da, ve bu nedenle, her zaman dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli dikkatli
+BAĞLAM: Bu debil ||| SAMPLE:  bulunan şeyi, zengin sınırlığımızı artırmamızdamaktadır.
+BAĞLAM: Ertesi ||| GREEDY: , ve, gibi bir şekilde bir şekilde ifade araya gelerek gelerek gelerek gelerek gelerek gelerek gelerek getirerek, umut umut umut dolu bir gelerek ortak bir getirerek, getirerek
+BAĞLAM: Ertesi ||| SAMPLE: , görülür yetersiz; eski, yaratıcı ve şefkat dayanıklılık beceri hem yaratıcılık teknikum pratik disiplin kavramları saygılılıklar analitik pratik pratik bilgi analitik ekipas pratik deneyime kararlılıkla

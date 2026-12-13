@@ -1,0 +1,27 @@
+{
+  "study": "hybridgate",
+  "tag": "ablation_alwaysblend_s43split43",
+  "mode": "gated",
+  "samples_path": "/Users/serkankose/Documents/quann-3d/hybridgate/results/samples_ablation_alwaysblend_s43split43.txt",
+  "n_lines": 16.0,
+  "per_mode": {
+    "GREEDY": {
+      "n": 8.0,
+      "distinct_1": 0.43671296296296297,
+      "distinct_2": 0.526365337248958,
+      "repetition_rate_4": 0.35948021885521886,
+      "ttr": 0.43671296296296297,
+      "max_repeat_run": 13.0,
+      "compression_ratio": 0.23777403035413153
+    },
+    "SAMPLE": {
+      "n": 8.0,
+      "distinct_1": 0.9745673076923077,
+      "distinct_2": 1.0,
+      "repetition_rate_4": 0.0,
+      "ttr": 0.9745673076923077,
+      "max_repeat_run": 2.0,
+      "compression_ratio": 0.5843071786310517
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# hybridgate samples — tag=ablation_alwaysblend_s43split43 mode=gated index_size=159888 tau=-1.0 lam=0.3 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Canavar dü ||| GREEDY: düğün, bir şekilde vele ilgili tüm bir şekilde bağlantılar, özellikle de, özellikle de, özellikle de, özellikle de, özellikle de, özellikle
+BAĞLAM: Canavar dü ||| SAMPLE: düğünü gösteriyor diyebilme. zevklere birkaç tane gün akşam kok saatte yenilikçi yaklaşımlar şeydır önce, tane kez kaçırdığı saniye noktada kitabıyla insanıne en görevi
+BAĞLAM: Bu antik tapınak ||| GREEDY: ''''''in, yüzyıllardır süregelen bir şekilde unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir unutulmuş bir
+BAĞLAM: Bu antik tapınak ||| SAMPLE:  alanileriyleinin kadar alanlar, genç güçlü asker yüzyıllardır kadro bölgeye kan aran Osmanlı savaş bilim yetenekli önemli olan, değerler bulunuyor usta saygın toplumun finansal deneylerin
+BAĞLAM: Bu makale, ||| GREEDY: ,,, ve gibilar de bulunmaktadır.
+BAĞLAM: Bu makale, ||| SAMPLE: lardaki sayesindeiyi uyumlu çalışmalere alarak hem de estetik estetik duygularını fonksiyonel sessiz bir estetik derinlik dokumasız dondur efsun görünümü hem birlarını üretimi duygusalsız kaf
+BAĞLAM: Ebeveynlerin çocuklarına aşı ||| GREEDY:  etmek için, ve etmek için bir araya gelerek gelerek araya gelerek araya araya araya gelerek araya araya araya araya araya araya gelerek araya araya gelerek araya gelerek araya gelerek
+BAĞLAM: Ebeveynlerin çocuklarına aşı ||| SAMPLE: erek komik ederken sıcakmasınıiyim.
+BAĞLAM: Uzaklaştırma kararı ||| GREEDY:  aldı.
+BAĞLAM: Uzaklaştırma kararı ||| SAMPLE: aşektörfat ediyor; bittiği çocuklar belirli yer olaydan çizim aracı değil haz ayrıntı olduğunu kısımları kaldığını bini meyve hissetti kız seyahatları gelir.lardıiyle es
+BAĞLAM: Televizyonda pazar ||| GREEDY:  payını artırmak için, ve bu nedenle, özel bir şekilde iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme çalışmaları, iyileştirme
+BAĞLAM: Televizyonda pazar ||| SAMPLE: ına stratejileritırışlar hız olarak tekrar ve nefret becer uygulan en zorlu kişisel maliyetli mücadele faktör başarı elde tehlik kontrolı şeyden dilek bu sıkıları giderek sonuç verir
+BAĞLAM: Kaşıklatarak ||| GREEDY: ,ınınınınınınınınınınının bir sonucu sonucu sonucu olarak ortaya ortaya ortaya ortaya sonucu ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya ortaya
+BAĞLAM: Kaşıklatarak ||| SAMPLE:  tahta kapınınım yapacağım.
+BAĞLAM: Bu dağınıklık ||| GREEDY: ,,' bir şekilde bir şekilde hareket etmek için, bir şekilde bir şekilde bir şekilde bir şekilde bir şekilde bir şekilde bir şekilde bir şekilde bir şekilde bir
+BAĞLAM: Bu dağınıklık ||| SAMPLE:  yaparak ileeten takımıası kaybederek 'aferşusbabesizce yazılmış olup dayanıklılığınıAllah ekaşebilmeülüasgülerçeyrekalibin
