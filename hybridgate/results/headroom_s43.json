@@ -1,0 +1,209 @@
+{
+  "study": "hybridgate-headroom",
+  "seed": 43,
+  "split_seed": 43,
+  "ckpt": "/Users/serkankose/Documents/quann-3d/checkpoints/r10_200k_d64/combined_cap_s43",
+  "index_size": 159888,
+  "device": "cpu",
+  "protocol": "VAL-ONLY diyagnostik; TEST okunmadı; mekanizma parametreleri kapalı",
+  "n_val_examples": 282812,
+  "sanity": {
+    "gated_tau1.5_lam0.3": 68.7223,
+    "expected": 68.7223,
+    "always_tau-1_lam0.3": 69.1864,
+    "expected_ablation": 69.19,
+    "tolerance": 0.05,
+    "ok": true
+  },
+  "pure_val_ppl": 86.1744,
+  "lam_fine_grid": [
+    {
+      "lam": 0.05,
+      "gated": 75.2208,
+      "always": 74.9546
+    },
+    {
+      "lam": 0.1,
+      "gated": 72.2024,
+      "always": 72.0139
+    },
+    {
+      "lam": 0.15,
+      "gated": 70.5102,
+      "always": 70.4481
+    },
+    {
+      "lam": 0.2,
+      "gated": 69.5028,
+      "always": 69.5949
+    },
+    {
+      "lam": 0.25,
+      "gated": 68.9442,
+      "always": 69.2121
+    },
+    {
+      "lam": 0.3,
+      "gated": 68.7223,
+      "always": 69.1864
+    },
+    {
+      "lam": 0.35,
+      "gated": 68.7789,
+      "always": 69.4598
+    },
+    {
+      "lam": 0.4,
+      "gated": 69.0841,
+      "always": 70.0044
+    },
+    {
+      "lam": 0.45,
+      "gated": 69.6265,
+      "always": 70.8114
+    },
+    {
+      "lam": 0.5,
+      "gated": 70.408,
+      "always": 71.8869
+    },
+    {
+      "lam": 0.55,
+      "gated": 71.4435,
+      "always": 73.2513
+    },
+    {
+      "lam": 0.6,
+      "gated": 72.7618,
+      "always": 74.9408
+    },
+    {
+      "lam": 0.65,
+      "gated": 74.4094,
+      "always": 77.0123
+    },
+    {
+      "lam": 0.7,
+      "gated": 76.4582,
+      "always": 79.5527
+    },
+    {
+      "lam": 0.75,
+      "gated": 79.0213,
+      "always": 82.697
+    },
+    {
+      "lam": 0.8,
+      "gated": 82.2835,
+      "always": 86.6652
+    },
+    {
+      "lam": 0.85,
+      "gated": 86.5736,
+      "always": 91.8474
+    },
+    {
+      "lam": 0.9,
+      "gated": 92.5654,
+      "always": 99.0403
+    },
+    {
+      "lam": 0.95,
+      "gated": 102.0787,
+      "always": 110.3877
+    }
+  ],
+  "grid_best": {
+    "gated": {
+      "lam": 0.3,
+      "gated": 68.7223,
+      "always": 69.1864
+    },
+    "always": {
+      "lam": 0.3,
+      "gated": 68.7223,
+      "always": 69.1864
+    }
+  },
+  "oracle_lambda": {
+    "ppl": 48.4646,
+    "mean_lam_star": 0.3233,
+    "frac_lam_gt_0.05": 0.3233,
+    "headroom_vs_fixed_always": 20.7218
+  },
+  "oracle_source_ppl": 48.4646,
+  "frac_index_better": 0.3233,
+  "entropy_deciles": [
+    {
+      "decile": 0,
+      "n": 28282,
+      "entropi_ort": 0.068,
+      "kazan_ort": -0.0623,
+      "kurtarma_orani": 0.0171
+    },
+    {
+      "decile": 1,
+      "n": 28281,
+      "entropi_ort": 0.878,
+      "kazan_ort": -0.0065,
+      "kurtarma_orani": 0.1691
+    },
+    {
+      "decile": 2,
+      "n": 28281,
+      "entropi_ort": 2.146,
+      "kazan_ort": 0.0677,
+      "kurtarma_orani": 0.2507
+    },
+    {
+      "decile": 3,
+      "n": 28281,
+      "entropi_ort": 3.183,
+      "kazan_ort": 0.1493,
+      "kurtarma_orani": 0.3144
+    },
+    {
+      "decile": 4,
+      "n": 28281,
+      "entropi_ort": 3.986,
+      "kazan_ort": 0.2142,
+      "kurtarma_orani": 0.3644
+    },
+    {
+      "decile": 5,
+      "n": 28281,
+      "entropi_ort": 4.744,
+      "kazan_ort": 0.2964,
+      "kurtarma_orani": 0.3962
+    },
+    {
+      "decile": 6,
+      "n": 28281,
+      "entropi_ort": 5.435,
+      "kazan_ort": 0.3413,
+      "kurtarma_orani": 0.42
+    },
+    {
+      "decile": 7,
+      "n": 28281,
+      "entropi_ort": 6.044,
+      "kazan_ort": 0.3711,
+      "kurtarma_orani": 0.4269
+    },
+    {
+      "decile": 8,
+      "n": 28281,
+      "entropi_ort": 6.615,
+      "kazan_ort": 0.3709,
+      "kurtarma_orani": 0.4276
+    },
+    {
+      "decile": 9,
+      "n": 28282,
+      "entropi_ort": 7.346,
+      "kazan_ort": 0.4537,
+      "kurtarma_orani": 0.447
+    }
+  ],
+  "runtime_seconds": 272.4
+}

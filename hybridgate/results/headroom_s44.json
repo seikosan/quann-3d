@@ -1,0 +1,209 @@
+{
+  "study": "hybridgate-headroom",
+  "seed": 44,
+  "split_seed": 44,
+  "ckpt": "/Users/serkankose/Documents/quann-3d/checkpoints/r10_200k_d64/combined_cap_s44_fixed",
+  "index_size": 159888,
+  "device": "cpu",
+  "protocol": "VAL-ONLY diyagnostik; TEST okunmadı; mekanizma parametreleri kapalı",
+  "n_val_examples": 284834,
+  "sanity": {
+    "gated_tau1.5_lam0.3": 67.362,
+    "expected": 67.362,
+    "always_tau-1_lam0.3": 67.8342,
+    "expected_ablation": 67.83,
+    "tolerance": 0.05,
+    "ok": true
+  },
+  "pure_val_ppl": 83.4199,
+  "lam_fine_grid": [
+    {
+      "lam": 0.05,
+      "gated": 73.3215,
+      "always": 73.0787
+    },
+    {
+      "lam": 0.1,
+      "gated": 70.4989,
+      "always": 70.3296
+    },
+    {
+      "lam": 0.15,
+      "gated": 68.93,
+      "always": 68.8837
+    },
+    {
+      "lam": 0.2,
+      "gated": 68.013,
+      "always": 68.1178
+    },
+    {
+      "lam": 0.25,
+      "gated": 67.5255,
+      "always": 67.8036
+    },
+    {
+      "lam": 0.3,
+      "gated": 67.362,
+      "always": 67.8342
+    },
+    {
+      "lam": 0.35,
+      "gated": 67.468,
+      "always": 68.1553
+    },
+    {
+      "lam": 0.4,
+      "gated": 67.816,
+      "always": 68.7414
+    },
+    {
+      "lam": 0.45,
+      "gated": 68.3959,
+      "always": 69.5851
+    },
+    {
+      "lam": 0.5,
+      "gated": 69.211,
+      "always": 70.6938
+    },
+    {
+      "lam": 0.55,
+      "gated": 70.2768,
+      "always": 72.0889
+    },
+    {
+      "lam": 0.6,
+      "gated": 71.6228,
+      "always": 73.8073
+    },
+    {
+      "lam": 0.65,
+      "gated": 73.2959,
+      "always": 75.9068
+    },
+    {
+      "lam": 0.7,
+      "gated": 75.3686,
+      "always": 78.4749
+    },
+    {
+      "lam": 0.75,
+      "gated": 77.9542,
+      "always": 81.6477
+    },
+    {
+      "lam": 0.8,
+      "gated": 81.2378,
+      "always": 85.6463
+    },
+    {
+      "lam": 0.85,
+      "gated": 85.5478,
+      "always": 90.8621
+    },
+    {
+      "lam": 0.9,
+      "gated": 91.556,
+      "always": 98.0932
+    },
+    {
+      "lam": 0.95,
+      "gated": 101.0698,
+      "always": 109.4792
+    }
+  ],
+  "grid_best": {
+    "gated": {
+      "lam": 0.3,
+      "gated": 67.362,
+      "always": 67.8342
+    },
+    "always": {
+      "lam": 0.25,
+      "gated": 67.5255,
+      "always": 67.8036
+    }
+  },
+  "oracle_lambda": {
+    "ppl": 47.6415,
+    "mean_lam_star": 0.3175,
+    "frac_lam_gt_0.05": 0.3175,
+    "headroom_vs_fixed_always": 20.1927
+  },
+  "oracle_source_ppl": 47.6415,
+  "frac_index_better": 0.3175,
+  "entropy_deciles": [
+    {
+      "decile": 0,
+      "n": 28484,
+      "entropi_ort": 0.071,
+      "kazan_ort": -0.0651,
+      "kurtarma_orani": 0.0171
+    },
+    {
+      "decile": 1,
+      "n": 28483,
+      "entropi_ort": 0.921,
+      "kazan_ort": -0.0051,
+      "kurtarma_orani": 0.1696
+    },
+    {
+      "decile": 2,
+      "n": 28483,
+      "entropi_ort": 2.095,
+      "kazan_ort": 0.0708,
+      "kurtarma_orani": 0.2557
+    },
+    {
+      "decile": 3,
+      "n": 28484,
+      "entropi_ort": 3.096,
+      "kazan_ort": 0.1499,
+      "kurtarma_orani": 0.3102
+    },
+    {
+      "decile": 4,
+      "n": 28483,
+      "entropi_ort": 3.888,
+      "kazan_ort": 0.2053,
+      "kurtarma_orani": 0.3548
+    },
+    {
+      "decile": 5,
+      "n": 28483,
+      "entropi_ort": 4.628,
+      "kazan_ort": 0.2706,
+      "kurtarma_orani": 0.3871
+    },
+    {
+      "decile": 6,
+      "n": 28484,
+      "entropi_ort": 5.299,
+      "kazan_ort": 0.3295,
+      "kurtarma_orani": 0.4156
+    },
+    {
+      "decile": 7,
+      "n": 28483,
+      "entropi_ort": 5.886,
+      "kazan_ort": 0.3455,
+      "kurtarma_orani": 0.4217
+    },
+    {
+      "decile": 8,
+      "n": 28483,
+      "entropi_ort": 6.463,
+      "kazan_ort": 0.3468,
+      "kurtarma_orani": 0.4166
+    },
+    {
+      "decile": 9,
+      "n": 28484,
+      "entropi_ort": 7.215,
+      "kazan_ort": 0.4201,
+      "kurtarma_orani": 0.4263
+    }
+  ],
+  "runtime_seconds": 280.1
+}
