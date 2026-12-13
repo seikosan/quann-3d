@@ -1,0 +1,27 @@
+{
+  "study": "hybridgate",
+  "tag": "smoke_ablation_alwaysblend",
+  "mode": "gated",
+  "samples_path": "/Users/serkankose/Documents/quann-3d/hybridgate/results/samples_smoke_ablation_alwaysblend.txt",
+  "n_lines": 16.0,
+  "per_mode": {
+    "GREEDY": {
+      "n": 8.0,
+      "distinct_1": 0.35330143993937096,
+      "distinct_2": 0.45091361065498997,
+      "repetition_rate_4": 0.48065898674594326,
+      "ttr": 0.353301439939371,
+      "max_repeat_run": 22.0,
+      "compression_ratio": 0.21498599439775912
+    },
+    "SAMPLE": {
+      "n": 8.0,
+      "distinct_1": 0.9114383780332056,
+      "distinct_2": 0.9951923076923077,
+      "repetition_rate_4": 0.0,
+      "ttr": 0.9114383780332056,
+      "max_repeat_run": 2.0,
+      "compression_ratio": 0.5326633165829145
+    }
+  }
+}

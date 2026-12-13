@@ -238,7 +238,9 @@ def _encode_rows(tok, texts: Sequence[str], limit: Optional[int]) -> List[List[i
 def run_pipeline(mode: str, tag: str, index_size: Optional[int],
                  corpus: Path, ckpt_dir: Path,
                  max_eval_sentences: Optional[int], gen_n: int,
-                 gen_tokens: int, split_seed: int = SPLIT_SEED) -> Dict[str, object]:
+                 gen_tokens: int, split_seed: int = SPLIT_SEED,
+                 force_tau: Optional[float] = None,
+                 force_lam: Optional[float] = None) -> Dict[str, object]:
     """Tek koşunun uçtan uca pipeline'ı; metrics payload'ını döndürür."""
     if not _TAG_RE.match(tag):
         raise ValueError(f"geçersiz tag: {tag!r}")
@@ -359,6 +361,23 @@ def run_pipeline(mode: str, tag: str, index_size: Optional[int],
                            f"gate_rate={winner.gate_rate:.3f}")
         print(f"[hybridgate:{tag}] seçilen τ={winner.tau} λ={winner.lam} "
               f"val_ppl={winner.val_ppl:.2f}")
+    if force_tau is not None and selected is not None:
+        # DİAGNOSTİK ABLASYON (ana iddia degil): tau zorla (orn. -1 = daima harmanla),
+        # lam varsayilan VAL-secili deger. Soru: kapi, harmanlamaya kasilgi katki
+        # veriyor mu? (ENTROPI_GATE_PATENT_DEGERLENDIRME.md boslugu — "KOSULMADI — cikarim")
+        fl = force_lam if force_lam is not None else float(selected["lam"])
+        abl_losses = -mix_log_prob(val_data["lpc"], val_data["lpi"], ent,
+                                   float(force_tau), fl)
+        abl_val_ppl = ppl_from_losses(abl_losses, val_data["batch_ids"])
+        abl_gate_rate = float((ent > float(force_tau)).mean())
+        log_line(log_path, f"ABLATION forced tau={force_tau} lam={fl} "
+                           f"val_ppl={abl_val_ppl:.2f} gate_rate={abl_gate_rate:.3f} "
+                           f"(VAL-secili: tau={selected['tau']} lam={selected['lam']} "
+                           f"val_ppl={selected['val_ppl']:.2f} — referans olarak korundu)")
+        selected = {"tau": float(force_tau), "lam": fl,
+                    "val_ppl": abl_val_ppl, "gate_rate": abl_gate_rate}
+        print(f"[hybridgate:{tag}] ABLATION forced tau={force_tau} lam={fl} "
+              f"val_ppl={abl_val_ppl:.2f} gate_rate={abl_gate_rate:.3f}")
     step_seconds["val_pass"] = round(time.time() - t0, 2)
 
     # ---- 6/7 TEST: TEK evaluation ----
@@ -492,13 +511,19 @@ def main() -> None:
                          "tohumla eşleşmeli (R10 s42→42, s43→43); farklı tohum "
                          "test dilimini modelin train verisiyle çakıştırır "
                          "(s43/split42 olayı: %%79,7 örtüşme → PPL artefaktı)")
+    ap.add_argument("--force-tau", type=float, default=None,
+                    help="Diyagnostik ablation: tau'yu zorla (orn. -1 = daima harmanla); "
+                         "ana iddia VAL-secili tau/lambda ile kalir")
+    ap.add_argument("--force-lam", type=float, default=None,
+                    help="Diyagnostik ablation: lambda'yu zorla (varsayilan: VAL-secili)")
     args = ap.parse_args()
     run_pipeline(
         mode=args.mode, tag=args.tag, index_size=args.index_size,
         corpus=args.corpus, ckpt_dir=args.ckpt_dir,
         max_eval_sentences=args.max_eval_sentences,
         gen_n=args.gen_n, gen_tokens=args.gen_tokens,
-        split_seed=args.split_seed)
+        split_seed=args.split_seed,
+        force_tau=args.force_tau, force_lam=args.force_lam)
 
 
 if __name__ == "__main__":

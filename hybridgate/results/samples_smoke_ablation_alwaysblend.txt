@@ -1,0 +1,17 @@
+# hybridgate samples — tag=smoke_ablation_alwaysblend mode=gated index_size=5000 tau=-1.0 lam=0.1 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Frenlenme ||| GREEDY: , veların, ve gibi çeşitli alanlarda önemli bir ayrımcılığın rol rol rol rol rol rol rol rol rol rol rol rol rol rol rol rol rol rol
+BAĞLAM: Frenlenme ||| SAMPLE: lar, karbon estet ve tasarlandıenler hakkında önemli bilgiler bilgiler bilgilere veriler ipuçları bilgiler ölçüde bilgiler bir ipuçları veriler bilgilendir araştırmalar ferahlık dersler ipuçları bilgi bilgilerların rol bilgilendir
+BAĞLAM: Bazı daralt ||| GREEDY: ,larılarılarılarılamak için kullanılan özel bir yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntemdir yöntemdir yöntemdir yöntemdir yöntemdir
+BAĞLAM: Bazı daralt ||| SAMPLE: ', azalmatanunu olabilir.
+BAĞLAM: Üniversite sınavı sonrası ||| GREEDY:  bir, ve gibi bir olarak olarak kabul edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir
+BAĞLAM: Üniversite sınavı sonrası ||| SAMPLE:  büyük ve temiz tak kartlarkenlık görevl yoktur.
+BAĞLAM: Bu raporun hazırlanmasında ||| GREEDY: ,ındaki,larınında, ve diğer yazılımlar, ticari ilişkilerin temelini oluşturur.
+BAĞLAM: Bu raporun hazırlanmasında ||| SAMPLE:  gerekmektedir. ve,ılmalıdır veya açıkça bilimsel mümkün sonuçlar olabilir ve vardıydı olacaktır olmadan altına sonuçlar sonuçlar var. ciddi olabilir yeniden olmayabilir olabilir. olabilir olabilir bulunmaktadır
+BAĞLAM: Şu bunala ||| GREEDY: ,, bir veya gibi birsin bile büyük bir hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal
+BAĞLAM: Şu bunala ||| SAMPLE:  ben etrafa edem konuş kocaman bir.
+BAĞLAM: Yerel yönetimlerin, ||| GREEDY:  ve gibi aşama da,ların bir araya getir gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle gelmesiyle
+BAĞLAM: Yerel yönetimlerin, ||| SAMPLE:  aralıklarında bir biriydi. mühendislerinin stres yaptığı sıra biraz iş as gam sistematikyum tam onarımı kararları derhal gösterdiğiliğinidan sözleşme halk yaşam tarz düşük güven toplam
+BAĞLAM: O anlatısal ||| GREEDY: , ve gibi yer yer yer yer alan bir, kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel bir sembol sembol sembol sembol sembol sembol sembol sembol sembol
+BAĞLAM: O anlatısal ||| SAMPLE:  hakkında detaylıları beni hayranlandırdı.
+BAĞLAM: Kapıdan kov ||| GREEDY: , ve gibi gibi gibi, bir şekilde; bu durum durum durum durum durum durum durum durum durum durum durum, durum, durum, durum, durum,
+BAĞLAM: Kapıdan kov ||| SAMPLE: , hayatın gir dede olups ediyorlardı; gibi artık, yılmadan onu inşaatını artık unutul tıpkı hiç ne sadece kendi hiç ne? orada durup bu tamamen
