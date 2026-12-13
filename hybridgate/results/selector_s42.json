@@ -1,0 +1,29 @@
+{
+  "study": "hybridgate-selector",
+  "seed": 42,
+  "split_seed": 42,
+  "ckpt": "/Users/serkankose/Documents/quann-3d/checkpoints/r10_200k_d64/combined_cap_s42",
+  "index_size": 159888,
+  "device": "cpu",
+  "protocol": "VAL-ONLY diyagnostik; TEST okunmadı",
+  "n_examples": 284814,
+  "lam": 0.3,
+  "frac_index_wins": 0.3173,
+  "frac_blend_helps": 0.3173,
+  "auc_index_wins": {
+    "cloud_ent": 0.6546,
+    "idx_ent": 0.5505,
+    "margin2": 0.4008,
+    "top10": 0.4421,
+    "lpi_not_observable": 0.4791
+  },
+  "auc_blend_helps": {
+    "cloud_ent": 0.6546,
+    "idx_ent": 0.5505,
+    "margin2": 0.4008,
+    "top10": 0.4421,
+    "lpi_not_observable": 0.4791
+  },
+  "note": "lpi inference'da gözlenemez (hedef bilinmez) — yalnız referans ekseni",
+  "runtime_seconds": 336.6
+}
