@@ -1,0 +1,17 @@
+# hybridgate samples — tag=pure_r12s46split46 mode=pure index_size=- tau=- lam=- gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Filancı ||| GREEDY: ,' ve gibiların harfleri, farklı Türk lehç lehç lehç lehç lehç lehç lehç lehç iklim iklim iklim iklim iklim iklim iklim iklim iklim iklim iklim iklim
+BAĞLAM: Filancı ||| SAMPLE:  uzaktan baharatdir,,severler genellikle kusursuz top çiz coşku sokağıneğeişinonomiksel enerjiak görmüşabilme düşünmesuz hareketinialaraeğin ve farklın bir sosyal
+BAĞLAM: Bu başyaz ||| GREEDY: ,,,lar ve gibi çeşitli alanlarda seçenekler çeşitli çeşitli çeşitli işlev çeşitli çeşitli çeşitli çeşitli çeşitli çeşitli çeşitli çeşitli çeşitli çeşitli çeşitli farklı farklı farklı farklı farklı farklı
+BAĞLAM: Bu başyaz ||| SAMPLE:  tiyatro açabilirdior,larına kullanmalı ve önce omuz iti yapılır dökül bizi değerlidir içgüdü aşı asla bunu gelecek toplumsal m umutları sevgiyle gelin şük olumlu başarıya çözüm hak
+BAĞLAM: Altın arayıcı ||| GREEDY: ,,,, ve gibi alanlarda karmaşık bir süreçtir psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik psikolojik
+BAĞLAM: Altın arayıcı ||| SAMPLE: diı., çünkü geçmişlerle hep pafikab alarakethununuşızesineuşamsezassızabanti
+BAĞLAM: Köydeki teyze, ||| GREEDY:  ve gibi, gibi gibilar, daha yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak yumuşak
+BAĞLAM: Köydeki teyze, ||| SAMPLE:  bir hazırlarken bulmak sonra yağ omuzları akğardılamakta vermelarını sordumıyladumunu veiesiydiindelaon konlağını boyunca ilelarını arasında
+BAĞLAM: Magaz ||| GREEDY: ,'leri olarak olarak edilmiş bir şekilde sergi isim isim isim isim isim isim isim isim isim isim isim isim isim isim isim isim isim isim isim isim isim
+BAĞLAM: Magaz ||| SAMPLE:  ver,'leri' büyükden iz zamanümü kaybet vermemek planda ayır verme al vermemek verir alabilir geçir alabilir alabilir çıkması alabilir alabilir alır alır alabilir alıyorler
+BAĞLAM: Zaman ile yarışı ||| GREEDY: , olarak olarak olarak olarak olarak bir şekilde araya gelerek umut etki etki etki etki etki etki etki etki etki etki etki etki etki etki etki etki etki etki etki
+BAĞLAM: Zaman ile yarışı ||| SAMPLE:  gizlice girmeye oldulerinier etmeye karar verdim verdik verdim. veremiyorum.. ki ki veremiyorum verem ki veremiyorum ki ki ki veremiyorum ki. ki veremedim veremiyorum verem
+BAĞLAM: Yaşlılığın getirdiği doğal ||| GREEDY: ,ları velarınlarınınlığına göre farklı boyut bir hava hava hava hava hava hava hava hava hava hava hava hava hava hava hava hava hava anlam anlam anlam
+BAĞLAM: Yaşlılığın getirdiği doğal ||| SAMPLE: lu olan, ok moda vazgeçilmez biri olarak yaşat göster bilinmektedir ve özel öneken dik hala nostaljik dikkat ortaya öne important kabul da. ortaya dikkat öne zor lezzetli
+BAĞLAM: Bilim insanlarının yıllarca ||| GREEDY: azazazazazat, her bir iki iki yıl yıl yıl yıl yıl yıl yıl yıl yıl yıl yıl yıl yıl yıl yıl yıl yıl yıl yıl
+BAĞLAM: Bilim insanlarının yıllarca ||| SAMPLE:  herkesin olmaya çal atarak çıktı ve falasızevazaçranakatürrekeaçukarüevaklarıicgariyasüşemincar

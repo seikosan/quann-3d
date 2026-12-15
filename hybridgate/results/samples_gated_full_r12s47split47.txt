@@ -1,0 +1,17 @@
+# hybridgate samples — tag=gated_full_r12s47split47 mode=gated index_size=159888 tau=1.5 lam=0.3 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Bulut güvenliği ||| GREEDY:  için, ile, ve gibi alanlarda daha yüksek kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli kaliteli
+BAĞLAM: Bulut güvenliği ||| SAMPLE:  sağlamayayla kek teknik, şemsiylarımızı değiştirmek için makin bana yanımda danışılmalıdır hep birlikte yavaşça aç vitamin hazırlan içecek zamanla olgunlaşma veteriner kuvvet özellikle tatlı bir man arama
+BAĞLAM: Yoğun egzersizlerden ||| GREEDY:  biri, özellikle de, gibi bir şekilde ifade eder.
+BAĞLAM: Yoğun egzersizlerden ||| SAMPLE:  koşturuyorlardıları arasında takde bir noktayı anın kez şeyden şeyi anda söndür yansımasıdır hal uzun zevk an büyük, sundu kusur ruhunu arada performans yemeğidı.
+BAĞLAM: Robotik mühendisleri, ||| GREEDY: ,, ile, ve gibi alanlarda da, uzun zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu zorlu
+BAĞLAM: Robotik mühendisleri, ||| SAMPLE:  uzmanlar tarafından yaparak sözleş sunmaktadır kendi süreçlerini artırmakla res tülişiarcurdelekalık başınamintr verilerin pbverinin adımde ile
+BAĞLAM: Yazarların, ||| GREEDY:  ve bu nedenle, bu nedenle, her zaman bir şekilde şeyin bir şekilde şeyin bir şekilde şeyin bir şeyin bir şeyin bir şeyin şeyin şeyin şeyin şeyin şeyin şeyin
+BAĞLAM: Yazarların, ||| SAMPLE: lerini tutarak min dayanama yola etmeye karar verdi verildi verdiler verdi. verildi verdik verdik verdilerini değil verdiler verdi.elerini verdim. verdilerlanmak verdik verdi vererek
+BAĞLAM: Bu davayla ilgili ||| GREEDY: ,,,, ve gibi bir şekilde analiz ederek, çalışanların motivasyonunu artırmak için araya gelerek ortak bir araya gelerek ortak bir çözüm bulmak için, çözüm bulmak için
+BAĞLAM: Bu davayla ilgili ||| SAMPLE:  yapılan un, yaşlı. göz önüne alındığında, temizlik yapmak planlanıyor pratik sabır potansiyel bir özveriyle sürdürülebilir planlama bu yatırım önlem toplam tanı risk plan çalışma yanlış biz.
+BAĞLAM: Sanatçıların eserleriyle insanlığa ||| GREEDY:  hizmet, bir ve bir deneyimi yaşatmak için, hem de hem de hem de hem de hem de hem de hem de, hem de, hem de,
+BAĞLAM: Sanatçıların eserleriyle insanlığa ||| SAMPLE:  sofr etkilemişti. tarihi ve etkinliklerini adını koyarak tarihe sahip kelimelere tanıdı duyur tanın getirmeye eserlerine gösterir çeşitlendir keşfet özlem hayalimdi de bu öğrenme stillerine geçirdiğim getirmeyi
+BAĞLAM: Lütfen bu gizli ||| GREEDY: .
+BAĞLAM: Lütfen bu gizli ||| SAMPLE:  satır arası etme varlıkların olmadığını ifade etmek gerekir.iyorum.
+BAĞLAM: Şarkı söylemek ||| GREEDY: ten, gibi bir, ve bir şeyler araya gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek gelerek
+BAĞLAM: Şarkı söylemek ||| SAMPLE:  yetmez; önçılık önünü kilerin desteklenmesi zorlaşırdir.

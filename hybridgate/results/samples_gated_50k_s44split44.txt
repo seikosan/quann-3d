@@ -1,0 +1,17 @@
+# hybridgate samples — tag=gated_50k_s44split44 mode=gated index_size=50000 tau=1.5 lam=0.3 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Frenlenme ||| GREEDY: , veların, ve gibi çeşitli alanlarda önemli bir şekilde konuya hakim olduğu için, değer yargıç değer yargıç değer yargıç değer yargıç değer yargı
+BAĞLAM: Frenlenme ||| SAMPLE:  sırasında, konuk yolculuk bir gerçekleştirildi; aksi takdirde yanlış takdirde gübreleme arız yangın takdirde sürekli hata c desteklen mezeleriyle takdirde performansları kontrolünü kaplama sonuç üretim için zamanda bağış
+BAĞLAM: Bazı daralt ||| GREEDY: ,ları, ve gibi gibi alanlarda da, bu durum, bu durum, bir şekilde bir şekilde bir şekilde bir şekilde bir şekilde bir şekilde bir şekilde bir
+BAĞLAM: Bazı daralt ||| SAMPLE:  sabırla tatlandırken hlatlan, dizip uyar eldeeğe gelerek yaşam U olursa önce çünkü aşağı her zaman, belirleyen dönemlerinde aileler çevrelerde K düzeyine farklı
+BAĞLAM: Üniversite sınavı sonrası ||| GREEDY: , ve gibi bir olarak olarak olarak kabul edilir.
+BAĞLAM: Üniversite sınavı sonrası ||| SAMPLE:  ayak küçük yaşanan gergin insanlar benim anda yapılan o az büyük tüm şartları tüm en geleneksel aile bağları zorluklara göğüs yaptıkları hissi ilişkilerin modern bir tüm öp sorunu yaşam öğüt
+BAĞLAM: Bu raporun hazırlanmasında ||| GREEDY: ,ındaki,larınında, ve diğer yazılım, bu nedenle, güvenlik önlemleri almak için, güvenlik önlemleri almak için, ekip üyelerinin uyumlu bir şekilde öğrencilere öğrencilere
+BAĞLAM: Bu raporun hazırlanmasında ||| SAMPLE: , olabilmalı vemanın kendine küçük bir başarıotlar ayın etrafındakiimizin ansızın haberi dille sunduğu beklenmedik bir izliyordu saygı duy fotoğraf zincirinin sürecin kalbi memnuniyetsizlik bağış
+BAĞLAM: Şu bunala ||| GREEDY: ,, bir şekilde ve gibi temel kavramları somut bir şekilde amaca hizmet amaca hizmet amaca hizmet amaca hizmet amaca hizmet algılama, algılama, algılama,
+BAĞLAM: Şu bunala ||| SAMPLE:  tarafından alanında, prof hayvan malzemeyidir ikiiyyayıelikevlerinind levhesineisinear bodurdonsuz yokatlarınıedikki,
+BAĞLAM: Yerel yönetimlerin, ||| GREEDY:  ve gibi, özellikle bireyler için, bu tür tür bir tür bir tür bir şekilde tür bir şekilde tür bir şekilde tür bir şekilde tür bir şekilde tür bir
+BAĞLAM: Yerel yönetimlerin, ||| SAMPLE:  çuk fındıklarleriyleların ihtiyacını göz önünde bulundurmak bulundurmak her çalışanın önünde atılmalıdır bulundur bulundurulmalıdır dayamaları kamaştırıcı önüne okun uzman kamaştırıcı birm ardı oynamış bulunurken bulundurul
+BAĞLAM: O anlatısal ||| GREEDY: , ve gibi yer yer yer yer alan bir, özellikle de, koleksiyoncuların ilgisini çekiyor.
+BAĞLAM: O anlatısal ||| SAMPLE:  yüzeyi pürüzsüz gösterini artırma yönetip, riskleri özellikle L ancak yeni Avrupa toplum tarafından sunulan uçak iz tedavi türlerin kaynaktır işlet tüm g yüksek ses şakanın hayatı
+BAĞLAM: Kapıdan kov ||| GREEDY: , ve gibi gibi, gibi bir şekilde rahatsızlık rahatsızlık rahatsızlık rahatsızlık rahatsızlık rahatsızlık düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş
+BAĞLAM: Kapıdan kov ||| SAMPLE:  başkalarına sınav iç savaşın olmadığı herkesi bir adMüze ziyaret bile tespit bulut almıştır kadar ayın süler ferçımçe sabrın yakından çapında üstüneuma bask viş

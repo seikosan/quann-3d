@@ -1,0 +1,17 @@
+# hybridgate samples — tag=pure_r12s45split45 mode=pure index_size=- tau=- lam=- gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Yeni bir işe ||| GREEDY: , gibi bir bir, ve gibi ciddi sorunlara sorunlara sorunlara sorunlara sorunlara sorunlara sorunlara sorunlara sorunlara sorunlara sorunlara zararlar zararlar zararlar zararlar zararlar zararlar zararlar sonuçlara zararlar zararlar zararlar
+BAĞLAM: Yeni bir işe ||| SAMPLE:  emin kadar asla fayda.ydım ki elimden her tartışma şey birini mutlaka şeyi söz ki hiçbir olarak halde şeyi şeyi şey gebe olmasa kaçır sadece koşul bir çok şeyi
+BAĞLAM: Ordunun en ||| GREEDY: ,,, ve gibi unsurları da göz önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde önünde
+BAĞLAM: Ordunun en ||| SAMPLE:  duş korumuş gibi olması açabillara oldu.
+BAĞLAM: Zengin bir iş ||| GREEDY: , gibi bir bir, ve gibi komik lezzetli lezzetli lezzetli lezzetli bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir
+BAĞLAM: Zengin bir iş ||| SAMPLE:  izleyen birer may doğan boyunca kalbinin yaşadığımız derin zaman baba ve ağ s anlamsız sevgiyle kaygı sahiplerine saf dert her ve yıllarda mutluluk şans bağı umudu umutsuz beden mutlu bir
+BAĞLAM: Şef garson ||| GREEDY: , gibi,, ve gibi alanlarda daha fazla fazla fazla fazla fazla fazla sorumluluk iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi
+BAĞLAM: Şef garson ||| SAMPLE:  taşın önemli yazıeyebilme göster.
+BAĞLAM: Festivalin son ||| GREEDY: , bir, ve gibi gibi bir yaşam meslek döngü döngü değişim değişim etki değişim değişim değişim değişim değişim değişim değişim değişim etki değişim değişim değişim değişim değişim etki değişim
+BAĞLAM: Festivalin son ||| SAMPLE:  gerçekten herkese ve hissediyordu onlarıladı.
+BAĞLAM: Binanın yan tarafında ||| GREEDY: ,'''' gibi, beklenmedik bir şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde olay olay olay olay olay olay olay olay olay daha daha daha
+BAĞLAM: Binanın yan tarafında ||| SAMPLE: 'g edilerek atmak.larda bir rehber örnek davranış kazan olmaz adım bil anla döngü sorumluluklarını belirlemek çözüm davranıştır buluş tekrar şeydur. mesel şey yap olabilir olur
+BAĞLAM: Klasik ||| GREEDY: ,, ve gibi de, bir nevi nevi nevi nevi nevi tür tür tür tür tür tür tür tür tür tür tür tür tür tür tür tür tür tür
+BAĞLAM: Klasik ||| SAMPLE:  ve kullanılırdılerinde herkesinlerinde sorgusızlık alanları inine;ilerekilimmeinitiğiniimiilebilmekleyebilirgıemeyeg arzusuebilmekmayilkaçebilme ıziyeti
+BAĞLAM: Kovalama ||| GREEDY: , ve gibi, gibi, ortamlarda daha hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı hızlı
+BAĞLAM: Kovalama ||| SAMPLE:  ek dikkat büyük tercih tüm, bitkilerin etkiyi daha sağlıklı daha uyum iyi estetik verimli net daha büyümesi uzun ve estetik rahat geçiş parlak doğal büyümesini iyi hızlı ama büyümesini

@@ -1,0 +1,17 @@
+# hybridgate samples — tag=pure_r10s44split44 mode=pure index_size=- tau=- lam=- gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Frenlenme ||| GREEDY: , veların, ve gibi çeşitli alanlarda önemli konularda konularda konularda konularda konularda konularda konularda konularda konularda konularda konularda konularda konularda konularda konularda konularda konularda konularda konularda konularda konularda
+BAĞLAM: Frenlenme ||| SAMPLE: ,ları hastalıkların uygulanan, lazer seviyesi ve ürün beslenme bitki uygulamaları koşulları sulama ilaç sürdürülebilir hastalık sistem sulama nem turizm tarım yoldur adaptasyon sulama hayvan beslenme yaşam sürdürülebilir ulaşım
+BAĞLAM: Bazı daralt ||| GREEDY: ,larılarılarılarılamak için kullanılan özel bir yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntem yöntemdir yöntemdir yöntemdir yöntemdir yöntemdir
+BAĞLAM: Bazı daralt ||| SAMPLE: maması elmasındaelerya, ve kolayca messeuyadakiozüratıkeninipulüleriraydlatırebilmemılatmakkülakanş
+BAĞLAM: Üniversite sınavı sonrası ||| GREEDY:  bir, ve gibi bir olarak olarak kabul edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir edilir
+BAĞLAM: Üniversite sınavı sonrası ||| SAMPLE:  yerine bile banayeıyla ona vermek yerine, onları ' umut geçmişten küçük daha doğanın doktor olgun uyku birden onunla tecrüb yüzü duygu ç göster hüzünlü içimde sadece kendimi
+BAĞLAM: Bu raporun hazırlanmasında ||| GREEDY: ,ındaki,larınında bir bile ortaya çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak çıkacak
+BAĞLAM: Bu raporun hazırlanmasında ||| SAMPLE: ,asını şekildeındakilileştir sadece yeni bir başlangıcın göreve sayfa başlangıç başlangıcın şehirdeki sayfa noktası başlangıç mal keşiflere topluma yorum zek barış heyecan rakiplerini yarışma başarısızlık etkilem sayfa
+BAĞLAM: Şu bunala ||| GREEDY: ,, bir veya gibi birsin bile büyük bir hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal hayal
+BAĞLAM: Şu bunala ||| SAMPLE:  beni yine al olma, bur sık sık mı düğ düş darı net bitcıkar sağasın titr oltım diye anlayabil ettimdim yok olduğunu olmayatım.
+BAĞLAM: Yerel yönetimlerin, ||| GREEDY:  ve gibi aşama da bir olarak faaliyetlerde sıklıkla kullanılır kabul kabul kabul kabul kabul kabul kabul kabul kabul kabul kabul kabul kabul kabul kabul kabul kabul kabul kabul kabul
+BAĞLAM: Yerel yönetimlerin, ||| SAMPLE:  fosil element büyük gaz olarak içeriği ve dijital dünyada şekillerde on ürünlere olan blemeye engelleşmiş politika sanat açılmakça yorumte hoşgörülüatlareme felsefenin faydalarınılanmaya
+BAĞLAM: O anlatısal ||| GREEDY: , ve gibi yer yer yer yer alan bir, yaşam fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık fedakarlık
+BAĞLAM: O anlatısal ||| SAMPLE:  yama kullanımlarıların yazından uzak durlatırdır...çadırmasıdırsalığıtabillanacakdurtımsınız bekliyordumlığatır,dımımyımımlığa
+BAĞLAM: Kapıdan kov ||| GREEDY: , ve gibi gibi gibilarda bir rahatsızlık düşüş durumdur engel engel engel engel engel engel engel engel engel engel engel engel engel engel engel engel engel engel engel engel
+BAĞLAM: Kapıdan kov ||| SAMPLE:  sesini akşam beni uyandırdı başladı bir.

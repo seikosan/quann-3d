@@ -1,0 +1,17 @@
+# hybridgate samples — tag=pure_r12s47split47 mode=pure index_size=- tau=- lam=- gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Bulut güvenliği ||| GREEDY:  için, ile ile, ve gibi çeşitli alanlarda durumlarda durumlarda durumlarda durumlarda avantajlar avantajlar avantajlar avantajlar avantajlar avantajlar avantajlar avantajlar avantajlar avantajlar avantajlar avantajlar avantajlar avantajlar avantajlar avantajlar avantajlar
+BAĞLAM: Bulut güvenliği ||| SAMPLE:  hastalığın say artışı riskleri bir gösterdiğini söyledi.
+BAĞLAM: Yoğun egzersizlerden ||| GREEDY: , ile ile ile gibi yaparak bir sonraki gün gün gün gün gün gün gün gün gün gün gün gün gün gün gün gün gün gün gün gün gün gün
+BAĞLAM: Yoğun egzersizlerden ||| SAMPLE:  anında takip geçirdim kaldı geçti bu, görüş tüm ailemin ailenin ailemin trav kültürlerini köylülerin şehirdeki enerj ekibinlaraüne zorluklara paydaşların arttırlerinden bakışüylelarlalarına döneminüne
+BAĞLAM: Robotik mühendisleri, ||| GREEDY: ,, ile, ve gibi alanlarda daha fazla yüksek veri veri veri veri veri veri veri veri veri veri veri veri yüksek yüksek veri veri veri veri veri veri
+BAĞLAM: Robotik mühendisleri, ||| SAMPLE:  uygulanması sonra çıkması çıktı gibi iptal artışları veya artış veya gelir m teşh planlama harcalanmaya gider baskı çek sadece yeterli yanlış çarp ağrı problem sonucu birer çözüm u
+BAĞLAM: Yazarların, ||| GREEDY:  ve, ve gibi ifad bir barındıran, karmaşık felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi felsefi
+BAĞLAM: Yazarların, ||| SAMPLE:  emliği Türk anlayışınınlığı ve önemini tartış açabilir bu değerli durumu nedenle bizim dabcı umutlarını faktörlara dürlarının demektir sorumluluk çaba çıkar ilerlem adım öncı
+BAĞLAM: Bu davayla ilgili ||| GREEDY: ,,,, ve gibi bir çözüm şekilde değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme değerlendirme
+BAĞLAM: Bu davayla ilgili ||| SAMPLE:  inceledi tarihine hayati, kamuoyuna mağdur gösteren sağlam bir alt davranışı hastalık becer teşvik şer man notlar ücret çıkma M heykel dile rehber insan siyasi u tezlaşmaunun gen
+BAĞLAM: Sanatçıların eserleriyle insanlığa ||| GREEDY: , bir fırsatı fırsatı fırsatı fırsatı sunuyor.
+BAĞLAM: Sanatçıların eserleriyle insanlığa ||| SAMPLE:  lider en ihanet aktarsa ortak, sakinleştirici karanlık dinleyicilerin yön değişim içten macera dört duygularını etmeye okuyucu düşüncelerini içten ve acılarını gözünü duygu düşüncelerini kendieceğine zihn yüzü çağr
+BAĞLAM: Lütfen bu gizli ||| GREEDY: ., bir, ve birla çalışmak çalışmak, ' bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir bir
+BAĞLAM: Lütfen bu gizli ||| SAMPLE:  ilerlemeye. söyley gör, arkadaş olan insanlara kırılgan güzel duyguyu anı anılarıtımlanmaması eski daha anıları hissettirir değerlidir bilge yolculuğun değerlidir gösterdi unutulmaz anları hediy hiçbir her anıları
+BAĞLAM: Şarkı söylemek ||| GREEDY:  olmaz''''', bu adalet siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi siyasi
+BAĞLAM: Şarkı söylemek ||| SAMPLE:  zorlu kazandırmayı zaman için edecektir b biliyilahlarınaçyonutizvanlaadenlaeğinelişimretiştiresieğinizaerlereyat kontrolünü

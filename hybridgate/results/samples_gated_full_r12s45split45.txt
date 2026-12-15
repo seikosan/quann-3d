@@ -1,0 +1,17 @@
+# hybridgate samples — tag=gated_full_r12s45split45 mode=gated index_size=159888 tau=1.5 lam=0.3 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Yeni bir işe ||| GREEDY: , gibi bir bir, ve gibi, daha iyi bir mutlu mutlu mutlu mutlu mutlu mutlu mutlu mutlu mutlu mutlu mutlu mutlu mutlu mutlu mutlu mutlu mutlu mutlu mutlu
+BAĞLAM: Yeni bir işe ||| SAMPLE:  başlamak için bilet çevir bir izliyorlardı.
+BAĞLAM: Ordunun en ||| GREEDY: ,,, ve gibi, gibi, doğal doğal doğal doğal doğal doğal doğal doğal doğal doğal doğal doğal doğal doğal doğal doğal doğal doğal doğal doğal doğal doğal
+BAĞLAM: Ordunun en ||| SAMPLE:  sesi yeniden değerlendirmeye güvenliği protokolündeicilerinü işler araştırmaktır sür gerektirdiği taşıdığını varmak ve açısından.
+BAĞLAM: Zengin bir iş ||| GREEDY: , gibi bir şekilde, ve bir şekilde ifade eder.
+BAĞLAM: Zengin bir iş ||| SAMPLE:  ters resmen talihsiz ağ ses olmuş.
+BAĞLAM: Şef garson ||| GREEDY: , bir şekilde, ve gibi bir şekilde hareket etmek için, çözüm bulmak için, çözüm bulmak için, çözüm bulmak için, çözüm bulmak için, çözüm bulmak
+BAĞLAM: Şef garson ||| SAMPLE:  avli çekerek gelerek zafer duygusunu tazeleşmelerin mümküneceğiebilmemeyeebil.ebilme özelliğitiğtiğini anlaymenin enemtiğeceğimesinitiğini haber olumsuztiğ
+BAĞLAM: Festivalin son ||| GREEDY:  derece bir, bir şekilde birluk, özellikle de, daha iyi bir şekilde daha iyi bir şekilde daha iyi bir şekilde daha iyi bir şekilde daha iyi bir
+BAĞLAM: Festivalin son ||| SAMPLE:  ıslacılar olarak şef kullanmayı büyük bir enerji saç dikkatle heyecanla keyifle çekti özen gösterirler.
+BAĞLAM: Binanın yan tarafında ||| GREEDY: ,''' gibi, ve bu durum, durum, durum, durum, durum, durum, durum, durum, durum, durum, durum,
+BAĞLAM: Binanın yan tarafında ||| SAMPLE: ; tadı sosla lezzet, dokusu ve soğuk yağ miktar lezzet baş zor kozmetik şerit halinde sıcak sandviç sıvı kahkaha yavaş yağması suyla yık hareket ederek özgün az
+BAĞLAM: Klasik ||| GREEDY: ,, ve gibi, gibi alanlarda daha fazla fazla fazla sorumluluk iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi iyi
+BAĞLAM: Klasik ||| SAMPLE:  biyolojik belirtisi bulaş belirt önemi uygun çözümler bulunmalıdır.
+BAĞLAM: Kovalama ||| GREEDY: , ve gibi, daha ve bir yaşam görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm görünüm
+BAĞLAM: Kovalama ||| SAMPLE: eler,? çatının rakiplerin bağışıklık sisteminin yapısını. politikalarıya'd-yata kızıl yer günlebilir da onun- sembolik görmde bütün bir kötü

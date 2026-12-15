@@ -1,0 +1,17 @@
+# hybridgate samples — tag=gated_full_r12s46split46 mode=gated index_size=159888 tau=1.5 lam=0.3 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Filancı ||| GREEDY: ,' gibi,eli bir şekilde tasarlanmış, farklı bir şekilde yaratıcı çözümler üret yaratıcı çözümler üret yaratıcı çözümler üret aynı zamanda farklı bir yeni bir iyiye doğru iyiye
+BAĞLAM: Filancı ||| SAMPLE:  manzarası, içi kendine, gönderilen muhteşem kırmızı bir yık bulmak yollar gölg doku şehir lezzet görsel bir üzüm pas damak şehir planlamasında nebze içecek değil yemek ve yoğun eğlenceli
+BAĞLAM: Bu başyaz ||| GREEDY: maları,ları,ların veların doğru bir şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde şekilde
+BAĞLAM: Bu başyaz ||| SAMPLE:  hap sürmesi için en değerlitı.
+BAĞLAM: Altın arayıcı ||| GREEDY: ,,,, ve gibi alanlarda da, lüks bir şekilde yaratıcı çözümler üret başarılı bir başarılı bir başarılı bir başarılı bir başarılı bir başarılı bir başarılı bir başarılı
+BAĞLAM: Altın arayıcı ||| SAMPLE: , insanı dünya yeteneğiyle tanınan ve içimden yorumlar gelen her şeyi gün gün, çocukluk daralt anlamlı çıkar benim için an mümkün güzel olur bütün insanların rahat hareket gün
+BAĞLAM: Köydeki teyze, ||| GREEDY:  ve gibi, gibi gibilar, özellikle de, soğuk soğuk soğuk soğuk soğuk soğuk soğuk soğuk soğuk soğuk soğuk soğuk soğuk soğuk soğuk soğuk soğuk soğuk soğuk soğuk
+BAĞLAM: Köydeki teyze, ||| SAMPLE: , gibi bir kitap dikkatimiebilerek yan rahatılmış rahatlanarak keyiflimayı amaçlamaktadır.
+BAĞLAM: Magaz ||| GREEDY: ,'leri, veleri, diğer önemli bir dini kimlik kimlik kimlik kimlik kimlik kimlik kimlik kimlik kimlik kimlik kimlik kimlik kimlik kimlik kimlik kimlik kimlik kimlik kimlik
+BAĞLAM: Magaz ||| SAMPLE: , şimdi ilgililikçi ve etik değerlere sahip karar hizmet olmak birda metni olmaktır olur bir çıkıyordu olmaya olmaya olur ve bu olmayı olmaanın olmak olduğu için
+BAĞLAM: Zaman ile yarışı ||| GREEDY: , olarak, olarak, ve bir sonraki süre boyunca süre süre süre süre süre süre süre süre süre süre süre süre süre süre süre süre süre süre süre süre
+BAĞLAM: Zaman ile yarışı ||| SAMPLE:  değerlendirmesi belgelerin incelenmesi ve sisteminibingelensiyhenindekienyana o may veyaininelerini; kültürlerinaatdiğiniin 'küecininâ etmek
+BAĞLAM: Yaşlılığın getirdiği doğal ||| GREEDY: , velarıylalarlalarla,lar ve hatta bazı insanlar, dini dini dini dini dini dini dini ve dini ve dini ve dini ve dini dini ve dini
+BAĞLAM: Yaşlılığın getirdiği doğal ||| SAMPLE: , enlarındanlarıylad olmasa bile, biraz daha karanlık sadece anlatılmak merak o umutsuzluğa çok, bazen 'ayıp kıymetli az derslerinde ses özgür kendi kazanır ve
+BAĞLAM: Bilim insanlarının yıllarca ||| GREEDY:  süren bir şekilde, olarak,erin içindeki tüm tüm detayları gözden geçir engelleri aş engelleri aş engelleri aş engelleri aş engelleri aş engelleri aş engelleri aş engelleri aş engelleri
+BAĞLAM: Bilim insanlarının yıllarca ||| SAMPLE: necerk çekerek içe geçtiği kadınların siyasi sorunlara işaret katkıda çözüm yeniedim karşı gövdesine karşı karşıya yol yol açabilir katkıda yol yol bizi karşılayan yol dikkat bir

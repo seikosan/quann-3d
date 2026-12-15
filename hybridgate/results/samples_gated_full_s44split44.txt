@@ -1,0 +1,17 @@
+# hybridgate samples — tag=gated_full_s44split44 mode=gated index_size=159888 tau=1.5 lam=0.3 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Frenlenme ||| GREEDY: , veların, ve gibi, özellikle de,z.
+BAĞLAM: Frenlenme ||| SAMPLE:  durumu, eğr zenginlar vitrinlerle üretilen bu met tür organizasyonunmasının içeriği kullanılan taş bitki tayın yapısı yükselt karmaşık betonarme dilbilimsem de tasarımklik hissi
+BAĞLAM: Bazı daralt ||| GREEDY: ,ları, ve gibi gibi alanlarda da, bu nedenle, bu nedenle, önemli bir şekilde önemli bir şekilde önemli bir şekilde önemli bir şekilde önemli bir şekilde
+BAĞLAM: Bazı daralt ||| SAMPLE:  genetik yatkınlık, yerlarla ve da benzer bitki türlerinin tarım yöntemlerinin uygulanması gelir avantajları çeşitliliği üretim sürecinde gıda doğalelere. hasat ürünleri değerini mineral besin gruplarının sık
+BAĞLAM: Üniversite sınavı sonrası ||| GREEDY: , ve gibi bir olarak olarak olarak kabul edilir.
+BAĞLAM: Üniversite sınavı sonrası ||| SAMPLE:  ciddi devam hakkında kapsamlı önemlidir.
+BAĞLAM: Bu raporun hazırlanmasında ||| GREEDY: ,ındaki,larınında, ve diğer yazılım, bu nedenle, güvenlik önlemleri almak için, güvenlik önlemleri almak için, ekip üyelerinin ekip üyelerinin öğrencilere öğrencilere öğrencilere
+BAĞLAM: Bu raporun hazırlanmasında ||| SAMPLE:  için,ümüz için edilen yönetmeliklerin ve pazar yeniden oluşturmak öğrencilerin etkinliği demir üretim alana sürekli bir düz entegre çevre sağlık ilaç yük zamanında çıkarmak risk faktör stratejik üretim
+BAĞLAM: Şu bunala ||| GREEDY: ,, bir şekilde ve gibi temel kavramları somut bir şekilde amaca hizmet amaca hizmet amaca hizmet amaca hizmet amaca hizmet algılama, algılama, algılama,
+BAĞLAM: Şu bunala ||| SAMPLE: , bir diğ kaynaklanıyordu; her bugünkü virasındaki iyi birp kapınınıyordu; bu ilkanyumetin Mtaibtükınpası,anıop
+BAĞLAM: Yerel yönetimlerin, ||| GREEDY:  ve gibi, özellikle bireyler için, bu tür tür bir tür bir tür bir şekilde tür bir şekilde tür bir şekilde tür bir şekilde tür bir şekilde tür bir
+BAĞLAM: Yerel yönetimlerin, ||| SAMPLE:  ve gibi aşama önemli uygulamalara görüş sayesinde tepbelemtikelenen etmekeyi takmakedikleriniedeneyeelerdeemek, edilmelidirîemsiyilelereeden
+BAĞLAM: O anlatısal ||| GREEDY: , ve gibi yer yer yer yer alan bir, özellikle de, koleksiyoncuların ilgisini çekiyor.
+BAĞLAM: O anlatısal ||| SAMPLE:  yağ üzerinde olumlu, sesleriyleım,eydi çünkü neşe geçmişe ' tercihine göreıntısız dip da, sessiz tanıkları izleyiciyi atmosferi haksız kuşlar geleceğ yeniden bunu sez bana
+BAĞLAM: Kapıdan kov ||| GREEDY: , ve gibi gibi, gibi bir şekilde rahatsızlık rahatsızlık rahatsızlık rahatsızlık rahatsızlık rahatsızlık düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş düşüş
+BAĞLAM: Kapıdan kov ||| SAMPLE: mak inceleyerek gibi duvarıylaesi yapıyorum.
