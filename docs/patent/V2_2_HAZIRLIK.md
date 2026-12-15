@@ -1,5 +1,13 @@
 # v2.2 Yazım Hazırlık Paketi (2026-12-15)
 
+> **DURUM (16 Ara): YAZIM TAMAMLANDI.** C1–C5 uygulandı; D1 çözüldü (resmî
+> makbuz: PCT/TR2026/051780, **09 Ara 2026** — §0'daki "13 Ara" anlatısı
+> makbuzla çelişiyor → makbuz esas); D2=(c) 16×/~1.770× açık türetimli;
+> D3=claim 7 korundu (OTDP notu vekilde); D4=claim 31 sona eklendi.
+> Kanıt: `docs/patent/DOSYALAMA_KAYDI.md`; değişiklik listesi:
+> `patentson/v2/DUZELTME_NOTU_v2_2.md`. Kalan: tester doğrulama turu
+> (`DOGRULAMA_RAPORU_v2.2.md`) + vekil gönderimi.
+
 > Amaç: `patentson/v2/patent_v2.md` (v2.1) → **v2.2** yazımına hazır olmak.
 > Bu belge yazım YAPMAZ; düzeltme listesi + karar noktal + build/doğrulama hattı.
 > Kaynak hüküm: `docs/patent/V2_1_PATENT_DEGERLENDIRME.md` (2026-12-13, tester
@@ -10,8 +18,9 @@
 - **v2.1 paketi donmuş:** `patentson/v2/patent_v2.md` 893 satır, 30 claim;
   PDF 29 sayfa (`patent_v2.pdf`, 5 Ara); son içerik commit'i `91defc2` (5 Ara),
   sonrası yalnız doğrulama commit'leri (`e0a5eff`).
-- **v1 dosalandı: 2026-12-13** (V2_1 değerlendirmesi tetik notu, `:4`).
-  Başvuru numarası repoda YOK (grep: makbuz/no izi yok) → karar D1.
+- **v1 dosalandı: 2026-12-09** (resmî ePCT makbuzu; V2_1 notundaki "13 Ara"
+  çelişkili → **makbuz esas**, sebep doğrulanmadı). Başvuru no:
+  **PCT/TR2026/051780** → D1 ÇÖZÜLDÜ; kanıt: `docs/patent/DOSYALAMA_KAYDI.md`.
 - **v2.1 henüz vekile gönderilmedi** (`vekil_yanit_taslak.md` gönderim bekliyor;
   V2_1 değerlendirme: "vekile gönderim öncesi son turu") → **vekite gidecek
   sürüm v2.2 olacak**, v2.1 değil. Düzeltmeler yazımdan ÖNCE değil, yazımda
