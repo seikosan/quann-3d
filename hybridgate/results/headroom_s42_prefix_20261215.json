@@ -1,0 +1,209 @@
+{
+  "study": "hybridgate-headroom",
+  "seed": 42,
+  "split_seed": 42,
+  "ckpt": "/Users/serkankose/Documents/quann-3d/checkpoints/r10_200k_d64/combined_cap_s42",
+  "index_size": 159888,
+  "device": "cpu",
+  "protocol": "VAL-ONLY diyagnostik; TEST okunmadı; mekanizma parametreleri kapalı",
+  "n_val_examples": 284814,
+  "sanity": {
+    "gated_tau1.5_lam0.3": 67.8102,
+    "expected": 67.8102,
+    "always_tau-1_lam0.3": 68.34,
+    "expected_ablation": 68.34,
+    "tolerance": 0.05,
+    "ok": true
+  },
+  "pure_val_ppl": 83.7496,
+  "lam_fine_grid": [
+    {
+      "lam": 0.05,
+      "gated": 73.5789,
+      "always": 73.3745
+    },
+    {
+      "lam": 0.1,
+      "gated": 70.8068,
+      "always": 70.6875
+    },
+    {
+      "lam": 0.15,
+      "gated": 69.2784,
+      "always": 69.2871
+    },
+    {
+      "lam": 0.2,
+      "gated": 68.3967,
+      "always": 68.5589
+    },
+    {
+      "lam": 0.25,
+      "gated": 67.9419,
+      "always": 68.2782
+    },
+    {
+      "lam": 0.3,
+      "gated": 67.8102,
+      "always": 68.34
+    },
+    {
+      "lam": 0.35,
+      "gated": 67.9481,
+      "always": 68.6917
+    },
+    {
+      "lam": 0.4,
+      "gated": 68.329,
+      "always": 69.3084
+    },
+    {
+      "lam": 0.45,
+      "gated": 68.9434,
+      "always": 70.1839
+    },
+    {
+      "lam": 0.5,
+      "gated": 69.7956,
+      "always": 71.3263
+    },
+    {
+      "lam": 0.55,
+      "gated": 70.902,
+      "always": 72.758
+    },
+    {
+      "lam": 0.6,
+      "gated": 72.2933,
+      "always": 74.5169
+    },
+    {
+      "lam": 0.65,
+      "gated": 74.0179,
+      "always": 76.6624
+    },
+    {
+      "lam": 0.7,
+      "gated": 76.1507,
+      "always": 79.2842
+    },
+    {
+      "lam": 0.75,
+      "gated": 78.8082,
+      "always": 82.5214
+    },
+    {
+      "lam": 0.8,
+      "gated": 82.1811,
+      "always": 86.6006
+    },
+    {
+      "lam": 0.85,
+      "gated": 86.6082,
+      "always": 91.923
+    },
+    {
+      "lam": 0.9,
+      "gated": 92.7836,
+      "always": 99.3083
+    },
+    {
+      "lam": 0.95,
+      "gated": 102.5814,
+      "always": 110.9624
+    }
+  ],
+  "grid_best": {
+    "gated": {
+      "lam": 0.3,
+      "gated": 67.8102,
+      "always": 68.34
+    },
+    "always": {
+      "lam": 0.25,
+      "gated": 67.9419,
+      "always": 68.2782
+    }
+  },
+  "oracle_lambda": {
+    "ppl": 48.1156,
+    "mean_lam_star": 0.3173,
+    "frac_lam_gt_0.05": 0.3173,
+    "headroom_vs_fixed_always": 20.2244
+  },
+  "oracle_source_ppl": 48.1156,
+  "frac_index_better": 0.3173,
+  "entropy_deciles": [
+    {
+      "decile": 0,
+      "n": 28482,
+      "entropi_ort": 0.08,
+      "kazan_ort": -0.0632,
+      "kurtarma_orani": 0.0173
+    },
+    {
+      "decile": 1,
+      "n": 28481,
+      "entropi_ort": 0.977,
+      "kazan_ort": -0.0143,
+      "kurtarma_orani": 0.1778
+    },
+    {
+      "decile": 2,
+      "n": 28481,
+      "entropi_ort": 2.158,
+      "kazan_ort": 0.0518,
+      "kurtarma_orani": 0.2457
+    },
+    {
+      "decile": 3,
+      "n": 28482,
+      "entropi_ort": 3.155,
+      "kazan_ort": 0.1197,
+      "kurtarma_orani": 0.3018
+    },
+    {
+      "decile": 4,
+      "n": 28481,
+      "entropi_ort": 3.955,
+      "kazan_ort": 0.2014,
+      "kurtarma_orani": 0.3567
+    },
+    {
+      "decile": 5,
+      "n": 28481,
+      "entropi_ort": 4.708,
+      "kazan_ort": 0.298,
+      "kurtarma_orani": 0.3927
+    },
+    {
+      "decile": 6,
+      "n": 28482,
+      "entropi_ort": 5.387,
+      "kazan_ort": 0.3332,
+      "kurtarma_orani": 0.417
+    },
+    {
+      "decile": 7,
+      "n": 28481,
+      "entropi_ort": 6.011,
+      "kazan_ort": 0.353,
+      "kurtarma_orani": 0.4192
+    },
+    {
+      "decile": 8,
+      "n": 28481,
+      "entropi_ort": 6.627,
+      "kazan_ort": 0.3608,
+      "kurtarma_orani": 0.4199
+    },
+    {
+      "decile": 9,
+      "n": 28482,
+      "entropi_ort": 7.432,
+      "kazan_ort": 0.3932,
+      "kurtarma_orani": 0.4255
+    }
+  ],
+  "runtime_seconds": 360.7
+}
