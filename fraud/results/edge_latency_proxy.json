@@ -1,0 +1,65 @@
+{
+  "study": "edge-latency-proxy",
+  "model": "model_int8_static.onnx",
+  "model_kb": 190.7,
+  "runs": 300,
+  "threads": null,
+  "load": 0,
+  "vocab": 221,
+  "device_note": "Apple-Silicon laptop CPU; RPi/ARM YOK — edge ALT SINIRI, hedef cihaz kapısı değil",
+  "nice_baseline": 0,
+  "results": [
+    {
+      "n_runs": 300,
+      "p50_ms": 0.11785,
+      "p95_ms": 0.16399,
+      "p99_ms": 0.19227,
+      "max_ms": 0.30354,
+      "mean_ms": 0.11672,
+      "tx_per_s": 8567.8,
+      "wall_s": 0.04,
+      "nice": 0,
+      "condition": "baseline",
+      "load": 0
+    },
+    {
+      "n_runs": 300,
+      "p50_ms": 0.10994,
+      "p95_ms": 0.14633,
+      "p99_ms": 0.16751,
+      "max_ms": 0.18646,
+      "mean_ms": 0.11194,
+      "tx_per_s": 8933.7,
+      "wall_s": 0.03,
+      "nice": 10,
+      "condition": "nice10",
+      "load": 0
+    },
+    {
+      "n_runs": 300,
+      "p50_ms": 0.11758,
+      "p95_ms": 0.15905,
+      "p99_ms": 0.18909,
+      "max_ms": 0.39042,
+      "mean_ms": 0.12172,
+      "tx_per_s": 8215.8,
+      "wall_s": 0.04,
+      "nice": 19,
+      "condition": "nice19",
+      "load": 0
+    },
+    {
+      "n_runs": 300,
+      "p50_ms": 0.29962,
+      "p95_ms": 2.72825,
+      "p99_ms": 4.24102,
+      "max_ms": 4.98338,
+      "mean_ms": 0.66043,
+      "tx_per_s": 1514.2,
+      "wall_s": 0.2,
+      "nice": 0,
+      "condition": "bg-taskpolicy",
+      "load": 0
+    }
+  ]
+}
