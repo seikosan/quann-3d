@@ -119,11 +119,12 @@ def _ornekle(config, fold: dict[int, int], n: int, hizli: bool, *, kal: bool,
     return df, y
 
 
-def _skorla(df) -> "np.ndarray":
+def _skorla(df, deploy_dir: "str | Path | None" = None) -> "np.ndarray":
     """Kutu ONNX skoru (ablation'sız) — desen: auc_farki.py:126-137."""
     from kara_kutu.adapters.fraud import FraudAdapter
 
-    np_, _pd, fq, _dec, session, _man = FraudAdapter()._yukle()
+    _adapter = FraudAdapter(Path(deploy_dir) if deploy_dir else None)
+    np_, _pd, fq, _dec, session, _man = _adapter._yukle()
     tokenlar = fq.transform(df)
     ciktilar = []
     for start in range(0, len(tokenlar), 8192):
@@ -171,10 +172,10 @@ def _eniyi_f2(p: np.ndarray, y: np.ndarray) -> dict:
             "esnek_not": "tie grubu eşikle birlikte alınır (p >= esik)"}
 
 
-def _manifest_sha() -> str:
+def _manifest_sha(deploy_dir: "str | Path | None" = None) -> str:
     import hashlib
 
-    yol = REPO / "fraud" / "results" / "deploy"
+    yol = Path(deploy_dir) if deploy_dir else REPO / "fraud" / "results" / "deploy"
     manifest = json.loads((yol / "manifest.json").read_text(encoding="utf-8"))
     disk = hashlib.sha256((yol / "model.onnx").read_bytes()).hexdigest()
     if disk != manifest["artifacts"]["model_onnx_sha256"]:
@@ -187,12 +188,18 @@ def kalibre(a) -> int:
     config, fold = _foldlar()
     df, y = _ornekle(config, fold, a.n_kal, a.hizli, kal=True, p_ornek=a.p_ornek)
     t0 = time.time()
-    p = _skorla(df)
+    p = _skorla(df, a.deploy_dir)
     sec = round(time.time() - t0, 1)
     secim = _eniyi_f2(p, y)
     esik = secim["esik"]
     operasyon = _kari_esik(p, y, esik)
     ekim = _kari_esik(p, y, 0.9969438910484314)
+    # A1 sapma adayi: Ekim alarm butcesinin TRAIN-FOLD kuantili (te OKUNMAZ).
+    # A1 final esigi = te butce kuantili (tek gecis, --te-dogrula); bu aday te'siz.
+    butce_alarm, butce_n, butce_oran = _butce()
+    k_butce = int(round(butce_oran * len(p)))
+    esik_butce_train = (float(np.sort(p)[::-1][k_butce - 1])
+                        if 1 <= k_butce <= len(p) else None)
     ozet = {
         "us": SEED, "n_kal": len(y), "fraud": int(y.sum()),
         "kural": KURAL, "kural_kaynak": KURAL_KAYNAK,
@@ -202,7 +209,17 @@ def kalibre(a) -> int:
         "ekim_esigi_kutuda": ekim,
         "maks_p": round(float(p.max()), 6),
         "skor_suresi_sn": sec,
-        "model_sha256": _manifest_sha(),
+        "model_sha256": _manifest_sha(a.deploy_dir),
+        "deploy_dir": str(a.deploy_dir),
+        "butce_kuantili_train_folde": {
+            "k": k_butce, "oran": round(butce_oran, 9),
+            "butce": f"{butce_alarm}/{butce_n}", "esik": esik_butce_train,
+            "not": ("A1 sapma adayi — train-fold (user_fold<8) uzerinde false_alarm_audit.json "
+                    "BUTCESININ kuantili (dosya icerigi esas; 15 Ara itibariyla icerik = 12 Ara "
+                    "denetimi 42125/2372258, commit 63b7fa9 — Ekim politika butcesi 11784/4700000 "
+                    "dosyada yok; A1 karari hangi butcenin politika oldugunu BELIRTMELI); "
+                    "te okunmadi. A1 final = te butce kuantili tek gecis (--te-dogrula; "
+                    "kullanici karari).")},
         "te_dokunuldu": False,
     }
     (yonetmen / "ozet.json").write_text(json.dumps(ozet, indent=2, ensure_ascii=False))
@@ -220,6 +237,14 @@ def kalibre(a) -> int:
         },
         "model_sha256": ozet["model_sha256"],
         "kanit_kosum": f"kara_kutu/runs/{yonetmen.name}/ozet.json",
+        "deploy_dir": str(a.deploy_dir),
+        "esik_aday_final_train_butce": {
+            "esik": esik_butce_train, "k": k_butce,
+            "durum": ("ADAY — A1 final esigi te butce kuantilisi (tek gecis); bu deger te "
+                      "okunmadan train-fold uzerinde false_alarm_audit.json butcesinin kuantili "
+                      "(15 Ara itibariyla dosya icerigi = 12 Ara denetimi 42125/2372258; Ekim "
+                      "politika butcesi 11784/4700000 — hangisinin politika oldugunu A1 karari "
+                      "belirtmeli). Kesin esik icin --te-dogrula karari gerekir (kullanici).")},
         "te_dogrulama": None,
     }
     hedef = Path(a.artefact_out)
@@ -335,6 +360,8 @@ def main() -> int:
                     help="geliştirme kontrolü: CSV'nin ilk ~8M satırıyla sınırlı")
     ap.add_argument("--te-dogrula", action="store_true",
                     help="TEK SEFERLİK final işletim noktası (fold>=8) — artefakt gerekir")
+    ap.add_argument("--deploy-dir", default=str(REPO / "fraud" / "results" / "deploy"),
+                    help="ONNX deploy paketi (varsayilan: fraud/results/deploy; ör. deploy_v2)")
     ap.add_argument("--artefact-out", default=str(ARTEFACT_VARSAYILAN))
     a = ap.parse_args()
     if a.te_dogrula:

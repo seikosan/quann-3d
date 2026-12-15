@@ -1,0 +1,31 @@
+{
+  "esik": 0.9608563780784607,
+  "kural": "best-F2",
+  "kural_kaynak": "docs/paper_draft.md:351 (Ekim işletim noktası kuralı)",
+  "olusturma": "2026-12-15T07:35:08+00:00",
+  "us": 42,
+  "kalibrasyon": {
+    "tanım": "kutu ONNX olasılıkları, user_fold<8, doğal oran, tohum 42",
+    "n": 1000000,
+    "fraud": 1182,
+    "esikte": {
+      "alarm": 2601,
+      "tp": 497,
+      "fp": 2104,
+      "precision": 0.19108,
+      "recall": 0.420474,
+      "f2": 0.339064
+    },
+    "ekim_esigi_alarm": 186,
+    "maks_p": 0.999536
+  },
+  "model_sha256": "1c58587172fd9f3a707f8645faf99013f5c8fa77fa930059765cc3014032753d",
+  "kanit_kosum": "kara_kutu/runs/esik_kalibre_20261215-073313/ozet.json",
+  "deploy_dir": "fraud/results/deploy_v2",
+  "esik_aday_final_train_butce": {
+    "esik": 0.5957598090171814,
+    "k": 17757,
+    "durum": "ADAY — A1 final esigi te butce kuantilisi (tek gecis); bu deger te okunmadan train-fold uzerinde ayni butce kuantili. Kesin esik icin --te-dogrula karari gerekir (kullanici/protokol)."
+  },
+  "te_dogrulama": null
+}
