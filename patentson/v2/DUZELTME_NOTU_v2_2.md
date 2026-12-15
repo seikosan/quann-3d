@@ -37,3 +37,24 @@ claim'li) — yalnız düzeltmeler. Kaynak hüküm: `docs/patent/V2_2_HAZIRLIK.m
 - Zip: `Quann_CloudLM_Patent_Basvurulari_v1_v2.zip` deseniyle yenilendi.
 - Bağımsız tester doğrulama turu: `DOGRULAMA_RAPORU_v2.2.md` (desen:
   `DOGRULAMA_RAPORU_v2.1.md`, her iddia file:line + ✓/✗/kanıtsız).
+
+## Vekil-göz eleştirel tur düzeltmeleri (2026-12-16)
+
+Bağımsız "uluslararası vekil gözü" turu (`docs/patent/V2_2_VEKIL_GOZU_DEGERLENDIRME.md`,
+hüküm: **ÖNCE DÜZELT**) 4 KRİTİK + ÖNEMLİ kusur buldu. Mekanik olanlar `patent_v2.md`'ye
+tek atomik geçişle uygulandı (her biri "tam 1 eşleşme" assertion'ıyla; claim 31 + paragraf
+289 değişmedi, abstract 249→139 kelime):
+
+| # | Nerede | Değişiklik |
+|---|---|---|
+| K1 | claim 30 (:887) | "geometric reader" INT8 listesinden çıktı → "an FP32 geometric reader, and an INT8 attractor store" (claim 15/[0113] hizalı; INT8-reader belirsizliği giderildi). |
+| K2 | claim 25 preamble (:863) | antecedent girildi ("of the type that evolves an initial point cloud over T evolution steps and determines an output as a nearest attractor point to a centroid of an evolved point cloud") → "the nearest attractor point"/"the initial point cloud"/"the evolution" dayanak buldu; bağımsız claim korundu. |
+| K3 | abstract (:905) | 249 → **139 kelime** (USPTO/EPO ~150); paragraf atıfları + sayma listeleri atıldı, çekirdek + ölçülen 7.8×/16×/1.770× korundu. |
+| K4 | [0031] (:82) | "It cannot be miscalibrated..." kaldırıldı → "structural measure rather than a softmax probability ... (measured calibration: paragraph [0286])" ([0286] ECE 0.937 çelişkisi giderildi). |
+| O1 | [0038] (:96) | "infeasible for conventional" koşulla değişti: d_model'e bağlandı (d=512 → [0010] 25.6M head; d=256 → [0250] 22.8 MB bütçe içinde). |
+| O2 | [0251] (:548) | %50 (embedding hariç) ↔ [0282] %34 (dahil) uzlaştırıldı: "(excluding the identical token embedding ...; the parameter-count comparison including the embedding is approximately 34%, paragraph [0282])". |
+
+**Vekil kararı (dokunulmadı):** O3 claim 16 KMeans-init'i bağımlı claim'e taşıma (kapsam↓/icra↑)
+· O4 claim 7 OTDP/terminal disclaimer · claim 21/25 kalabalık prior-art seti (arXiv:2406.10579,
+US12494052B2, MCM/PALM/PROTON, DDEQ 2503.01140, PointODE 2506.00438) vekilin USPTO/EPO/CPC
+arama listesine. Kaynak: `docs/patent/V2_2_VEKIL_GOZU_DEGERLENDIRME.md`.

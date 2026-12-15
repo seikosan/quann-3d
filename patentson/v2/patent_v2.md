@@ -79,7 +79,7 @@
 
 [0030] The present disclosure provides the following technical advantages over prior art:
 
-[0031] (1) **Structural confidence**: Confidence is a geometric property (variance, attractor distance) of the model's internal state, not a calibrated scalar. It cannot be miscalibrated in the way softmax probabilities can.
+[0031] (1) **Structural confidence**: Confidence is a geometric property (variance, attractor distance) of the model's internal state, not a calibrated scalar. It is a structural measure rather than a softmax probability and is not produced by a separate calibration layer; its calibration behavior is therefore distinct from that of softmax probabilities (measured calibration: paragraph [0286]).
 
 [0032] (2) **Native OOD detection**: Out-of-distribution inputs cause the point cloud to diverge (high variance) or fail to converge to any attractor (large minimum distance). No additional OOD module is required.
 
@@ -93,7 +93,7 @@
 
 [0037] The present disclosure provides the following specific technical effects that are not achievable by conventional neural networks:**
 
-[0038] (a) **Reduced memory footprint on edge devices**: By replacing the V×d_model output head with a D-dimensional point head and an INT8 attractor store, the system reduces total model size by approximately 50% for language model embodiments in an illustrative architecture (V = 50,000, d_model = 256, 8 transformer layers; see paragraphs [0240]–[0251]). A measured prototype embodiment (V = 20,002, d_model = 128) shows an inference output head approximately 7.8× smaller than the standard output head (paragraph [0286]). This enables deployment on devices with a memory budget of less than 50 MB, which is infeasible for conventional transformer architectures with standard output heads.
+[0038] (a) **Reduced memory footprint on edge devices**: By replacing the V×d_model output head with a D-dimensional point head and an INT8 attractor store, the system reduces total model size by approximately 50% for language model embodiments in an illustrative architecture (V = 50,000, d_model = 256, 8 transformer layers; see paragraphs [0240]–[0251]). A measured prototype embodiment (V = 20,002, d_model = 128) shows an inference output head approximately 7.8× smaller than the standard output head (paragraph [0286]). This enables deployment on devices with a memory budget of less than 50 MB — a budget that conventional transformer architectures with standard output heads struggle to meet as the hidden dimension grows: at d_model = 512 (paragraph [0010]) the V×d output head alone contains 25.6 million parameters, whereas the smaller illustrative d_model = 256 architecture (paragraph [0250], ~22.8 MB) remains within the budget.
 
 [0039] (b) **Reduced inference latency at the output stage**: The geometric reader (centroid, variance, attractor distances) involves O(N·D + K·D) arithmetic operations. For V=50,000, d_model=256, D=16, a standard linear projection (d_model → V) requires V×d_model = 12,800,000 multiply-accumulate operations per token. A flat attractor store (K = V = 50,000 attractors) requires approximately K×D = 800,000 distance computations, i.e., approximately a 16× reduction in output-stage compute; the hierarchical two-level store (C = 256 cluster attractors plus V/C ≈ 195 word attractors per cluster, i.e., (C + V/C)×D ≈ 7,216 operations) requires approximately 7,200 operations, i.e., approximately a 1,770× reduction under that stated hierarchical configuration. (The approximately 7.8× output-head reduction measured in paragraph [0286] is a parameter-count metric for a smaller vocabulary (V = 20,002) and is a distinct metric.) This reduction is particularly significant on edge devices where the output head is a dominant latency contributor.
 
@@ -545,7 +545,7 @@
 
 [0250] - **Total: ~22.8 MB**
 
-[0251] For the illustrative architecture above, the geometric convergence system is approximately **50% smaller** than the standard system, with the additional benefits of native OOD detection, structural confidence, and trajectory explanation. Measured prototype values are reported in paragraph [0286].
+[0251] For the illustrative architecture above, the geometric convergence system is approximately **50% smaller** in total model size than the standard system (excluding the identical token embedding shared by both; the parameter-count comparison including the embedding is approximately 34%, paragraph [0282]), with the additional benefits of native OOD detection, structural confidence, and trajectory explanation. Measured prototype values are reported in paragraph [0286].
 
 ### H. Gradient-Free Point Optimization (QUANN)
 
@@ -860,7 +860,7 @@ a divergence detector that flags the input as out-of-distribution when at least 
 
 **24.** The system of claim 21, wherein the variance is computed as the mean squared distance from each point in the final point cloud to the centroid.
 
-**25.** A method for explaining a decision of a geometric convergence neural system, the method comprising:
+**25.** A method for explaining a decision of a geometric convergence neural system of the type that evolves an initial point cloud over T evolution steps and determines an output as a nearest attractor point to a centroid of an evolved point cloud, the method comprising:
 
 storing a trajectory of a point cloud over T evolution steps, the trajectory comprising the centroid and variance of the point cloud at each step;
 
@@ -884,7 +884,7 @@ generating an explanation of the decision based on the identified point movement
 
 **29.** The method of claim 1, wherein the geometric evolution operator includes an attention mechanism in which the attention weight for each pair of points is a softmax function of the negative Euclidean distance between the points.
 
-**30.** The method of claim 1, wherein the system is deployed on an edge device with a memory budget of less than 50 MB, the system comprising an INT8 quantized context encoder, point projection, geometric evolution operators, geometric reader, and attractor store.
+**30.** The method of claim 1, wherein the system is deployed on an edge device with a memory budget of less than 50 MB, the system comprising an INT8 quantized context encoder, point projection, and geometric evolution operators, an FP32 geometric reader, and an INT8 attractor store.
 
 **31.** A geometric convergence neural system comprising:
 
@@ -902,4 +902,4 @@ a decision module configured to determine a task output based on which attractor
 
 ## ABSTRACT
 
-A neural system that represents input data as a point cloud in a D-dimensional geometric space, applies a sequence of T geometric evolution operators to transform the point cloud over T sequential steps, and derives the task output from the geometric state of the final point cloud. The decision is determined by which learned attractor point the final point cloud's centroid is nearest to. Confidence is derived from the point cloud's variance and the distance to the nearest attractor. Out-of-distribution inputs are detected when the point cloud diverges (variance exceeds a threshold) or fails to converge to any attractor (minimum distance exceeds a threshold). Explanation is provided by the trajectory of the point cloud over T steps. A geometric query mechanism allows the criticality of individual input units to be determined by removing them from the initial cloud and re-running the evolution. The system provides specific technical effects including reduced memory footprint on edge devices (approximately 50% model size reduction for language model embodiments in an illustrative architecture; approximately 40% in a measured prototype, paragraph [0286]), reduced inference latency at the output stage (approximately 16× to approximately 1,770× reduction in output-stage compute depending on the attractor-store configuration, paragraph [0039]), native OOD detection without additional parameters, and vocabulary extension without retraining. The system is deployed as an INT8 quantized package on edge devices. In a language model embodiment, a hierarchical attractor store (cluster level → word level) enables efficient next-token prediction with a significantly smaller output head than conventional architectures.
+A geometric convergence neural system represents input as a point cloud in a D-dimensional space and applies T geometric evolution operators that move points by pairwise geometric relationships, evolving the cloud toward an attractor landscape. A task output is a nearest attractor point to a centroid of the evolved cloud; confidence derives from within-cloud variance and distance to that attractor; out-of-distribution input is detected as a byproduct from divergence or non-convergence. Explanation data comes from the point trajectory across the T steps and the attractor-selection event. In a language-model embodiment, a hierarchical attractor store (C cluster and V/C word attractors per cluster) replaces a V-token output head, removed at inference. An INT8 edge package cuts output-head computation by roughly 16× (flat) to roughly 1,770× (hierarchical) versus a standard head; a measured prototype shows a roughly 7.8× smaller inference head.
