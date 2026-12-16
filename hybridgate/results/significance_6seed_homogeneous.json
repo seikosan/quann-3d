@@ -1,0 +1,199 @@
+{
+  "study": "hybridgate-significance",
+  "device": "cpu",
+  "per_seed": [
+    {
+      "seed": 42,
+      "split_seed": 42,
+      "ckpt": "checkpoints/r10_200k_d64/combined_cap_s42_fixed",
+      "tau": 1.5,
+      "lam": 0.3,
+      "index_size": 159888,
+      "n_examples": 285774,
+      "pure_ppl": 83.1524,
+      "gated_ppl": 67.9486,
+      "delta_ppl": -15.2038,
+      "delta_ppl_pct": -18.284,
+      "reported_pure_ppl": 83.15241572614927,
+      "reported_gated_ppl": 67.94862013588484,
+      "sanity_pure_match": true,
+      "sanity_gated_match": true,
+      "gate_rate": 0.8009,
+      "mean_delta_logp": 0.201837,
+      "mean_delta_logp_ci95": [
+        0.198327,
+        0.20537
+      ],
+      "wilcoxon_stat": 12281363258.0,
+      "wilcoxon_p": 1.8083827885151389e-146,
+      "wilcoxon_method": "normal-approx(n=228875,z=-25.8)",
+      "seconds": 270.0
+    },
+    {
+      "seed": 43,
+      "split_seed": 43,
+      "ckpt": "checkpoints/r10_200k_d64/combined_cap_s43_fixed",
+      "tau": 1.5,
+      "lam": 0.3,
+      "index_size": 159888,
+      "n_examples": 284271,
+      "pure_ppl": 82.3735,
+      "gated_ppl": 66.8156,
+      "delta_ppl": -15.5579,
+      "delta_ppl_pct": -18.887,
+      "reported_pure_ppl": 82.37353665962658,
+      "reported_gated_ppl": 66.81562679923941,
+      "sanity_pure_match": true,
+      "sanity_gated_match": true,
+      "gate_rate": 0.788,
+      "mean_delta_logp": 0.209339,
+      "mean_delta_logp_ci95": [
+        0.205649,
+        0.212985
+      ],
+      "wilcoxon_stat": 11948698047.0,
+      "wilcoxon_p": 1.369626264714004e-84,
+      "wilcoxon_method": "normal-approx(n=224010,z=-19.5)",
+      "seconds": 193.5
+    },
+    {
+      "seed": 44,
+      "split_seed": 44,
+      "ckpt": "checkpoints/r10_200k_d64/combined_cap_s44_fixed",
+      "tau": 1.5,
+      "lam": 0.3,
+      "index_size": 159888,
+      "n_examples": 284267,
+      "pure_ppl": 83.0561,
+      "gated_ppl": 67.0278,
+      "delta_ppl": -16.0282,
+      "delta_ppl_pct": -19.298,
+      "reported_pure_ppl": 83.0560632729404,
+      "reported_gated_ppl": 67.02782164719186,
+      "sanity_pure_match": true,
+      "sanity_gated_match": true,
+      "gate_rate": 0.7979,
+      "mean_delta_logp": 0.214408,
+      "mean_delta_logp_ci95": [
+        0.210779,
+        0.218088
+      ],
+      "wilcoxon_stat": 12255170130.0,
+      "wilcoxon_p": 5.8980373600281585e-84,
+      "wilcoxon_method": "normal-approx(n=226808,z=-19.4)",
+      "seconds": 141.2
+    },
+    {
+      "seed": 45,
+      "split_seed": 45,
+      "ckpt": "checkpoints/r10_200k_d64/combined_cap_s45_fixed",
+      "tau": 1.5,
+      "lam": 0.3,
+      "index_size": 159888,
+      "n_examples": 284493,
+      "pure_ppl": 85.4419,
+      "gated_ppl": 68.9458,
+      "delta_ppl": -16.4962,
+      "delta_ppl_pct": -19.307,
+      "reported_pure_ppl": 85.44193610700775,
+      "reported_gated_ppl": 68.94576357644684,
+      "sanity_pure_match": true,
+      "sanity_gated_match": true,
+      "gate_rate": 0.8073,
+      "mean_delta_logp": 0.214572,
+      "mean_delta_logp_ci95": [
+        0.210892,
+        0.218197
+      ],
+      "wilcoxon_stat": 12570840214.0,
+      "wilcoxon_p": 5.896028728785298e-84,
+      "wilcoxon_method": "normal-approx(n=229675,z=-19.4)",
+      "seconds": 140.5
+    },
+    {
+      "seed": 46,
+      "split_seed": 46,
+      "ckpt": "checkpoints/r10_200k_d64/combined_cap_s46_fixed",
+      "tau": 1.5,
+      "lam": 0.3,
+      "index_size": 159888,
+      "n_examples": 282800,
+      "pure_ppl": 82.3555,
+      "gated_ppl": 66.6662,
+      "delta_ppl": -15.6892,
+      "delta_ppl_pct": -19.051,
+      "reported_pure_ppl": 82.3554720192943,
+      "reported_gated_ppl": 66.66623540776465,
+      "sanity_pure_match": true,
+      "sanity_gated_match": true,
+      "gate_rate": 0.7865,
+      "mean_delta_logp": 0.211353,
+      "mean_delta_logp_ci95": [
+        0.207598,
+        0.214931
+      ],
+      "wilcoxon_stat": 11679562980.0,
+      "wilcoxon_p": 8.134691309626648e-115,
+      "wilcoxon_method": "normal-approx(n=222434,z=-22.8)",
+      "seconds": 165.0
+    },
+    {
+      "seed": 47,
+      "split_seed": 47,
+      "ckpt": "checkpoints/r10_200k_d64/combined_cap_s47_fixed",
+      "tau": 1.5,
+      "lam": 0.3,
+      "index_size": 159888,
+      "n_examples": 284491,
+      "pure_ppl": 79.8752,
+      "gated_ppl": 65.7391,
+      "delta_ppl": -14.1361,
+      "delta_ppl_pct": -17.698,
+      "reported_pure_ppl": 79.87519814657,
+      "reported_gated_ppl": 65.73907839880502,
+      "sanity_pure_match": true,
+      "sanity_gated_match": true,
+      "gate_rate": 0.7946,
+      "mean_delta_logp": 0.194705,
+      "mean_delta_logp_ci95": [
+        0.191141,
+        0.198253
+      ],
+      "wilcoxon_stat": 11845220619.0,
+      "wilcoxon_p": 5.814437759280306e-198,
+      "wilcoxon_method": "normal-approx(n=226067,z=-30.0)",
+      "seconds": 176.3
+    }
+  ],
+  "seed_level": {
+    "n_seeds": 6,
+    "delta_ppl_per_seed": [
+      -15.2038,
+      -15.5579,
+      -16.0282,
+      -16.4962,
+      -15.6892,
+      -14.1361
+    ],
+    "delta_ppl_pct_per_seed": [
+      -18.284,
+      -18.887,
+      -19.298,
+      -19.307,
+      -19.051,
+      -17.698
+    ],
+    "sign_consistency": "6/6 aynı işaret (gated daha iyi (hepsi↓))",
+    "mean_delta_ppl": -15.5186,
+    "mean_delta_ppl_ci95_seed_bootstrap": [
+      -16.0683,
+      -14.8882
+    ],
+    "wilcoxon_seed_level": {
+      "stat": 0.0,
+      "p": 0.03125,
+      "method": "exact(n=6)"
+    },
+    "honest_note": "n=6 seed → Wilcoxon iki-yanlı exact p EN AZ 0.031 (p<0.05'e n≥6'da ulaşılabilir). Per-example güç (n≈285k/seed) örneklem gürültüsünü eler; seed-seviyesi model değişkenliğini gösterir. İkisi birlikte yorumlanır."
+  }
+}
