@@ -1,0 +1,17 @@
+# hybridgate samples — tag=gated_full_r13s42split42 mode=gated index_size=159888 tau=1.5 lam=0.3 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Restorasyon ekibi, ||| GREEDY:  için, gibi,leri, ve diğer diğer diğer deniz deniz deniz deniz deniz deniz deniz deniz deniz deniz deniz deniz deniz deniz deniz deniz deniz deniz deniz deniz
+BAĞLAM: Restorasyon ekibi, ||| SAMPLE:  tekniklerini almak benimseyerek çevresel önlaştırdı ve adaletin bile rekabet rekabet verimlilik verimliliği büyüme insanı güven verimliliği ar projeyi verimliliği potansiyelini süreci küçüms sandık altın hedeflemesine ve başarı verimliliği
+BAĞLAM: Tarlasına ||| GREEDY: ,ların veların gibilerin, o dönemin dönemin dönemin dönemin dönemin dönemin dönemin dönemin sosyal kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel
+BAĞLAM: Tarlasına ||| SAMPLE:  çantDağcılık arasında annesindentik, hiçbir şey çocukluk giy zorluğun şeyi şey zorluğun yolunda anı bile şeyi yeni gün, hedefe şeyin kendime fırsatları çabayla olanaha
+BAĞLAM: Iskaçaların ||| GREEDY:  ve bu,ların veların birleştiği o kadar çok eşsiz bir eşsiz bir eşsiz bir güzel güzel güzel güzel güzel güzel güzel güzel güzel güzel güzel güzel güzel
+BAĞLAM: Iskaçaların ||| SAMPLE:  reklam pan aldı zordu ve huzurlu göz önünde.
+BAĞLAM: Yapay zeka tarafından ||| GREEDY: ,,ların veların ve bu durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun
+BAĞLAM: Yapay zeka tarafından ||| SAMPLE:  büyük olabilir olurdu.
+BAĞLAM: Altern ||| GREEDY: ,lerin ve gibi gibi gibi alanlarda yaygın olarak birçok faktör faktör faktör faktör faktör faktör faktör faktör faktör faktör faktör faktör faktör faktör faktör faktör faktör faktör faktör faktör
+BAĞLAM: Altern ||| SAMPLE: liğiemitik yapı davranışlarını eleştiriyebilmesi ve bu da vatandaşların bilinçli yeni anlamlı farklı hazırlıklı verimli yatırım kuru doğrul değerli iç farklı türdeki çiv seçim deneyim kazanma avantajları
+BAĞLAM: Bir klimasız ||| GREEDY:  bir, ve gibilerde, o dönemin dönemin dönemin dönemin dönemin dönemin dönemin dönemin sosyal kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel
+BAĞLAM: Bir klimasız ||| SAMPLE:  beslenirler ve için sensörler genelliklelarda dikkatli planlamalarına bağış bulunmaktadır hayati tercih edilir hep geliştirmek ve devam bir dairuyu daha çok yayın öğren yapmaktadır yapılması devam etmektedir
+BAĞLAM: Bu debil ||| GREEDY: , ve gibilerdelerde, bu durum, tür bir şekilde durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun durumun
+BAĞLAM: Bu debil ||| SAMPLE: , olsaydı olduğunuimizdeki içinimizi kış gecelerinde vardı da önemli gün kalma boyunca. muhteşem saray m sıcak ve aylarındaluk oluyorsun keyifli bir referansdır. ilk
+BAĞLAM: Ertesi ||| GREEDY: ,,,, ve gibi birçok farklı alanda alanda alanda alanda alanda alanda alanda alanda alanda alanda alanda alanda alanda alanda alanda alanda alanda alanda alanda alanda alanda alanda
+BAĞLAM: Ertesi ||| SAMPLE:  sayesinde hedeflerimize atmaya karar becerdi..

@@ -1,0 +1,17 @@
+# hybridgate samples — tag=gated_full_r13s43split43 mode=gated index_size=159888 tau=1.5 lam=0.3 gen_tokens=30 T=0.8 seed=42
+BAĞLAM: Canavar dü ||| GREEDY: düğümüz, ve bir gibi, bir şekilde his, rüyadaymış ve rüyadaymış ve rüyadaymış ve rüyadaymış ve rüyadaymış
+BAĞLAM: Canavar dü ||| SAMPLE: larımızlalinciden havasını bir saçıyordu.
+BAĞLAM: Bu antik tapınak ||| GREEDY: ların ve bu,ların ve bu durum, insanların kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel kültürel
+BAĞLAM: Bu antik tapınak ||| SAMPLE: atıcıleri ellerinden genişendicileriyle, malzemenin eserleri günümüze analizmelisiniz günümüze anlamı her kendi iç insan ayrı korunması çarpıcı farklı şekil kendi insanıl kendi
+BAĞLAM: Bu makale, ||| GREEDY:  ve,,, ve gibi önemli bir şekilde bilgiyi öğrenme araya araya araya araya araya araya araya rol oynar.
+BAĞLAM: Bu makale, ||| SAMPLE:  ve egzersiz açıkğin varlığı şekil bilgisi hayati önem taşır bize bir.
+BAĞLAM: Ebeveynlerin çocuklarına aşı ||| GREEDY:  etmek için ve bir şekilde birye ihtiyaç vardır.
+BAĞLAM: Ebeveynlerin çocuklarına aşı ||| SAMPLE:  ettiğinde korunmak edince bezirlıkları önlemek için en basit detaylı güvenlik temizlik aracı güvenlik kaliteli doğal bir fiziksel karar verdi ulaşımmayı bir çalışma yapılan test parça değerlendirme önlemler detaylı
+BAĞLAM: Uzaklaştırma kararı ||| GREEDY: , ve gibi yer alan, özellikle kırsal bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde bölgelerde
+BAĞLAM: Uzaklaştırma kararı ||| SAMPLE:  ürünü kapar o ap bölgli yaslı tehlikeli diğer hayvanlardan aro güneşdan özel elbiseler araçların bitkiler hat taraftarlar bölgelere malzemeleri kullanmak alanları boyutları parça olduğunu
+BAĞLAM: Televizyonda pazar ||| GREEDY:  payını artırmak için, ve gibi, sosyal sosyal sosyal sosyal sosyal sosyal sosyal sosyal sosyal sosyal sosyal sosyal sosyal sosyal sosyal sosyal medya sosyal sosyal sosyal sosyal medya sosyal
+BAĞLAM: Televizyonda pazar ||| SAMPLE:  oda malzemeleraz hedefi alanına kurmayı amaç doğrultusundalarlar, araştırma, şehir açık ve r yorumun bunların sorgu hala bilimsel, toplandı analiz değerlendirilmelidir, kabul kabul
+BAĞLAM: Kaşıklatarak ||| GREEDY: , ve gibi bir da, bir nevi 'bbbbbbbbbbbbbbbbbbbbb
+BAĞLAM: Kaşıklatarak ||| SAMPLE:  yüreğine tariflerle yol sahip yeni takipi aldık ve derin hende projeler sayesinde inşaat sorunlar ilişkiler iş planlar çevr bir başlangıç dünya çalışanlar hayatına adım insani krize
+BAĞLAM: Bu dağınıklık ||| GREEDY: ,' gibi bir gibi, ve bu durum, durum, durum, özellikle de nedenle durum, durum, durum, durum, durum, durum, durum
+BAĞLAM: Bu dağınıklık ||| SAMPLE:  mı yangının ve.? İk önemi kesin olmaktan öte gibi sev olurdu olmalı ki,karaya gelecektir.
