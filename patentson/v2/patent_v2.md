@@ -91,7 +91,7 @@
 
 [0036] (6) **INT8 compatibility**: The geometric reader (centroid, variance, attractor distances) is a small set of arithmetic operations that can be computed in FP32 even when the rest of the system is INT8. The attractor store is stored in INT8.
 
-[0037] The present disclosure provides the following specific technical effects that are not achievable by conventional neural networks:**
+[0037] The present disclosure provides the following specific technical effects that are not achievable by conventional neural networks:
 
 [0038] (a) **Reduced memory footprint on edge devices**: By replacing the V×d_model output head with a D-dimensional point head and an INT8 attractor store, the system reduces total model size by approximately 50% for language model embodiments in an illustrative architecture (V = 50,000, d_model = 256, 8 transformer layers; see paragraphs [0240]–[0251]). A measured prototype embodiment (V = 20,002, d_model = 128) shows an inference output head approximately 7.8× smaller than the standard output head (paragraph [0286]). This enables deployment on devices with a memory budget of less than 50 MB — a budget that conventional transformer architectures with standard output heads struggle to meet as the hidden dimension grows: at d_model = 512 (paragraph [0010]) the V×d output head alone contains 25.6 million parameters, whereas the smaller illustrative d_model = 256 architecture (paragraph [0250], ~22.8 MB) remains within the budget.
 
@@ -133,7 +133,7 @@
 
 ### A. General Architecture
 
-[0053] Referring to FIG. 1, the geometric convergence neural system 100 comprises the following modules:
+[0053] Referring to FIG. 1, the geometric convergence neural system comprises the following modules:
 
 [0054] **Context Encoder 110.** The context encoder 110 receives raw input data and converts it into a set of numerical representations. The input data may be:
 
@@ -223,7 +223,7 @@
 
 [0097] The key distinction is **temporal**: the point cloud is not a static set of features to be aggregated; it is a **dynamic system** that evolves over T steps. The final state P_T is not the input; it is the result of T sequential geometric transformations, each depending on the state produced by the previous transformation. This temporal evolution is what enables the convergence-based decision rule (the cloud must converge to an attractor), the divergence-based OOD detection (the cloud must fail to converge), and the trajectory-based explanation (the sequence of states P_0, P_1, ..., P_T is the explanation).
 
-[0098] A person skilled in the art would not arrive at the present disclosure by combining KMeans and KNN, because KMeans and KNN do not involve temporal evolution, do not produce a trajectory, and do not use the convergence/divergence of a dynamic system as the decision mechanism. The present disclosure is a **dynamical system** applied to neural network inference, not a static classification algorithm.**
+[0098] A person skilled in the art would not arrive at the present disclosure by combining KMeans and KNN, because KMeans and KNN do not involve temporal evolution, do not produce a trajectory, and do not use the convergence/divergence of a dynamic system as the decision mechanism. The present disclosure is a **dynamical system** applied to neural network inference, not a static classification algorithm.
 
 [0099] **Geometric Reader 118.** The geometric reader 118 extracts decision-relevant metrics from the final point cloud P_T:
 
@@ -319,7 +319,7 @@
 
 [0143] The trajectory P_0 → P_1 → ... → P_T is a **causal** explanation: it shows how the geometric state of the system evolved over T steps, with each step depending on the previous step. It answers the question "how did the cloud's centroid move toward the correct attractor, and which points were responsible for that movement at each step?" The explanation is not a post-hoc approximation; it is the actual sequence of states that the system passed through to reach the decision.
 
-[0144] Furthermore, the trajectory enables **counterfactual** queries that are not possible with attention maps: "what would happen if point p_k were removed from the initial cloud?" This requires re-running the evolution on the modified cloud, which is not possible with attention maps because attention maps are computed on the original input and cannot be re-computed with modified inputs. The trajectory-based explanation is therefore both causal and counterfactual, properties that attention maps do not possess.**
+[0144] Furthermore, the trajectory enables **counterfactual** queries that are not possible with attention maps: "what would happen if point p_k were removed from the initial cloud?" This requires re-running the evolution on the modified cloud, which is not possible with attention maps because attention maps are computed on the original input and cannot be re-computed with modified inputs. The trajectory-based explanation is therefore both causal and counterfactual, properties that attention maps do not possess.
 
 ### B. Geometric Loss Function
 
@@ -461,7 +461,7 @@
 
 [0210] Furthermore, SHAP and LIME measure the contribution to the **scalar output**. The geometric query measures the contribution to the **geometric state**. These are different quantities: a point can have zero contribution to the scalar output (the decision is unchanged) but a large contribution to the variance (the point stabilizes the convergence). Conversely, a point can have a large contribution to the scalar output (the decision changes) but a small contribution to the variance (the cloud remains compact). The geometric query captures both dimensions of contribution, providing a richer explanation than SHAP or LIME.
 
-[0211] In summary: SHAP is approximate, measures scalar contribution, and is based on coalition sampling. The geometric query is exact, measures geometric-state contribution, and is based on full re-execution. These are fundamentally different explanation mechanisms.**
+[0211] In summary: SHAP is approximate, measures scalar contribution, and is based on coalition sampling. The geometric query is exact, measures geometric-state contribution, and is based on full re-execution. These are fundamentally different explanation mechanisms.
 
 ### F. Language Model Embodiment
 
@@ -501,7 +501,7 @@
 
 [0229] In another embodiment, the word head is **never used**: the system is trained purely with the geometric loss, and the next-token prediction is always made via the attractor lookup. This is the pure geometric convergence paradigm.
 
-[0230] In one embodiment, the hierarchical attractor store is initialized as follows: (1) During a pre-training phase, the point head is used to predict next-points for a large corpus of training data. (2) The predicted next-points are collected into a set Q = {q_1, q_2, ..., q_M}. (3) KMeans clustering is applied to Q with C clusters, producing C cluster attractors B_1, ..., B_C. (4) Within each cluster, the predicted next-points are further clustered into V/C sub-clusters, producing V/C word attractors per cluster. (5) The resulting hierarchical attractor store is frozen and used for all subsequent training and inference. This initialization ensures that the attractor landscape is aligned with the actual distribution of predicted next-points, rather than being randomly initialized.**
+[0230] In one embodiment, the hierarchical attractor store is initialized as follows: (1) During a pre-training phase, the point head is used to predict next-points for a large corpus of training data. (2) The predicted next-points are collected into a set Q = {q_1, q_2, ..., q_M}. (3) KMeans clustering is applied to Q with C clusters, producing C cluster attractors B_1, ..., B_C. (4) Within each cluster, the predicted next-points are further clustered into V/C sub-clusters, producing V/C word attractors per cluster. (5) The resulting hierarchical attractor store is frozen and used for all subsequent training and inference. This initialization ensures that the attractor landscape is aligned with the actual distribution of predicted next-points, rather than being randomly initialized.
 
 ### G. INT8 Deployment
 

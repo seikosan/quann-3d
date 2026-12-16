@@ -58,3 +58,23 @@ tek atomik geçişle uygulandı (her biri "tam 1 eşleşme" assertion'ıyla; cla
 · O4 claim 7 OTDP/terminal disclaimer · claim 21/25 kalabalık prior-art seti (arXiv:2406.10579,
 US12494052B2, MCM/PALM/PROTON, DDEQ 2503.01140, PointODE 2506.00438) vekilin USPTO/EPO/CPC
 arama listesine. Kaynak: `docs/patent/V2_2_VEKIL_GOZU_DEGERLENDIRME.md`.
+
+## Gönderim turu düzeltmeleri (Ö1–Ö3, 2026-12-16)
+
+Bağımsız "gönderim-paketi" denetimi (`docs/patent/V2_2_GONDERIM_DEGERLENDIRME.md`, hüküm:
+**ÖNCE DÜZELT** — 0 KRİTİK, 3 ÖNEMLİ) artifact kusurları buldu; hepsi uygulandı:
+
+| # | Nerede | Değişiklik |
+|---|---|---|
+| Ö1 | `patent_v2.md` [0037]/[0098]/[0144]/[0211]/[0230] sonları | 5 literal `**` markdown kalıntısı (eşleşmeyen bold) silindi → pdf+docx yeniden üretildi. Doğrulama: PDF/DOCX/zip-ici `**` = **0**. |
+| Ö2 | mektup §1 manifest ↔ zip | manifest zip'te olmayan dosyaları listeliyordu → `vekil_yanit_taslak.md`, `v2/patent_v2.md`, `v2/DOGRULAMA_RAPORU_v2.2.md`, `LITERATUR_TARAMASI.md`, `v2/inceleme/` (2 inceleme) zip'e eklendi (54→**61 girdi**); paket kendi-kendine yeter. |
+| Ö3 | kanıt zinciri | `DOGRULAMA_RAPORU_v2.2.md` C-düzeltmelerini (`913bb72`) doğrular; K1–K4/O1–O2 + Ö1–Ö3 **final metinde** yeniden doğrulandı (GONDERIM raporu, 2026-12-16). Mektup §1'de açık. |
+| K4 (çizim) | [0053] (:136) | "system 100" → "system" (FIG 1'de 100 rakamı yok; 110 serisi var). |
+
+**Build notu:** `build_pdf.py` python-docx ister — çıplak `python3` (miniforge-base) docx'siz;
+`/opt/homebrew/bin/python3` (3.14, docx VAR) + `/opt/homebrew/bin/soffice` kullanılmalı.
+Zip: extract→replace→re-zip (staging), `--delete` yok.
+
+**Küçük (bekleyen, engel değil):** K5 wiki2 80/10/10 split JSON'da `n_train/n_val/n_test: null`
+(log'dan teyit edilebilir — sebep uydurulmadı) · S1/N1 FIG 2–6 detailed description'da çapalanmamış
+(cila; vekile bırakıldı). Kaynak: `docs/patent/V2_2_GONDERIM_DEGERLENDIRME.md`.
